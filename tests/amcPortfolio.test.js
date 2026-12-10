@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {buildAmcPortfolio} from '../src/amcPortfolio.js';
 
 test('AMC assets follow published company names and exclude unconfirmed amounts', () => {
@@ -32,4 +33,25 @@ test('AMC assets follow published company names and exclude unconfirmed amounts'
   ]);
   assert.equal(selfManaged, 1);
   assert.equal(unmatched, 1);
+});
+
+test('KB부동산신탁 합계는 공개 목록의 해당 분기 리츠 자산 합계와 일치한다', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../research/evidence/public-catalog.json', import.meta.url)));
+  const financials = JSON.parse(readFileSync(new URL('../research/evidence/quarterly-financials.json', import.meta.url)));
+  const reits = catalog.lists.find(list => list.kind === 'reits').records;
+  const amcs = catalog.lists.find(list => list.kind === 'amc').records;
+  const kb = amcs.find(amc => amc.mberNo === '144');
+  const managed = reits.filter(reit => reit.mberNm === kb.mberNm);
+  const published = managed.filter(reit => {
+    const row = financials.records[reit.reitsNo];
+    return row?.asof >= financials.start && row.asof <= financials.end && /^\d+$/.test(row.assetsSum);
+  });
+  const {portfolios} = buildAmcPortfolio(amcs, reits, financials);
+  const portfolio = portfolios.find(amc => amc.mberNo === kb.mberNo);
+
+  assert.ok(published.length > 1);
+  assert.deepEqual(portfolio.reits.map(reit => reit.reitsNo), managed.map(reit => reit.reitsNo));
+  assert.equal(portfolio.covered, published.length);
+  assert.equal(portfolio.totalAssets, published.reduce((sum, reit) =>
+    sum + BigInt(financials.records[reit.reitsNo].assetsSum), 0n));
 });
