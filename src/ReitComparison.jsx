@@ -1,0 +1,173 @@
+import React, {useEffect, useState} from 'react';
+import {ExternalLink} from 'lucide-react';
+import {balanceAmount, companySearchKey} from './amcPortfolio.js';
+import {quarterBalance} from './OfficialReitFinancials.jsx';
+
+const balanceFields = [['assetsSum', '자산총계'], ['debtSum', '부채총계'], ['caplSum', '자본총계']];
+const noticeViews = [['all', '전체 수시공시'], ['board', '이사회'], ['shareholders', '주주총회'], ['reports', '투자보고서']];
+const money = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
+const sectorName = reit => reit.invtTrgetNm?.trim() || '미분류';
+const amountText = value => value === null ? '미확인' : money.format(Number(value) / 100_000_000);
+const eachValue = (records, field) => [...new Set(records.map(record => record[field]).filter(Boolean))];
+
+function ComparisonTable({entries, rows}) {
+  return <div className="table-wrap reit-compare-table" tabIndex={0} role="region" aria-label="비교 결과">
+    <table>
+      <thead><tr><th scope="col">비교 항목</th>{entries.map(entry =>
+        <th scope="col" key={entry.id}>{entry.name}</th>)}</tr></thead>
+      <tbody>{rows.map(([label, cell]) => <tr key={label}>
+        <th scope="row">{label}</th>{entries.map(entry => <td key={entry.id}>{cell(entry)}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
+function FinancialComparison({entries, financials, bySector, onDetails}) {
+  const balances = entries.map(entry => {
+    if (!bySector) return {...entry, balance: quarterBalance(entry.reit, financials)};
+
+    const complete = entry.reits.map(reit => quarterBalance(reit, financials)).filter(row =>
+      row && balanceFields.every(([key]) => balanceAmount(row[key]) !== null));
+    const balance = Object.fromEntries(balanceFields.map(([key]) => [key, complete.length
+      ? complete.reduce((sum, row) => sum + balanceAmount(row[key]), 0n).toString() : null]));
+    return {...entry, balance, covered: complete.length};
+  });
+  return <>
+    <p>{financials ? `비교 분기 ${financials.start} ~ ${financials.end}` : '분기 재무 자료 미확인'}
+      {bySector && ' · 세 총계가 모두 확인된 리츠만 합산했습니다.'}</p>
+    <ComparisonTable entries={balances} rows={[
+      bySector ? ['집계 리츠 / 전체 리츠', entry => `${entry.covered} / ${entry.reits.length}개`]
+        : ['재무 기준일', entry => entry.balance?.asof || '미확인'],
+      ...balanceFields.map(([key, name]) => [`${name} (억 원)`, entry => amountText(balanceAmount(entry.balance?.[key]))]),
+      ...(!bySector ? [['재무 원문·시계열', entry =>
+        <button className="text-button" type="button" onClick={() => onDetails(entry.reit, 'financials')}>재무 상세</button>]] : []),
+    ]}/>
+  </>;
+}
+
+function NoticeComparison({entries, onDetails}) {
+  const [type, setType] = useState('all');
+  const [result, setResult] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+  const ids = entries.map(entry => entry.id).join(',');
+  useEffect(() => {
+    if (!attempt) return;
+    const controller = new AbortController();
+    const reports = type === 'reports';
+    const path = reports ? 'reports?page=1' : `disclosures?page=1${type === 'all' ? '' : `&type=${type}`}`;
+    Promise.all(ids.split(',').map(async id => {
+      try {
+        const response = await fetch(`/api/research/reits/${id}/${path}`, {signal: controller.signal});
+        if (!response.ok) throw new Error('Official disclosure list unavailable');
+        return [id, await response.json()];
+      } catch {
+        return [id, null];
+      }
+    })).then(values => {if (!controller.signal.aborted) setResult(Object.fromEntries(values));});
+    return () => controller.abort();
+  }, [ids, type, attempt]);
+
+  const reported = type === 'reports';
+  return <>
+    <div className="reit-compare-controls">
+      <label>공시 종류<select value={type} onChange={event => {setType(event.target.value); setAttempt(0); setResult(null);}}>
+        {noticeViews.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select></label>
+      <button type="button" className="secondary" disabled={attempt > 0 && result === null}
+        onClick={() => {setResult(null); setAttempt(attempt + 1);}}>공시 목록 조회</button>
+    </div>
+    {attempt > 0 && result === null && <p role="status">선택한 리츠의 공식 공시 목록을 조회하고 있습니다.</p>}
+    {result && <ComparisonTable entries={entries} rows={[
+      ['공식 조회 건수', entry => result[entry.id]?.total != null ? `${result[entry.id].total}건` : '조회 실패'],
+      ['공식 목록 첫 항목', entry => {
+        const row = result[entry.id]?.records[0];
+        if (!row) return result[entry.id] ? '조회 결과 없음' : '미확인';
+        return reported ? [row.listYear && `${row.listYear}년`, row.psacntNo, row.quNo].filter(Boolean).join(' · ')
+          : [row.pblntfDe, row.matterNm].filter(Boolean).join(' · ');
+      }],
+      ['목록·원문', entry => <button className="text-button" type="button"
+        onClick={() => onDetails(entry.reit, reported ? 'reports' : 'disclosures')}>목록 보기</button>],
+    ]}/>}
+  </>;
+}
+
+function LoanComparison({entries, report, onDetails}) {
+  const {document, structured} = report ?? {};
+  const matches = entry => String(document?.source_listing_company_number) === entry.id;
+  return <>
+    <p>연결된 투자보고서의 공시값입니다. 금리와 만기는 표시된 각 보고기간의 조건입니다.</p>
+    <ComparisonTable entries={entries} rows={[
+      ['보고기간', entry => matches(entry) ? `${document.period_start} ~ ${document.period_end}` : '차입 자료 미확보'],
+      ['확인한 차입', entry => matches(entry) ? `${structured.loans.length}건` : '미확인'],
+      ['공시 대출금리', entry => matches(entry)
+        ? eachValue(structured.loans, 'rate_percent').map(rate => `${rate}%`).join(' · ') || '미확인' : '미확인'],
+      ['공시 만기일', entry => matches(entry) ? eachValue(structured.loans, 'matures_at').sort().join(' · ') || '미확인' : '미확인'],
+      ['차입처·담보·원문', entry => <button className="text-button" type="button"
+        onClick={() => onDetails(entry.reit, 'financials')}>{matches(entry) ? '차입 조건 보기' : '재무 상세'}</button>],
+    ]}/>
+  </>;
+}
+
+export default function ReitComparison({records, financials, report, onDetails}) {
+  const [scope, setScope] = useState('reit');
+  const [intent, setIntent] = useState('financials');
+  const [targets, setTargets] = useState(['', '', '']);
+  const [query, setQuery] = useState('');
+  const [sectorFilter, setSectorFilter] = useState('');
+  const sectors = [...new Set(records.map(sectorName))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const bySector = scope === 'sector';
+  const allEntries = bySector
+    ? sectors.map(name => ({id: name, name, reits: records.filter(reit => sectorName(reit) === name)}))
+    : records.map(reit => ({id: String(reit.reitsNo), name: reit.reitsNm, reit}))
+      .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  const chosen = targets.map(id => allEntries.find(entry => entry.id === id)).filter(Boolean);
+  const term = companySearchKey(query);
+  const available = bySector ? allEntries : allEntries.filter(entry =>
+    (!sectorFilter || sectorName(entry.reit) === sectorFilter) &&
+    (!term || companySearchKey(entry.name).includes(term) || entry.id === term));
+  if (!records.length) return <p className="market-message" role="status">리츠 목록을 불러오는 중입니다.</p>;
+
+  function changeScope(value) {
+    setScope(value);
+    setTargets(['', '', '']);
+    setIntent('financials');
+  }
+
+  return <section className="official-reit-financials reit-compare" aria-label="리츠·섹터 비교">
+    <header><h4>리츠·섹터 비교</h4></header>
+    <div className="market-financial-quick reit-compare-scope" role="group" aria-label="비교 범위">
+      <button type="button" aria-pressed={!bySector} onClick={() => {if (bySector) changeScope('reit');}}>리츠별</button>
+      <button type="button" aria-pressed={bySector} onClick={() => {if (!bySector) changeScope('sector');}}>섹터별</button>
+    </div>
+    {!bySector && <div className="reit-compare-controls">
+      <label>비교 목적<select value={intent} onChange={event => setIntent(event.target.value)}>
+        <option value="financials">재무 규모</option><option value="notices">공시·투자보고서</option><option value="loans">차입 조건</option>
+      </select></label>
+      <label>대표 자산 섹터<select value={sectorFilter} onChange={event => setSectorFilter(event.target.value)}>
+        <option value="">전체 섹터</option>{sectors.map(name => <option key={name}>{name}</option>)}
+      </select></label>
+      <label>비교 리츠 검색<input type="search" value={query} placeholder="리츠명 또는 공식 번호"
+        onChange={event => setQuery(event.target.value)}/></label>
+    </div>}
+    {bySector && <p>공식 목록의 ‘대표 자산유형’으로 묶어 재무 규모를 비교합니다.</p>}
+    <div className="amc-comparison-pickers">
+      {targets.map((id, index) => {
+        const selected = chosen.find(entry => entry.id === id);
+        const options = selected && !available.includes(selected) ? [selected, ...available] : available;
+        return <label key={index}>비교 대상 {index + 1}
+          <select value={selected ? id : ''} onChange={event =>
+            setTargets(targets.map((value, slot) => slot === index ? event.target.value : value))}>
+            <option value="">선택</option>
+            {options.map(entry => <option key={entry.id} value={entry.id}
+              disabled={entry.id !== id && targets.includes(entry.id)}>{entry.name}</option>)}
+          </select>
+        </label>;
+      })}
+    </div>
+    {!available.length && <p role="status">검색 조건에 해당하는 리츠가 없습니다.</p>}
+    {chosen.length < 2 ? <p>비교 대상을 2~3개 선택하세요.</p>
+      : intent === 'notices' ? <NoticeComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>
+        : intent === 'loans' ? <LoanComparison entries={chosen} report={report} onDetails={onDetails}/>
+          : <FinancialComparison entries={chosen} financials={financials} bySector={bySector} onDetails={onDetails}/>}
+  </section>;
+}

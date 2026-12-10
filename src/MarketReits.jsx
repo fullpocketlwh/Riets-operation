@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
 import AmcDashboard from './AmcDashboard.jsx';
+import ReitComparison from './ReitComparison.jsx';
 import ReportFinancialStructure from './ReportFinancialStructure.jsx';
 import ReitFinancialHistory from './ReitFinancialHistory.jsx';
 import {companySearchKey} from './amcPortfolio.js';
@@ -15,6 +16,7 @@ const tabs = [
   {id: 'assets', label: '투자대상'},
   {id: 'disclosures', label: '공시사항'},
   {id: 'offerings', label: '공모현황'},
+  {id: 'comparison', label: '비교'},
   {id: 'amc', label: 'AMC 대시보드'},
 ];
 
@@ -252,7 +254,14 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
       </div>
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
         {id === 'amc' ? <AmcDashboard catalog={catalog} financials={financials} onSelectReit={openAmcReit}
-          sync={quarterlySync} onSync={onQuarterlySync}/> : <>
+          sync={quarterlySync} onSync={onQuarterlySync}/> : id === 'comparison'
+          ? <ReitComparison records={records} financials={financials} report={investmentReport}
+            onDetails={(reit, target) => {
+              setSelected(String(reit.reitsNo));
+              const index = tabs.findIndex(tab => tab.id === target);
+              setActive(index);
+              document.getElementById(`market-tab-${target}`)?.focus();
+            }}/> : <>
         <div className="market-controls">
           {searchable && <label>리츠명 검색
             <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
