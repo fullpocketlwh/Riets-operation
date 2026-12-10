@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
 import AmcDashboard from './AmcDashboard.jsx';
+import ReportFinancialStructure from './ReportFinancialStructure.jsx';
 import OfficialReitFinancials, {quarterBalance} from './OfficialReitFinancials.jsx';
 import {officialReitUrl} from './domain.js';
 
@@ -157,7 +158,7 @@ function DetailResults({reitNumber, kind}) {
   );
 }
 
-export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync}) {
+export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, investmentReport, documents}) {
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState('');
   const companyTab = useRef(null);
@@ -219,6 +220,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         </div>
         {(id === 'companies' || id === 'financials') && record &&
           <OfficialReitFinancials record={record} financials={financials}/>}
+        {id === 'financials' && record && <ReportFinancialStructure record={record} sample={investmentReport} documents={documents}/>}
         {id === 'companies' && record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
         {(id === 'companies' || (id === 'financials' && !record)) && listing &&
           <CatalogListing listing={listing} onSelect={row => setSelected(String(row.reitsNo))}/>}

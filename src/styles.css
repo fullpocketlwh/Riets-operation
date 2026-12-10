@@ -188,3 +188,9 @@
 .official-reit-financials dd { margin: 4px 0 0; font-size: clamp(16px, 2vw, 22px); font-variant-numeric: tabular-nums; font-weight: 700; overflow-wrap: anywhere; }
 .market-financial-reference { padding: 10px 0; }
 .market-financial-reference summary { cursor: pointer; }
+
+.report-financial-structure { min-width: 0; }
+.report-financial-structure h5 { margin: 5px 0 0; font-size: 14px; color: #174d37; }
+.report-financial-structure .table-wrap { min-width: 0; background: white; border: 1px solid #dce7df; border-radius: 7px; }
+.report-financial-structure table tbody th { text-align: left; background: white; color: #263c30; }
+.report-financial-structure table tbody td { font-variant-numeric: tabular-nums; }

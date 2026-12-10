@@ -43,10 +43,11 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   const readEvidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
   const catalog = readEvidence('public-catalog');
   const financials = readEvidence('quarterly-financials');
+  const report = readEvidence('retail-document');
   // Reproduce a lookup failure using an official REIT ID, with no simulated financial amounts.
   financials.records[1193] = {queryFailed: true};
   await page.route('**/api/research/status', route => route.fulfill({json: {
-    public_catalog: catalog, quarterly_financials: financials,
+    public_catalog: catalog, quarterly_financials: financials, retail_sample: report,
   }}));
   await page.goto('/');
   await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
@@ -59,6 +60,12 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   await expect(panel).toContainText('95,205,401,720');
   await expect(panel).toContainText('31,020,615,592');
   await expect(panel.getByRole('link', {name: '리츠정보시스템 재무 출처'})).toHaveAttribute('href', /no=697&type=N$/);
+  const structure = page.getByRole('region', {name: '투자보고서 재무구조'});
+  await expect(structure.getByRole('row', {name: /유동성장기차입금/})).toContainText('68,800,000,000');
+  await expect(structure.getByRole('row', {name: /당기순이익/})).toContainText('130,347,677');
+  await expect(structure.getByRole('table', {name: '차입처별 금융조건'}).locator('tbody tr')).toHaveCount(7);
+  await expect(structure.getByRole('row', {name: /우리은행/})).toContainText('2027-07-23');
+  await expect(structure.getByRole('link', {name: '공식 투자보고서 목록'})).toHaveAttribute('href', report.document.source_page);
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
@@ -66,4 +73,6 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   await expect(panel.getByRole('status')).toHaveText('공식 재무 조회에 실패했습니다.');
   await expect(panel).not.toContainText('126,226,017,312');
   await expect(panel.getByRole('link')).toHaveAttribute('href', /no=1193&type=N$/);
+  await expect(structure.getByRole('table')).toHaveCount(0);
+  await expect(structure.getByRole('link')).toHaveAttribute('href', /no=1193$/);
 });

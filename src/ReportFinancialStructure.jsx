@@ -1,0 +1,81 @@
+import React from 'react';
+import {ExternalLink} from 'lucide-react';
+import {balanceAmount} from './amcPortfolio.js';
+
+const cleanAccount = value => value.replace(/^(?:[0-9]+[.)]|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.)\s*/, '').replace(/\s/g, '');
+const formatAmount = value => balanceAmount(value)?.toLocaleString('ko-KR') ?? '미확인';
+const balanceLabels = ['유동자산', '비유동자산', '현금및현금성자산', '유동부채', '비유동부채',
+  '단기차입금', '유동성장기차입금', '자본금', '자본잉여금', '이익잉여금(결손금)'];
+const incomeLabels = ['영업수익', '영업이익', '당기순이익(손실)'];
+
+function AccountTable({label, accounts, source}) {
+  if (!accounts.length) return null;
+  return <div className="table-wrap"><table aria-label={label}>
+    <thead><tr><th scope="col">계정</th><th scope="col">금액 (원)</th><th scope="col">출처</th></tr></thead>
+    <tbody>{accounts.map(({name, value, page}) => (
+      <tr key={name}><th scope="row">{name}</th><td>{formatAmount(value)}</td>
+        <td><a className="text-button" href={source(page)} target="_blank" rel="noreferrer">{page}쪽 <ExternalLink size={12}/></a></td></tr>
+    ))}</tbody>
+  </table></div>;
+}
+
+export default function ReportFinancialStructure({record, sample, documents}) {
+  const doc = sample?.document;
+  const matches = String(doc?.source_listing_company_number) === String(record.reitsNo);
+  const listing = `https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38&no=${record.reitsNo}`;
+  const reportLink = matches ? doc.source_page : listing;
+
+  if (!matches) return <section className="official-reit-financials" aria-label="투자보고서 재무구조">
+    <header><h4>투자보고서 재무구조</h4>
+      <a className="text-button" href={reportLink} target="_blank" rel="noreferrer">공식 투자보고서 목록 <ExternalLink size={13}/></a>
+    </header>
+    <p>이 리츠의 투자보고서에서 추출해 연결한 재무구조 자료가 아직 없습니다.</p>
+  </section>;
+
+  const pdf = `/api/research/documents/${doc.sha256}.pdf`;
+  const pdfAvailable = documents?.some(document => document.sha256 === doc.sha256);
+  const source = page => pdfAvailable ? `${pdf}#page=${page}` : reportLink;
+  const {financial_facts, financial_statements, loans} = sample.structured;
+  const currentFacts = financial_facts.filter(fact => fact.asof === doc.period_end && fact.unit === 'KRW');
+  const balance = balanceLabels.flatMap(name => {
+    const fact = currentFacts.find(item => cleanAccount(item.original_account) === name);
+    return fact ? [{name, value: fact.value, page: fact.page}] : [];
+  });
+  const statement = financial_statements.find(item => item.type === 'income_statement' && item.unit === 'KRW' &&
+    item.date_context?.[0]?.replaceAll('.', '-') === doc.period_start &&
+    item.date_context?.[1]?.replaceAll('.', '-') === doc.period_end &&
+    item.raw_headers?.[2]?.[1] === '최근3개월');
+  const income = incomeLabels.flatMap(name => {
+    const account = statement?.accounts.find(item => cleanAccount(item.original_account) === name);
+    const value = account?.cells.find(cell => cell.column_index === 1)?.value;
+    return value === undefined ? [] : [{name, value, page: statement.page}];
+  });
+
+  return <section className="official-reit-financials report-financial-structure" aria-label="투자보고서 재무구조">
+    <header><div><h4>투자보고서 재무구조</h4><p>보고기간 {doc.period_start} ~ {doc.period_end}</p></div>
+      <a className="text-button" href={pdfAvailable ? pdf : reportLink} target="_blank" rel="noreferrer">
+        {pdfAvailable ? '원본 투자보고서 PDF' : '공식 투자보고서 목록'} <ExternalLink size={13}/>
+      </a>
+    </header>
+    <h5>주요 재무상태표 계정</h5>
+    <AccountTable label="주요 재무상태표 계정" accounts={balance} source={source}/>
+    {income.length > 0 && <><h5>손익 · 최근 3개월</h5><AccountTable label="최근 3개월 손익" accounts={income} source={source}/></>}
+    {loans.length > 0 && <>
+      <h5>차입처별 금융조건</h5>
+      <div className="table-wrap"><table aria-label="차입처별 금융조건">
+        <thead><tr><th scope="col">차입처</th><th scope="col">보고액 (백만원)</th><th scope="col">금리</th>
+          <th scope="col">만기</th><th scope="col">담보제공자산</th><th scope="col">출처</th></tr></thead>
+        <tbody>{loans.map(loan => (
+          <tr key={`${loan.page}-${loan.table_index}-${loan.row_index}`}>
+            <th scope="row">{loan.lender}</th>
+            <td>{loan.reported_unit === 'KRW_million' ? formatAmount(loan.reported_balance) : '미확인'}</td>
+            <td>{loan.rate_percent == null ? '미확인' : `${loan.rate_percent}%`}</td>
+            <td>{loan.matures_at || '미확인'}</td><td className="public-content">{loan.collateral_raw || '미확인'}</td>
+            <td><a className="text-button" href={source(loan.page)} target="_blank" rel="noreferrer">{loan.page}쪽 <ExternalLink size={12}/></a></td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    </>}
+    <p>해당 투자보고서에서 추출한 항목입니다. 연결·별도 재무제표 구분과 실제 총 금융비용은 추가 확인이 필요합니다.</p>
+  </section>;
+}
