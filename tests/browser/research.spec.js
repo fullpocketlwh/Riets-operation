@@ -8,6 +8,8 @@ test('official source results are served and no unsupported financial data is pr
  const response=await page.request.get('http://127.0.0.1:3000/api/research/status');
  expect(response.ok()).toBeTruthy();const report=await response.json();
  expect(report.sources).toHaveLength(8);
+ await expect(page.getByRole('heading',{name:'실제 데이터 검증 현황'})).toBeHidden();
+ await page.getByText('데이터 출처와 수집 점검',{exact:true}).click();
  if (report.official_api_sample) {
   const panel = page.getByRole('region', {name:'공공데이터포털 API'});
   for (const service of report.official_api_sample.services) {
@@ -26,6 +28,29 @@ test('official source results are served and no unsupported financial data is pr
  const forbidden=await page.request.post('http://127.0.0.1:3000/api/research/probe',{headers:{Origin:'https://untrusted.invalid'}});expect(forbidden.status()).toBe(403);
  const notExposed=await page.request.get('http://127.0.0.1:3000/.env');expect(notExposed.status()).toBe(404);
  const notExposedSource=await page.request.get('http://127.0.0.1:3000/research/reit_poc/server.py');expect(notExposedSource.status()).toBe(404);
+});
+
+test('공식 투자보고서의 다음 페이지에서 이전 회기를 조회한다', async ({page}) => {
+  const catalog = JSON.parse(readFileSync(new URL('../../research/evidence/public-catalog.json', import.meta.url)));
+  await page.route('**/api/research/status', route => route.fulfill({json: {public_catalog: catalog}}));
+  const sourceUrl = 'https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38&no=697';
+  // The first record on each page was verified against the public report listing for REIT 697.
+  await page.route('**/api/research/reits/697/reports?page=*', route => {
+    const first = new URL(route.request().url()).searchParams.get('page') === '1';
+    const records = first ? [{listYear: '2026', endMt: '09', psacntNo: '17기', quNo: '1분기'}]
+      : [{listYear: '2024', endMt: '03', psacntNo: '12기', quNo: '1분기'}];
+    return route.fulfill({json: {records, total: 34, source_url: sourceUrl}});
+  });
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('tab', {name: '투자보고서', exact: true}).click();
+  const tab = page.getByRole('tabpanel', {name: '투자보고서'});
+  await tab.getByRole('button', {name: '케이비용인아산리테일', exact: true}).click();
+  await expect(tab.getByRole('row', {name: /17기/})).toBeVisible();
+  await tab.getByRole('button', {name: '다음', exact: true}).click();
+  await expect(tab.getByRole('row', {name: /12기/})).toBeVisible();
+  await expect(tab.getByRole('row', {name: /17기/})).toHaveCount(0);
+  await expect(tab.getByRole('link', {name: '리츠정보시스템 원문'})).toHaveAttribute('href', sourceUrl);
 });
 test('real financial sample has source PDF links and does not appear for another REIT',async({page})=>{
  await page.goto('http://127.0.0.1:3000/');

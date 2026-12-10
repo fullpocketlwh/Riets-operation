@@ -8,17 +8,19 @@ import {companySearchKey} from './amcPortfolio.js';
 import OfficialReitFinancials, {quarterBalance} from './OfficialReitFinancials.jsx';
 import {officialReitUrl} from './domain.js';
 
-const apiDoc = 'https://www.data.go.kr/data/15139797/openapi.do';
 const tabs = [
-  {id: 'companies', label: '리츠 목록', operation: 'getReitsCmpnyList'},
+  {id: 'companies', label: '리츠 목록'},
   {id: 'financials', label: '재무'},
-  {id: 'assets', label: '투자대상', operation: 'getReitsInvtTrgtList'},
-  {id: 'disclosures', label: '공시사항', operation: 'getReitsPblntfList'},
-  {id: 'offerings', label: '공모현황', operation: 'getReitsPssrpList'},
+  {id: 'reports', label: '투자보고서'},
+  {id: 'assets', label: '투자대상'},
+  {id: 'disclosures', label: '공시사항'},
+  {id: 'offerings', label: '공모현황'},
   {id: 'amc', label: 'AMC 대시보드'},
 ];
 
 const columns = {
+  reports: [['listYear', '보고 연도'], ['endMt', '결산월'], ['psacntNo', '회기'], ['quNo', '분기'],
+    ['updtSttusNm', '정정 상태']],
   assets: [['nm', '부동산·사업명'], ['invtTrget', '자산유형'], ['typeNm', '투자유형'],
     ['adres', '주소'], ['estatePlotAr', '대지면적 (㎡)'], ['estateGfa', '연면적 (㎡)'],
     ['estateCompetDe', '완공일'], ['ratio', '연환산배당률 (%)'], ['lstAtNm', '상장여부'],
@@ -113,9 +115,11 @@ function DetailResults({reitNumber, kind}) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(false);
+  const [page, setPage] = useState(1);
+  const reports = kind === 'reports';
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/research/reits/${reitNumber}/${kind}`, {signal: controller.signal})
+    fetch(`/api/research/reits/${reitNumber}/${kind}${reports ? `?page=${page}` : ''}`, {signal: controller.signal})
       .then(response => {
         if (!response.ok) throw new Error('Detail request failed');
         return response.json();
@@ -123,7 +127,7 @@ function DetailResults({reitNumber, kind}) {
       .then(data => { if (!controller.signal.aborted) setResult(data); })
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
-  }, [reitNumber, kind, attempt]);
+  }, [reitNumber, kind, attempt, reports, page]);
 
   if (error) return (
     <div className="market-message" role="alert">
@@ -136,10 +140,15 @@ function DetailResults({reitNumber, kind}) {
   if (!result) return <p className="market-message" role="status">공식 자료를 조회하는 중입니다.</p>;
 
   const fields = columns[kind];
+  const totalPages = reports ? Math.max(1, Math.ceil(result.total / 10)) : 1;
+  function changePage(value) {
+    setResult(null);
+    setPage(value);
+  }
   return (
     <>
       <div className="market-result-info">
-        <span role="status">첫 페이지 {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
+        <span role="status">{reports ? `${page}페이지` : '첫 페이지'} {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
         <a className="text-button" href={result.source_url} target="_blank" rel="noreferrer">
           리츠정보시스템 원문 <ExternalLink size={13}/>
         </a>
@@ -156,6 +165,11 @@ function DetailResults({reitNumber, kind}) {
             ))}</tr>
           ))}</tbody>
         </table></div>}
+      {reports && totalPages > 1 && <nav className="catalog-pagination" aria-label="투자보고서 목록 페이지">
+        <button type="button" className="secondary" disabled={page === 1} onClick={() => changePage(page - 1)}>이전</button>
+        <span>{page} / {totalPages}</span>
+        <button type="button" className="secondary" disabled={page >= totalPages} onClick={() => changePage(page + 1)}>다음</button>
+      </nav>}
     </>
   );
 }
@@ -170,9 +184,10 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
   const choices = [...new Map([...records, ...(catalog?.examples || [])]
     .map(row => [String(row.reitsNo), row])).values()];
   const record = choices.find(row => String(row.reitsNo) === selected);
-  const {id, operation} = tabs[active];
+  const {id} = tabs[active];
+  const searchable = id === 'financials' || id === 'reports';
   const search = companySearchKey(financialSearch);
-  const filtered = id === 'financials' && search
+  const filtered = searchable && search
     ? choices.filter(row => companySearchKey(row.reitsNm).includes(search) || String(row.reitsNo) === search)
     : choices;
   const options = record && !filtered.includes(record) ? [record, ...filtered] : filtered;
@@ -214,7 +229,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         {id === 'amc' ? <AmcDashboard catalog={catalog} financials={financials} onSelectReit={openAmcReit}
           sync={quarterlySync} onSync={onQuarterlySync}/> : <>
         <div className="market-controls">
-          {id === 'financials' && <label>리츠명 검색
+          {searchable && <label>리츠명 검색
             <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
               onChange={event => setFinancialSearch(event.target.value)}/>
           </label>}
@@ -226,13 +241,10 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
               ))}
             </select>
           </label>
-          {operation && <><a className="text-button" href={apiDoc} target="_blank" rel="noreferrer">
-            공식 Open API 명세 <ExternalLink size={13}/>
-          </a>
-          <span className="market-endpoint">/{operation} · 명세상 일일 트래픽 1,000건</span></>}
+
         </div>
-        {id === 'financials' && search && <p className="market-message" role="status">검색 결과 {filtered.length}개</p>}
-        {id === 'financials' && quickReits.length > 0 && <div className="market-financial-quick">
+        {searchable && search && <p className="market-message" role="status">검색 결과 {filtered.length}개</p>}
+        {searchable && quickReits.length > 0 && <div className="market-financial-quick">
           <span>MY REITs</span>
           {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={String(reit.reitsNo) === selected}
             onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}

@@ -1,7 +1,7 @@
 """Single-owner PoC web service. Production team authentication is not implemented."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 import json,threading,argparse,time,re
 from .api_sample import API_SAMPLE_PATH
@@ -67,7 +67,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
     def do_GET(self):
-        path=urlsplit(self.path).path
+        url=urlsplit(self.path)
+        path=url.path
         if path=='/api/research/status':
             try:self.json_response(200,status())
             except (ValueError,OSError):self.json_response(500,{'error':'EVIDENCE_UNREADABLE'})
@@ -81,9 +82,15 @@ class Handler(SimpleHTTPRequestHandler):
             except (FetchError, ValueError, TypeError, OSError):
                 self.json_response(502, {'error': 'PUBLIC_FINANCIAL_QUERY_FAILED'})
             return
-        if match := re.fullmatch(r'/api/research/reits/([1-9][0-9]{0,8})/(companies|assets|disclosures|offerings)', path):
+        if match := re.fullmatch(r'/api/research/reits/([1-9][0-9]{0,8})/(companies|assets|disclosures|offerings|reports)', path):
+            page = '1'
+            if match[2] == 'reports':
+                values = parse_qs(url.query, keep_blank_values=True).get('page', ['1'])
+                if len(values) != 1 or not re.fullmatch(r'[1-9][0-9]{0,5}', values[0]):
+                    self.json_response(400, {'error': 'INVALID_REPORT_PAGE'});return
+                page = values[0]
             try:
-                self.json_response(200, market_detail(int(match[1]), match[2]))
+                self.json_response(200, market_detail(int(match[1]), match[2], int(page)))
             except LookupError:
                 self.json_response(404, {'error': 'REIT_NOT_IN_CATALOG'})
             except (FetchError, ValueError, OSError):
