@@ -1,0 +1,782 @@
+{
+  "source_status": "VERIFIED_OFFICIAL_DOCUMENTATION",
+  "source_url": "https://www.data.go.kr/data/15139797/openapi.do#/",
+  "operations": [
+    {
+      "method": "GET",
+      "url": "https://apis.data.go.kr/1613000/ReitsService/ReitsInfo/getReitsCmpnyList",
+      "summary": "부동산투자회사(리츠) 목록 조회",
+      "request_parameters": [
+        {
+          "name": "serviceKey",
+          "description": "공공데이터포털에서 받은 인증키",
+          "type": "string",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "pageNo",
+          "description": "페이지번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "numOfRows",
+          "description": "한 페이지 결과 수",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        }
+      ],
+      "responses": {
+        "3": {
+          "description": "NODATA_ERROR(데이터없음)"
+        },
+        "10": {
+          "description": "INVALID_REQUEST_PARAMETER_ERROR(잘못된 요청 파라메터)"
+        },
+        "11": {
+          "description": "NO_MANDATORY_REQUEST__PARAMETER_ERROR( 필수요청 파라메터가 없음)"
+        },
+        "200": {
+          "description": "성공",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "header": {
+                "type": "object",
+                "description": "header",
+                "properties": {
+                  "resultMsg": {
+                    "type": "string",
+                    "description": "결과메세지",
+                    "properties": {}
+                  },
+                  "resultCode": {
+                    "type": "string",
+                    "description": "결과코드",
+                    "properties": {}
+                  }
+                }
+              },
+              "body": {
+                "type": "object",
+                "description": "body",
+                "properties": {
+                  "totalCount": {
+                    "type": "integer",
+                    "description": "totalCount",
+                    "properties": {}
+                  },
+                  "items": {
+                    "type": "object",
+                    "description": "items",
+                    "properties": {
+                      "item": {
+                        "type": "object",
+                        "description": "item",
+                        "properties": {
+                          "dsrgnzDecsnDe": {
+                            "type": "string",
+                            "description": "해산결의일",
+                            "properties": {}
+                          },
+                          "reitsNo": {
+                            "type": "integer",
+                            "description": "리츠번호",
+                            "properties": {}
+                          },
+                          "reitsNm": {
+                            "type": "string",
+                            "description": "리츠명",
+                            "properties": {}
+                          },
+                          "amcNm": {
+                            "type": "string",
+                            "description": "자산관리회사명",
+                            "properties": {}
+                          },
+                          "reitsTyNm": {
+                            "type": "string",
+                            "description": "리츠유형명 ",
+                            "properties": {}
+                          },
+                          "cnfmAtCodeNm": {
+                            "type": "string",
+                            "description": "인가구분명",
+                            "properties": {}
+                          },
+                          "confmDe": {
+                            "type": "string",
+                            "description": "인가일(등록일)",
+                            "properties": {}
+                          },
+                          "pssrpCodeNm": {
+                            "type": "string",
+                            "description": "공모여부코드명",
+                            "properties": {}
+                          },
+                          "invtTrgetCodeNm": {
+                            "type": "string",
+                            "description": "대표투자대상코드명",
+                            "properties": {}
+                          },
+                          "assetsTotalAmount": {
+                            "type": "integer",
+                            "description": "자산총계(억원)",
+                            "properties": {}
+                          },
+                          "ratio": {
+                            "type": "number",
+                            "description": "배당수익률(%)",
+                            "properties": {}
+                          },
+                          "cmpnyCxfcNm": {
+                            "type": "string",
+                            "description": "회사 대표이사",
+                            "properties": {}
+                          },
+                          "cmpnyTelNo": {
+                            "type": "string",
+                            "description": "회사 대표전화번호",
+                            "properties": {}
+                          },
+                          "cmpnyAddr": {
+                            "type": "string",
+                            "description": "회사 주소",
+                            "properties": {}
+                          },
+                          "bsnsPurps": {
+                            "type": "string",
+                            "description": "사업목적",
+                            "properties": {}
+                          },
+                          "lstDe": {
+                            "type": "string",
+                            "description": "상장일",
+                            "properties": {}
+                          },
+                          "stpageDe": {
+                            "type": "string",
+                            "description": "상장폐지일",
+                            "properties": {}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "numOfRows": {
+                    "type": "integer",
+                    "description": "numOfRows",
+                    "properties": {}
+                  },
+                  "pageNo": {
+                    "type": "integer",
+                    "description": "pageNo",
+                    "properties": {}
+                  }
+                }
+              }
+            },
+            "xml": {
+              "name": "response"
+            }
+          }
+        }
+      },
+      "actual_response_status": "UNVERIFIED_NO_KEY"
+    },
+    {
+      "method": "GET",
+      "url": "https://apis.data.go.kr/1613000/ReitsService/ReitsInfo/getReitsInvtTrgtList",
+      "summary": "부동산투자회사(리츠)별 투자대상 목록 조회",
+      "request_parameters": [
+        {
+          "name": "serviceKey",
+          "description": "공공데이터포털에서 받은 인증키",
+          "type": "string",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "pageNo",
+          "description": "페이지번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "numOfRows",
+          "description": "한 페이지 결과 수",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "reitsNo",
+          "description": "리츠번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        }
+      ],
+      "responses": {
+        "3": {
+          "description": "NODATA_ERROR(데이터없음)"
+        },
+        "10": {
+          "description": "INVALID_REQUEST_PARAMETER_ERROR(잘못된 요청 파라메터)"
+        },
+        "11": {
+          "description": "NO_MANDATORY_REQUEST__PARAMETER_ERROR( 필수요청 파라메터가 없음)"
+        },
+        "200": {
+          "description": "성공",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "header": {
+                "type": "object",
+                "description": "header",
+                "properties": {
+                  "resultMsg": {
+                    "type": "string",
+                    "description": "결과메세지",
+                    "properties": {}
+                  },
+                  "resultCode": {
+                    "type": "string",
+                    "description": "결과코드",
+                    "properties": {}
+                  }
+                }
+              },
+              "body": {
+                "type": "object",
+                "description": "body",
+                "properties": {
+                  "totalCount": {
+                    "type": "integer",
+                    "description": "totalCount",
+                    "properties": {}
+                  },
+                  "items": {
+                    "type": "object",
+                    "description": "items",
+                    "properties": {
+                      "item": {
+                        "type": "object",
+                        "description": "item",
+                        "properties": {
+                          "reitsNo": {
+                            "type": "integer",
+                            "description": "리츠번호",
+                            "properties": {}
+                          },
+                          "reitsNm": {
+                            "type": "string",
+                            "description": "리츠명",
+                            "properties": {}
+                          },
+                          "lstAtCodeNm": {
+                            "type": "string",
+                            "description": "상장여부코드명",
+                            "properties": {}
+                          },
+                          "lstDe": {
+                            "type": "string",
+                            "description": "상장일",
+                            "properties": {}
+                          },
+                          "invtTrgtNm": {
+                            "type": "string",
+                            "description": "부동산명",
+                            "properties": {}
+                          },
+                          "invtTrgtTypeNm": {
+                            "type": "string",
+                            "description": "부동산 투자구분명",
+                            "properties": {}
+                          },
+                          "invtTrgtCodeNm": {
+                            "type": "string",
+                            "description": "대표투자대상코드명",
+                            "properties": {}
+                          },
+                          "invtTrgtAddr": {
+                            "type": "string",
+                            "description": "부동산 주소",
+                            "properties": {}
+                          },
+                          "landArea": {
+                            "type": "integer",
+                            "description": "대지면적(㎡)",
+                            "properties": {}
+                          },
+                          "floorArea": {
+                            "type": "integer",
+                            "description": "연면적(㎡)",
+                            "properties": {}
+                          },
+                          "competDe": {
+                            "type": "string",
+                            "description": "완공일자",
+                            "properties": {}
+                          },
+                          "ratio": {
+                            "type": "number",
+                            "description": "배당수익률(%)",
+                            "properties": {}
+                          },
+                          "cnfmAtDe": {
+                            "type": "string",
+                            "description": "인가일",
+                            "properties": {}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "numOfRows": {
+                    "type": "integer",
+                    "description": "numOfRows",
+                    "properties": {}
+                  },
+                  "pageNo": {
+                    "type": "integer",
+                    "description": "pageNo",
+                    "properties": {}
+                  }
+                }
+              }
+            },
+            "xml": {
+              "name": "response"
+            }
+          }
+        }
+      },
+      "actual_response_status": "UNVERIFIED_NO_KEY"
+    },
+    {
+      "method": "GET",
+      "url": "https://apis.data.go.kr/1613000/ReitsService/ReitsInfo/getReitsPblntfList",
+      "summary": "부동산투자회사(리츠)별 공시사항 목록 조회",
+      "request_parameters": [
+        {
+          "name": "serviceKey",
+          "description": "공공데이터포털에서 받은 인증키",
+          "type": "string",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "pageNo",
+          "description": "페이지번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "numOfRows",
+          "description": "한 페이지 결과 수",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "reitsNo",
+          "description": "리츠번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        }
+      ],
+      "responses": {
+        "3": {
+          "description": "NODATA_ERROR(데이터없음)"
+        },
+        "10": {
+          "description": "INVALID_REQUEST_PARAMETER_ERROR(잘못된 요청 파라메터)"
+        },
+        "11": {
+          "description": "NO_MANDATORY_REQUEST__PARAMETER_ERROR( 필수요청 파라메터가 없음)"
+        },
+        "200": {
+          "description": "성공",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "header": {
+                "type": "object",
+                "description": "header",
+                "properties": {
+                  "resultMsg": {
+                    "type": "string",
+                    "description": "결과메세지",
+                    "properties": {}
+                  },
+                  "resultCode": {
+                    "type": "string",
+                    "description": "결과코드",
+                    "properties": {}
+                  }
+                }
+              },
+              "body": {
+                "type": "object",
+                "description": "body",
+                "properties": {
+                  "totalCount": {
+                    "type": "integer",
+                    "description": "totalCount",
+                    "properties": {}
+                  },
+                  "items": {
+                    "type": "object",
+                    "description": "items",
+                    "properties": {
+                      "item": {
+                        "type": "object",
+                        "description": "item",
+                        "properties": {
+                          "councilOdr": {
+                            "type": "integer",
+                            "description": "이사회  차수",
+                            "properties": {}
+                          },
+                          "reitsNo": {
+                            "type": "integer",
+                            "description": "리츠번호",
+                            "properties": {}
+                          },
+                          "reitsNm": {
+                            "type": "string",
+                            "description": "리츠명",
+                            "properties": {}
+                          },
+                          "pblntfNo": {
+                            "type": "integer",
+                            "description": "공시사항 번호",
+                            "properties": {}
+                          },
+                          "changeCont": {
+                            "type": "string",
+                            "description": "변경내용 및 사유",
+                            "properties": {}
+                          },
+                          "cmpnySeCodeNm": {
+                            "type": "string",
+                            "description": "리츠유형 코드명",
+                            "properties": {}
+                          },
+                          "pblntfCodeNm": {
+                            "type": "string",
+                            "description": "공시사항 코드명",
+                            "properties": {}
+                          },
+                          "pblntfDe": {
+                            "type": "string",
+                            "description": "공시일자",
+                            "properties": {}
+                          },
+                          "occrrncDe": {
+                            "type": "string",
+                            "description": "공시사항 사유발생일자",
+                            "properties": {}
+                          },
+                          "updtAt": {
+                            "type": "string",
+                            "description": "기재정정여부(Y/N)",
+                            "properties": {}
+                          },
+                          "progrsCodeNm": {
+                            "type": "string",
+                            "description": "진행상태코드명",
+                            "properties": {}
+                          },
+                          "gmtsckSeCodeNm": {
+                            "type": "string",
+                            "description": "주주총회 구분코드명",
+                            "properties": {}
+                          },
+                          "gmtsckYear": {
+                            "type": "string",
+                            "description": "주주총회 년도",
+                            "properties": {}
+                          },
+                          "gmtsckOdr": {
+                            "type": "integer",
+                            "description": "주주총회 차수",
+                            "properties": {}
+                          },
+                          "councilYear": {
+                            "type": "string",
+                            "description": "이사회 년도",
+                            "properties": {}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "numOfRows": {
+                    "type": "integer",
+                    "description": "numOfRows",
+                    "properties": {}
+                  },
+                  "pageNo": {
+                    "type": "integer",
+                    "description": "pageNo",
+                    "properties": {}
+                  }
+                }
+              }
+            },
+            "xml": {
+              "name": "response"
+            }
+          }
+        }
+      },
+      "actual_response_status": "UNVERIFIED_NO_KEY"
+    },
+    {
+      "method": "GET",
+      "url": "https://apis.data.go.kr/1613000/ReitsService/ReitsInfo/getReitsPssrpList",
+      "summary": "부동산투자회사(리츠)별 공모현황 목록 조회",
+      "request_parameters": [
+        {
+          "name": "serviceKey",
+          "description": "공공데이터포털에서 받은 인증키",
+          "type": "string",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "pageNo",
+          "description": "페이지번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "numOfRows",
+          "description": "한 페이지 결과 수",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        },
+        {
+          "name": "reitsNo",
+          "description": "리츠번호",
+          "type": "integer",
+          "required": true,
+          "in": "query"
+        }
+      ],
+      "responses": {
+        "3": {
+          "description": "NODATA_ERROR(데이터없음)"
+        },
+        "10": {
+          "description": "INVALID_REQUEST_PARAMETER_ERROR(잘못된 요청 파라메터)"
+        },
+        "11": {
+          "description": "NO_MANDATORY_REQUEST__PARAMETER_ERROR( 필수요청 파라메터가 없음)"
+        },
+        "200": {
+          "description": "성공",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "header": {
+                "type": "object",
+                "description": "header",
+                "properties": {
+                  "resultMsg": {
+                    "type": "string",
+                    "description": "결과메세지",
+                    "properties": {}
+                  },
+                  "resultCode": {
+                    "type": "string",
+                    "description": "결과코드",
+                    "properties": {}
+                  }
+                }
+              },
+              "body": {
+                "type": "object",
+                "description": "body",
+                "properties": {
+                  "totalCount": {
+                    "type": "integer",
+                    "description": "totalCount",
+                    "properties": {}
+                  },
+                  "items": {
+                    "type": "object",
+                    "description": "items",
+                    "properties": {
+                      "item": {
+                        "type": "object",
+                        "description": "item",
+                        "properties": {
+                          "reitsNo": {
+                            "type": "integer",
+                            "description": "리츠번호",
+                            "properties": {}
+                          },
+                          "reitsNm": {
+                            "type": "string",
+                            "description": "리츠명",
+                            "properties": {}
+                          },
+                          "amcNo": {
+                            "type": "integer",
+                            "description": "자산관리회사번호",
+                            "properties": {}
+                          },
+                          "amcNm": {
+                            "type": "string",
+                            "description": "자산관리회사명",
+                            "properties": {}
+                          },
+                          "stockCo": {
+                            "type": "string",
+                            "description": "주식수",
+                            "properties": {}
+                          },
+                          "rcritAmount": {
+                            "type": "integer",
+                            "description": "모집가액(원)",
+                            "properties": {}
+                          },
+                          "rcritMethod": {
+                            "type": "string",
+                            "description": "모집방법",
+                            "properties": {}
+                          },
+                          "subscrptDe": {
+                            "type": "string",
+                            "description": "청약일정",
+                            "properties": {}
+                          },
+                          "payDe": {
+                            "type": "string",
+                            "description": "납입일",
+                            "properties": {}
+                          },
+                          "rcritAmountPerStock": {
+                            "type": "string",
+                            "description": "주당모집가격",
+                            "properties": {}
+                          },
+                          "subscrptPlace": {
+                            "type": "string",
+                            "description": "청약장소",
+                            "properties": {}
+                          },
+                          "mngtCmpnyNm": {
+                            "type": "string",
+                            "description": "대표주관회사",
+                            "properties": {}
+                          },
+                          "headOfficeAddr": {
+                            "type": "string",
+                            "description": "본점소재지",
+                            "properties": {}
+                          },
+                          "chargerInfo": {
+                            "type": "string",
+                            "description": "담당자연락처",
+                            "properties": {}
+                          },
+                          "invtTrgtNm": {
+                            "type": "string",
+                            "description": "투자부동산명",
+                            "properties": {}
+                          },
+                          "bsnsPlan": {
+                            "type": "string",
+                            "description": "사업 계획",
+                            "properties": {}
+                          },
+                          "rcritStockCo": {
+                            "type": "integer",
+                            "description": "모집주식수량(건)",
+                            "properties": {}
+                          },
+                          "rcritStockAmount": {
+                            "type": "integer",
+                            "description": "모집주식금액(원)",
+                            "properties": {}
+                          },
+                          "subscrptStockCo": {
+                            "type": "integer",
+                            "description": "청약주식수량(건)",
+                            "properties": {}
+                          },
+                          "subscrptStockAmount": {
+                            "type": "integer",
+                            "description": "청약주식금액(원)",
+                            "properties": {}
+                          },
+                          "subscrptStockRt": {
+                            "type": "number",
+                            "description": "청약주식비율(%)",
+                            "properties": {}
+                          },
+                          "asignStockCo": {
+                            "type": "integer",
+                            "description": "배정주식수량(건)",
+                            "properties": {}
+                          },
+                          "asignStockAmount": {
+                            "type": "integer",
+                            "description": "배정주식금액(원)",
+                            "properties": {}
+                          },
+                          "asignStockRt": {
+                            "type": "number",
+                            "description": "배정주식비율(%)",
+                            "properties": {}
+                          },
+                          "isuStockSum": {
+                            "type": "integer",
+                            "description": "발행 주식합계(건)",
+                            "properties": {}
+                          },
+                          "gnrlStockSum": {
+                            "type": "integer",
+                            "description": "일반청약 주식합계(건)",
+                            "properties": {}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "numOfRows": {
+                    "type": "integer",
+                    "description": "numOfRows",
+                    "properties": {}
+                  },
+                  "pageNo": {
+                    "type": "integer",
+                    "description": "pageNo",
+                    "properties": {}
+                  }
+                }
+              }
+            },
+            "xml": {
+              "name": "response"
+            }
+          }
+        }
+      },
+      "actual_response_status": "UNVERIFIED_NO_KEY"
+    }
+  ]
+}

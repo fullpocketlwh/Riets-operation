@@ -1,0 +1,177 @@
+import React, {useState} from 'react';
+import {ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Search} from 'lucide-react';
+import {balanceAmount, buildAmcPortfolio, companySearchKey} from './amcPortfolio.js';
+
+const numberFormat = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
+const amountLabel = amount => amount == null ? '—' : numberFormat.format(Number(amount) / 100_000_000);
+const snapshotFormat = new Intl.DateTimeFormat('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium'});
+const AMC_PAGE_SIZE = 6;
+const REIT_PAGE_SIZE = 8;
+function compareAmounts(a, b) {
+  if (a === b) return 0;
+  if (b === null || (a !== null && a > b)) return -1;
+  return 1;
+}
+
+const amcSort = {
+  assets: (a, b) => compareAmounts(a.totalAssets, b.totalAssets),
+  count: (a, b) => b.reits.length - a.reits.length,
+  name: () => 0,
+};
+
+function periodLabel(row, financials) {
+  if (!financials) return '분기 자료 수집 전';
+  if (row.inQuarter) {
+    const asof = row.quarterReport.asof;
+    if (row.quarterReport.queryFailed) return `${asof} · 재조회 실패`;
+    return row.assets === null ? `${asof} · 자산총계 미확인` : asof;
+  }
+  if (row.quarterReport?.queryFailed) return '재무 조회 실패';
+  if (row.quarterReport?.chartChecked) return '공식 차트에 해당 분기 재무 없음';
+  return '분기 재무 미조회';
+}
+
+function Pages({label, page, total, onChange}) {
+  if (total < 2) return null;
+  return <nav className="amc-pages" aria-label={label}>
+    <button type="button" aria-label={`${label} 이전`} disabled={page === 1} onClick={() => onChange(page - 1)}><ChevronLeft size={16}/></button>
+    <span>{page} / {total}</span>
+    <button type="button" aria-label={`${label} 다음`} disabled={page === total} onClick={() => onChange(page + 1)}><ChevronRight size={16}/></button>
+  </nav>;
+}
+
+export default function AmcDashboard({catalog, financials, onSelectReit, sync, onSync}) {
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('count');
+  const [amcPage, setAmcPage] = useState(1);
+  const [reitPage, setReitPage] = useState(1);
+  const [selectedId, setSelectedId] = useState(null);
+  const amcs = catalog?.lists.find(listing => listing.kind === 'amc');
+  const reits = catalog?.lists.find(listing => listing.kind === 'reits');
+
+  if (!amcs || !reits) return <p className="market-message" role="status">AMC와 리츠 목록을 불러오는 중입니다.</p>;
+
+  const {portfolios, selfManaged, unmatched} = buildAmcPortfolio(amcs.records, reits.records, financials);
+  let checked = 0;
+  let failed = 0;
+  for (const reit of reits.records) {
+    const record = financials?.records[reit.reitsNo];
+    if (record?.queryFailed) failed += 1;
+    else if (record?.chartChecked || record?.asof) checked += 1;
+  }
+  const waiting = reits.records.length - checked - failed;
+  const published = portfolios.reduce((sum, amc) => sum + amc.covered, 0);
+  const quarter = financials && `${financials.end.slice(0, 4)}년 ${Number(financials.end.slice(5, 7)) / 3}분기`;
+  const rows = portfolios.filter(row => companySearchKey(row.mberNm).includes(companySearchKey(query)))
+    .sort((a, b) => amcSort[sort](a, b) || a.mberNm.localeCompare(b.mberNm, 'ko'));
+  const amcPages = Math.max(1, Math.ceil(rows.length / AMC_PAGE_SIZE));
+  const currentAmcPage = Math.min(amcPage, amcPages);
+  const visibleAmcs = rows.slice((currentAmcPage - 1) * AMC_PAGE_SIZE, currentAmcPage * AMC_PAGE_SIZE);
+  const selected = rows.find(row => row.mberNo === selectedId) || rows[0];
+  const portfolioRows = selected?.reits.slice().sort((a, b) =>
+    compareAmounts(a.assets, b.assets) || a.reitsNm.localeCompare(b.reitsNm, 'ko'));
+  const reitPages = Math.max(1, Math.ceil((portfolioRows?.length ?? 0) / REIT_PAGE_SIZE));
+  const currentReitPage = Math.min(reitPage, reitPages);
+  const visibleReits = portfolioRows?.slice((currentReitPage - 1) * REIT_PAGE_SIZE, currentReitPage * REIT_PAGE_SIZE);
+
+  function selectAmc(row) {
+    setReitPage(1);
+    setSelectedId(row.mberNo);
+  }
+
+  return (
+    <div className="amc-dashboard">
+      <header className="amc-heading">
+        <div>
+          <h3>AMC별 운용 현황</h3>
+          <p role="status">공식 재무 조회 {checked} / {reits.records.length}개 · 자산 합계에 포함된 리츠 {published}개
+            {failed > 0 && ` · 조회 실패 ${failed}개`}{waiting > 0 && ` · 미조회 ${waiting}개`}</p>
+          {sync?.running && <p>전체 분기 재무를 갱신 중입니다.</p>}
+        </div>
+        {quarter && <div className="amc-quarter"><strong>{quarter}</strong><span>{financials.start} ~ {financials.end}</span></div>}
+      </header>
+      <div className="amc-workspace">
+        <section className="amc-directory" aria-labelledby="amc-directory-title">
+          <div className="amc-directory-header">
+            <h4 id="amc-directory-title">운용사 목록</h4>
+            <label className="amc-search"><Search size={16} aria-hidden="true"/><input aria-label="AMC 검색" type="search" placeholder="운용사명 검색" value={query} onChange={event => {
+              setAmcPage(1);
+              setReitPage(1);
+              setQuery(event.target.value);
+            }}/></label>
+            <div className="amc-directory-sort">
+              <span role="status">{rows.length}곳</span>
+              <select aria-label="운용사 정렬" value={sort} onChange={event => {setSort(event.target.value); setAmcPage(1);}}>
+                <option value="count">운용 리츠 많은 순</option>
+                <option value="assets">확인 자산 합계순</option>
+                <option value="name">가나다순</option>
+              </select>
+            </div>
+          </div>
+          {selected && <label className="amc-compact-picker"><span>운용사 선택</span>
+            <select value={String(selected.mberNo)} onChange={event => selectAmc(rows.find(row => String(row.mberNo) === event.target.value))}>
+              {rows.map(row => <option key={row.mberNo} value={row.mberNo}>{row.mberNm} · {row.reits.length}개</option>)}
+            </select>
+          </label>}
+          <div className="amc-full-picker"><ul className="amc-list">{visibleAmcs.map(row => (
+            <li key={row.mberNo}>
+              <button type="button" aria-pressed={row === selected} aria-controls="amc-portfolio" onClick={() => selectAmc(row)}>
+                <strong>{row.mberNm}</strong><ChevronRight size={16} aria-hidden="true"/>
+                <span>리츠 {row.reits.length}개</span>
+                <span>{row.totalAssets === null ? '자산 미확인' : `${amountLabel(row.totalAssets)}억 원 · ${row.covered}개 확인`}</span>
+              </button>
+            </li>
+          ))}</ul>
+          <Pages label="운용사 목록 페이지" page={currentAmcPage} total={amcPages} onChange={setAmcPage}/></div>
+          {!rows.length && <p className="amc-empty">검색 조건에 맞는 운용사가 없습니다.</p>}
+        </section>
+        {selected && <section id="amc-portfolio" aria-labelledby="amc-portfolio-title">
+          <div className="amc-detail-heading">
+            <div><h4 id="amc-portfolio-title">{selected.mberNm}</h4>
+              {selected.cnfmDt && <p>{selected.cnfmNm || '인가'} · {selected.cnfmDt}</p>}
+            </div>
+            <a className="text-button" href={`https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearchTab?pmn=72&no=${encodeURIComponent(selected.mberNo)}`}
+              target="_blank" rel="noreferrer">AMC 원문 <ExternalLink size={13}/></a>
+          </div>
+          <dl className="amc-metrics">
+            <div className="amc-metric-primary"><dt>확인 자산 합계</dt><dd>{selected.totalAssets === null ? '미확인' : <>{amountLabel(selected.totalAssets)} <small>억 원</small></>}</dd></div>
+            <div><dt>운용 리츠</dt><dd>{selected.reits.length}<small>개</small></dd></div>
+            <div><dt>자산 확인 리츠</dt><dd>{selected.covered}<small> / {selected.reits.length}개</small></dd></div>
+          </dl>
+          <p className="amc-coverage">{quarter ? '이번 분기 자산총계가 확인된 리츠만 합계에 포함됩니다.' : '최신 분기 재무 자료를 불러오는 중입니다.'}</p>
+          <div className="amc-reits-heading"><h5>운용 리츠별 재무</h5><span>단위 억 원</span></div>
+          {visibleReits.length ? <ul className="amc-reits" aria-label="선택한 AMC의 운용 리츠">{visibleReits.map(reit => (
+            <li key={reit.reitsNo}>
+              <div className="amc-reit-identity">
+                <button type="button" className="amc-reit-link" onClick={() => onSelectReit(reit)}>{reit.reitsNm}<ArrowUpRight size={14} aria-hidden="true"/></button>
+                <p>{reit.invtTrgetNm?.trim() || '미분류'} · {periodLabel(reit, financials)}</p>
+              </div>
+              <dl className="amc-reit-numbers">
+                <div><dt>자산</dt><dd>{amountLabel(reit.assets)}</dd></div>
+                <div><dt>부채</dt><dd>{amountLabel(reit.inQuarter ? balanceAmount(reit.quarterReport.debtSum) : null)}</dd></div>
+                <div><dt>자본</dt><dd>{amountLabel(reit.inQuarter ? balanceAmount(reit.quarterReport.caplSum) : null)}</dd></div>
+              </dl>
+            </li>
+          ))}</ul> : <p className="amc-empty">공개 리츠 목록에서 연결된 리츠가 없습니다.</p>}
+          <Pages label="운용 리츠 목록 페이지" page={currentReitPage} total={reitPages} onChange={setReitPage}/>
+        </section>}
+      </div>
+      <details className="amc-method">
+        <summary>집계 기준 및 공식 출처</summary>
+        <p>공식 목록의 전체 리츠에서 최근 종료된 달력 분기의 재무 차트를 조회합니다. 자산총계가 확인된 리츠를 운용사별로 합산합니다. AMC 집계에서는 자기관리리츠 {selfManaged}개{unmatched > 0 && `와 운용사 미연결 ${unmatched}개`}를 제외합니다.
+          {financials?.checked_at && ` 최근 조회일 ${snapshotFormat.format(new Date(financials.checked_at))}.`}</p>
+        <div className="amc-source-links">
+          <a className="text-button" href={amcs.source_url} target="_blank" rel="noreferrer">공식 AMC 목록 <ExternalLink size={13}/></a>
+          <a className="text-button" href={reits.source_url} target="_blank" rel="noreferrer">공식 리츠 목록 <ExternalLink size={13}/></a>
+          {financials && <a className="text-button" href={financials.source_url} target="_blank" rel="noreferrer">공식 투자보고서 <ExternalLink size={13}/></a>}
+        </div>
+        <p><button type="button" className="secondary" disabled={sync?.running} onClick={() => onSync(!waiting && !failed)}>
+          {sync?.running ? '전체 재무 갱신 중' : waiting || failed ? '미조회·실패 자료 이어서 조회' : '전체 분기 재무 갱신'}
+        </button></p>
+        {(sync?.requestError || sync?.last_error) && <p className="amc-coverage" role="status">
+          {sync.requestError || '재무 갱신이 중단됐습니다. 위 버튼에서 다시 실행할 수 있습니다.'}
+        </p>}
+      </details>
+    </div>
+  );
+}

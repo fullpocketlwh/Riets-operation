@@ -1,0 +1,85 @@
+# RE:IT — 리츠 운용 워크스페이스
+
+개인·내부 팀 도입을 검토하기 위한 한국어 웹앱 초기 버전입니다. Node.js 24, React 19, Vite 6을 사용합니다.
+
+## Claude Code와 Codex 공동 작업
+
+공통 규칙은 [AGENTS.md](AGENTS.md), Claude Code 연결 파일은 [CLAUDE.md](CLAUDE.md)입니다. [TASKS.md](TASKS.md)에서 담당 범위를 확인하고 [HANDOFF.md](HANDOFF.md)에서 최근 검증과 남은 결정을 확인할 수 있습니다. [착수 전 설계 패키지](docs/design-package.md)는 현재 앱의 PoC와 별도로 검토합니다.
+
+## 실행
+
+```sh
+cd /workspace/Riets-operation
+npm ci --cache /workspace/.npm-cache
+npm run dev -- --port 3000 --strictPort
+```
+
+프로덕션 번들: `npm run build`, 번들 확인: `npm run preview -- --port 3000 --strictPort`.
+
+검증: `npm test`, `npx playwright test`. 브라우저 테스트는 `/usr/bin/chromium`을 사용합니다. 다른 환경에서는 `playwright.config.js`의 실행 경로를 설치된 Chromium에 맞추세요.
+
+## 현재 구현
+
+- 사용자가 지정한 3개 리츠를 기본 등록
+- 구조·배당·재무·공시 정보의 수동 등록. 기준일과 HTTP(S) 원문 링크 필수. 가공의 재무 수치나 법정 기한은 제공하지 않음
+- 업무 종류: 투자보고서, 자금집행, 부가세, 재산세, 교통유발부담금, 기타
+- 첫 마감일과 월·분기·반기·연 반복 설정, 담당자와 메모, 검색·필터·월간 캘린더
+- 완료 처리 시 반복 업무의 다음 일정 생성. 1월 31일 → 2월 말일 → 3월 31일처럼 최초 일자를 유지. 공휴일 조정과 법적 기한 자동 판정은 미구현
+- 주간 메일 수신 주소·요일·시간·D-day 설정, 기한 초과 및 향후 28일 미완료 업무 메일 미리보기
+- 브라우저 localStorage에 업무·정보·설정·활동 내역 저장. JSON 백업 다운로드
+
+## 현재 범위와 다음 단계
+
+실제 이메일 발송, 예약 실행, 공시 API 수집, 전체 리츠 검색, 팀 공동 저장, 사용자 인증, 첨부 증빙, 업무 수정·삭제, 백업 복원은 아직 구현되지 않았습니다. 알림 설정은 예약 발송을 시작하지 않습니다. 활동 기록은 이메일 발송 증빙이 아닙니다. 새로고침하면 대시보드로 이동하지만 입력한 데이터는 같은 브라우저에 유지됩니다.
+
+현재 데이터는 이 브라우저·접속 주소에만 존재합니다. 다른 브라우저·주소에서는 공유되지 않고 브라우저 데이터 삭제 시 사라집니다. 실제 운용 자료를 넣거나 다수 사용자에게 공개하기 전에 인증·접근권한·서버 DB·감사 기록·백업 복원을 구현해야 합니다.
+
+우선순위는 다음과 같습니다.
+
+1. **리츠 정보**: 리츠정보시스템 API의 이용 조건·식별자·제공 필드·과거 자료 범위 확인 → 서버 어댑터 → 원문·정정 이력·기준일을 보존하는 수집. 배당·재무의 단위와 회계 기간을 통일하고 전체 리츠 비교·검색 제공.
+2. **운용 업무**: 기한 근거 검토, 수정·삭제·완료 취소, 제출 증빙, 담당·검토 권한, 다중 연간 납부기한과 예외 일정 지원.
+3. **팀·발송**: 인증과 서버 DB, 메일 공급자, 한국 시간 예약 작업, 발송 중복 방지·재시도·이력. 비밀키는 서버 측 환경 설정에만 보관.
+4. **시장 정보**: 출처 사용 조건 확인 후 뉴스·딜 수집, 중복 기사 병합, 추진·계약·종결 단계 구분.
+
+API와 이메일 공급자는 아직 선정·연결하지 않았으며, 특정 API의 존재하는 엔드포인트나 필드를 가정하지 않습니다. 현재 실행에는 API 키나 외부 서비스 자격 증명이 필요하지 않습니다.
+
+## 리츠 인텔리전스 Phase 0·1 / 공시 데이터 웹 화면
+
+기존 앱을 유지하며 공식 출처 확인·증거 기반 파싱을 위한 Python PoC와 웹 화면을 추가했습니다. 초기 접속 검증의 결과는 아래 실측 보고서에 남겼습니다. 상세 결과: [실측 보고서](docs/research/PHASE-0-1.md), [출처·잠정 데이터 사전](docs/research/SOURCES-AND-SCHEMA.md), [원본 요청](docs/research/REQUEST.md).
+
+통합 웹앱(리츠·운용 업무 + 공시 데이터)의 현재 실행 방법:
+
+```sh
+cd /workspace/Riets-operation
+npm ci --cache /workspace/.npm-cache
+npm run build
+python3 -m venv .venv-poc
+.venv-poc/bin/python -m pip install --cache-dir /workspace/.pip-cache -r requirements-poc.txt
+PYTHONPATH=research .venv-poc/bin/python -m reit_poc.server --host 0.0.0.0 --port 3000
+```
+
+`npm run preview`만 사용하면 기존 정적 화면은 표시되지만 새 수집 API는 동작하지 않습니다. 위 Python 서버를 사용하세요. 포트가 이미 사용 중이면 실행 중인 동일 앱인지 확인하고 재사용하며 다른 시스템 서비스를 종료하지 마세요. 개발 시 Python 서버를 3000에 두고 Vite를 `npm run dev -- --port 5173 --strictPort`로 실행하면 `/api`가 프록시됩니다.
+
+웹의 **공시 데이터 → 공식 출처 접속 확인**은 사용자 요청서의 공개 URL 8곳만 확인합니다. 보고서 전체 다운로드/유료 API/LLM/대량 수집은 실행하지 않습니다. 실제 결과는 `research/evidence/latest.json`, 원문은 필요시 `research/data/`에 보관합니다. 실패는 UI에 그대로 표시하며 웹페이지 접속 성공을 API·재무 파싱 검증 성공으로 취급하지 않습니다. 이 서버는 단일 소유자용 PoC이며 외부 팀에 공개하기 위한 애플리케이션 인증·사용자 권한은 없습니다.
+
+AMC 대시보드는 한국시간 기준 최근 종료 분기의 자산·부채·자본을 전체 리츠의 공식 재무 차트에서 조회합니다. AMC를 선택하기 전에 공통 집계에 반영합니다. **집계 기준 및 공식 출처**에서 전체 분기 재무를 갱신할 수 있습니다. 터미널에서는 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.quarterly_financials`로 미조회·실패 항목부터 이어서 확인하며, `--refresh`로 이미 확인한 항목도 다시 조회합니다.
+
+기술검증 CLI:
+
+```sh
+PYTHONPATH=research .venv-poc/bin/python -m reit_poc probe
+# 다음 명령의 URL은 목록/네트워크에서 실제 관찰한 PDF 주소만 사용해야 합니다.
+# PYTHONPATH=research .venv-poc/bin/python -m reit_poc download-pdf --url "$OBSERVED_PDF_URL" --type investment_report
+# PYTHONPATH=research .venv-poc/bin/python -m reit_poc parse-pdf "$DOWNLOADED_PDF_PATH" --output research/data/extraction.json
+PYTHONPATH=research .venv-poc/bin/python -m unittest discover -s research/tests -v
+npm test
+npx playwright test
+```
+
+브라우저 테스트는 Vite 5173과 통합 서버 3000을 자동으로 시작하거나 기존 앱을 재사용합니다. 먼저 빌드와 Python 설치가 필요합니다. Python 테스트의 PDF/HTTP 자료는 명시적 합성 테스트이며 실제 보고서 검증 성과로 집계하지 않습니다. 실제 공식 문서·파싱 JSON·원문 대사 결과는 접근 허용 후 생성해야 합니다. API 상세명세·인증 변수·DB Migration·전체 수집기는 Phase 1 실측 뒤 확정합니다.
+
+## 최신: API 우선 수집과 실제 표본
+
+[설정 적용 후 실측 보고서](docs/research/FOLLOWUP.md)를 참조하세요. API 명세 8개 기능을 확보했고 서비스키 적용 후 두 API를 호출했으며 HTTP 400 및 제공기관 코드 10을 받았습니다. 정상 응답 데이터는 아직 없습니다. 공개 웹 목록·이사회 상세와 공식 PDF 3건을 확보했습니다. 케이비용인아산리테일 상세 화면에 실제 재무·차입금 표본과 원본 PDF를 표시합니다. 전시장/전체 보고서를 다운로드하지 않았습니다. PDF는 API에 없는 상세 정보의 표본 보완용입니다. 이전의 “0건/네트워크 차단” 설명은 과거 이력이며 최신 상태는 서버 `/api/research/status`에서 확인합니다.
+
+실제 문서 검사 3개를 포함해 Python 검사 19개, 기존 도메인 7개, 브라우저 검사 4개가 통과했습니다. 한국어 OCR은 로컬 Tesseract와 검증한 공식 모델로 의사록 2쪽에만 적용했습니다. 추가 OCR·교차 유형 검증과 실제 API 응답·DB 연결은 남아 있습니다.

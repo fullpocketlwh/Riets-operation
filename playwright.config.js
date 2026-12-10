@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests/browser',use:{baseURL:'http://127.0.0.1:5173',headless:true,launchOptions:{executablePath:'/usr/bin/chromium',args:['--no-sandbox']}},webServer:[{command:'npm run dev -- --port 5173 --strictPort',url:'http://127.0.0.1:5173',reuseExistingServer:true},{command:'PYTHONPATH=research .venv-poc/bin/python -m reit_poc.server --host 127.0.0.1 --port 3000',url:'http://127.0.0.1:3000/api/research/status',reuseExistingServer:true}],reporter:'list'});

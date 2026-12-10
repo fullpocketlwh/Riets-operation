@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+test('create, complete recurring task, persist, register sourced information and preview digest',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await expect(page.getByRole('heading',{name:'리츠 운용, 한눈에.'})).toBeVisible();
+ await page.getByRole('button',{name:'업무 등록',exact:true}).first().click();
+ const dialog=page.getByRole('dialog');await dialog.locator('[name=title]').fill('재산세 납부 확인');await dialog.locator('[name=due]').fill('2026-12-10');await dialog.locator('[name=cycle]').selectOption('monthly');await dialog.locator('[name=owner]').fill('담당자');await dialog.getByRole('button',{name:'업무 등록',exact:true}).click();
+ await expect(page.getByText('재산세 납부 확인',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'완료',exact:true}).click();await page.reload();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('reit-workspace-v1')).tasks.map(t=>[t.due,t.done]))).toEqual([['2026-12-10',true],['2027-01-10',false]]);
+ await page.getByRole('navigation').getByRole('button',{name:'리츠 정보'}).click();
+ await page.getByRole('button',{name:'공시 정보 등록',exact:true}).click();
+ await dialog.locator('[name=type]').selectOption('financial');await dialog.locator('[name=asof]').fill('2026-09-30');await dialog.locator('[name=label]').fill('테스트 총자산');await dialog.locator('[name=value]').fill('검증용 입력값');await dialog.locator('[name=url]').fill('https://example.com/report');await dialog.getByRole('button',{name:'정보 등록',exact:true}).click();
+ await expect(page.getByText('검증용 입력값').first()).toBeVisible();await expect(page.getByRole('link',{name:'공시 원문'})).toHaveAttribute('href','https://example.com/report');
+ await page.getByRole('navigation').getByRole('button',{name:'알림 센터'}).click();await page.locator('[name=email]').fill('test@example.com');await page.getByRole('button',{name:'설정 저장'}).click();await page.reload();await page.getByRole('navigation').getByRole('button',{name:'알림 센터'}).click();await expect(page.locator('[name=email]')).toHaveValue('test@example.com');await expect(page.getByText('발송 미연결',{exact:true})).toBeVisible();expect(errors).toEqual([]);
+});
+test('mobile layout fits viewport and supports task creation',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await expect(page.getByRole('heading',{name:'리츠 운용, 한눈에.'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.getByRole('button',{name:'업무 등록',exact:true}).first().click();await expect(page.getByRole('dialog')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

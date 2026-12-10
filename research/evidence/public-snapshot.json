@@ -1,0 +1,327 @@
+{
+  "captured_at": "2026-12-09T14:49:49.135679+00:00",
+  "scope": "one sample page each, not full market coverage",
+  "investment_reports": [
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "official_company_number": "697",
+      "report_list_number": "102856",
+      "year": "2026",
+      "period": "17기",
+      "quarter": "1분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "official_company_number": "697",
+      "report_list_number": "102812",
+      "year": "2026",
+      "period": "16기",
+      "quarter": "결산기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "official_company_number": "697",
+      "report_list_number": "102854",
+      "year": "2026",
+      "period": "16기",
+      "quarter": "1분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    }
+  ],
+  "amc_reports": [
+    {
+      "company": "(주)에이아이엠투자운용",
+      "official_company_number": 148.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 19.0,
+      "quarter": "결산기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "리딩자산운용 주식회사",
+      "official_company_number": 541.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 11.0,
+      "quarter": "결산기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)가람감정평가법인",
+      "official_company_number": 205.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)가온감정평가법인",
+      "official_company_number": 187.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)감정평가법인 대일감정원",
+      "official_company_number": 172.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)경일감정평가법인",
+      "official_company_number": 193.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)나라감정평가법인",
+      "official_company_number": 183.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)대한감정평가법인",
+      "official_company_number": 208.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)대화감정평가법인",
+      "official_company_number": 362.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    },
+    {
+      "company": "(주)리얼티뱅크감정평가법인",
+      "official_company_number": 516.0,
+      "report_list_number": null,
+      "year": 2026.0,
+      "period": 3.0,
+      "quarter": "3분기",
+      "correction_label": null,
+      "has_attachment": true,
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "collection_method": "public_web_json",
+      "download_status": "UNVERIFIED"
+    }
+  ],
+  "disclosures": [
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 106343,
+      "published_at": "2026-10-29",
+      "title": "투자보고서 공시",
+      "official_type": "RT02100025",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105989,
+      "published_at": "2026-09-23",
+      "title": "투자보고서 공시",
+      "official_type": "RT02100025",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105823,
+      "published_at": "2026-09-10",
+      "title": "주주총회 결의내용 및 의사록 정기 16기",
+      "official_type": "RT02100017",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105824,
+      "published_at": "2026-09-10",
+      "title": "재무제표 및 감사보고서",
+      "official_type": "RT02100004",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105655,
+      "published_at": "2026-08-26",
+      "title": "이사회의사록 6차",
+      "official_type": "RT02100010",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105267,
+      "published_at": "2026-07-21",
+      "title": "이사회의사록 5차",
+      "official_type": "RT02100010",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105244,
+      "published_at": "2026-07-16",
+      "title": "이사회의사록 4차",
+      "official_type": "RT02100010",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 105178,
+      "published_at": "2026-07-09",
+      "title": "주주총회 결의내용 및 의사록 임시 1차",
+      "official_type": "RT02100017",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 104702,
+      "published_at": "2026-05-28",
+      "title": "이사회의사록 3차",
+      "official_type": "RT02100010",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    },
+    {
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "disclosure_number": 104563,
+      "published_at": "2026-05-15",
+      "title": "투자보고서 공시",
+      "official_type": "RT02100025",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36"
+    }
+  ],
+  "events": [
+    {
+      "disclosure_number": 105655,
+      "source_item_index": 0,
+      "agenda_number": null,
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "published_at": "2026-08-26",
+      "agenda_title": "제16기 재무제표 및 영업보고서 승인의 건",
+      "original_decision": "의결",
+      "amount": null,
+      "transaction_status": "UNCONFIRMED",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "evidence_field": "$.data[0].mtr",
+      "status": "PARTIAL",
+      "note": "Official detail JSON observed; attached minutes and page evidence not yet checked."
+    },
+    {
+      "disclosure_number": 105655,
+      "source_item_index": 1,
+      "agenda_number": null,
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "published_at": "2026-08-26",
+      "agenda_title": "현금배당 결의의 건",
+      "original_decision": "의결",
+      "amount": null,
+      "transaction_status": "UNCONFIRMED",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "evidence_field": "$.data[1].mtr",
+      "status": "PARTIAL",
+      "note": "Official detail JSON observed; attached minutes and page evidence not yet checked."
+    },
+    {
+      "disclosure_number": 105655,
+      "source_item_index": 2,
+      "agenda_number": null,
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "published_at": "2026-08-26",
+      "agenda_title": "제17기 위탁보수 지급 승인의 건",
+      "original_decision": "의결",
+      "amount": null,
+      "transaction_status": "UNCONFIRMED",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "evidence_field": "$.data[2].mtr",
+      "status": "PARTIAL",
+      "note": "Official detail JSON observed; attached minutes and page evidence not yet checked."
+    },
+    {
+      "disclosure_number": 105655,
+      "source_item_index": 3,
+      "agenda_number": null,
+      "company": "(주)케이비용인아산리테일위탁관리부동산투자회사",
+      "published_at": "2026-08-26",
+      "agenda_title": "정기주주총회 소집 및 부의안건 결정의 건",
+      "original_decision": "의결",
+      "amount": null,
+      "transaction_status": "UNCONFIRMED",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "evidence_field": "$.data[3].mtr",
+      "status": "PARTIAL",
+      "note": "Official detail JSON observed; attached minutes and page evidence not yet checked."
+    }
+  ],
+  "totals_from_source": {
+    "investment_report_query": 3.0,
+    "amc_report_query": 277.0,
+    "disclosure_query": 207.0
+  },
+  "financial_facts": []
+}

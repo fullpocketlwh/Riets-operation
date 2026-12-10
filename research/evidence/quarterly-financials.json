@@ -1,0 +1,3160 @@
+{
+  "checked_at": "2026-12-10T02:41:10.407786+00:00",
+  "start": "2026-07-01",
+  "end": "2026-09-30",
+  "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+  "records": {
+    "1240": {
+      "asof": "2026-09-30",
+      "assetsSum": "300151247",
+      "debtSum": "0",
+      "caplSum": "300151247",
+      "chartChecked": true
+    },
+    "1237": {
+      "asof": "2026-08-31",
+      "assetsSum": "361966786152",
+      "debtSum": "232890823465",
+      "caplSum": "129075962687",
+      "chartChecked": true
+    },
+    "1206": {
+      "asof": "2026-08-30",
+      "assetsSum": "130988317656",
+      "debtSum": "89989919224",
+      "caplSum": "40998398432",
+      "chartChecked": true
+    },
+    "1193": {
+      "asof": "2026-09-30",
+      "assetsSum": "255142111575",
+      "debtSum": "108400113916",
+      "caplSum": "146741997659",
+      "chartChecked": true
+    },
+    "1174": {
+      "asof": "2026-09-30",
+      "assetsSum": "285139622864",
+      "debtSum": "185212256927",
+      "caplSum": "99927365937",
+      "chartChecked": true
+    },
+    "1156": {
+      "asof": "2026-09-30",
+      "assetsSum": "152699344278",
+      "debtSum": "95437155595",
+      "caplSum": "57262188683",
+      "chartChecked": true
+    },
+    "1166": {
+      "asof": "2026-09-30",
+      "assetsSum": "800109740511",
+      "debtSum": "479428856555",
+      "caplSum": "320680883956",
+      "chartChecked": true
+    },
+    "1152": {
+      "asof": "2026-09-30",
+      "assetsSum": "2185831668542",
+      "debtSum": "1165046428405",
+      "caplSum": "1020785240137",
+      "chartChecked": true
+    },
+    "1146": {
+      "asof": "2026-09-30",
+      "assetsSum": "155035630606",
+      "debtSum": "65431083870",
+      "caplSum": "89604546736",
+      "chartChecked": true
+    },
+    "1119": {
+      "asof": "2026-09-30",
+      "assetsSum": "56043239913",
+      "debtSum": "36954425298",
+      "caplSum": "19088814615",
+      "chartChecked": true
+    },
+    "1115": {
+      "asof": "2026-09-30",
+      "assetsSum": "158269573987",
+      "debtSum": "101900922716",
+      "caplSum": "56368651271",
+      "chartChecked": true
+    },
+    "1110": {
+      "asof": "2026-07-30",
+      "assetsSum": "598917456608",
+      "debtSum": "413703339472",
+      "caplSum": "185214117136",
+      "chartChecked": true
+    },
+    "1108": {
+      "asof": "2026-09-30",
+      "assetsSum": "252485226410",
+      "debtSum": "191589371098",
+      "caplSum": "60895855312",
+      "chartChecked": true
+    },
+    "1064": {
+      "asof": "2026-09-30",
+      "assetsSum": "275471969340",
+      "debtSum": "196599317123",
+      "caplSum": "78872652217",
+      "chartChecked": true
+    },
+    "1057": {
+      "asof": "2026-08-31",
+      "assetsSum": "296924074715",
+      "debtSum": "134950000",
+      "caplSum": "296789124715",
+      "chartChecked": true
+    },
+    "1056": {
+      "asof": "2026-09-30",
+      "assetsSum": "26728444602",
+      "debtSum": "16888419552",
+      "caplSum": "9840025050",
+      "chartChecked": true
+    },
+    "1014": {
+      "asof": "2026-09-30",
+      "assetsSum": "157900631113",
+      "debtSum": "133547877299",
+      "caplSum": "24352753814",
+      "chartChecked": true
+    },
+    "1001": {
+      "asof": "2026-09-30",
+      "assetsSum": "869552101461",
+      "debtSum": "558159810468",
+      "caplSum": "311392290993",
+      "chartChecked": true
+    },
+    "989": {
+      "asof": "2026-08-31",
+      "assetsSum": "107601625377",
+      "debtSum": "67577025584",
+      "caplSum": "40024599793",
+      "chartChecked": true
+    },
+    "972": {
+      "asof": "2026-09-30",
+      "assetsSum": "88691222281",
+      "debtSum": "66365851175",
+      "caplSum": "22325371106",
+      "chartChecked": true
+    },
+    "966": {
+      "asof": "2026-09-30",
+      "assetsSum": "113059679005",
+      "debtSum": "69337524263",
+      "caplSum": "43722154742",
+      "chartChecked": true
+    },
+    "954": {
+      "asof": "2026-09-30",
+      "assetsSum": "47643445349",
+      "debtSum": "27995610924",
+      "caplSum": "19647834425",
+      "chartChecked": true
+    },
+    "950": {
+      "asof": "2026-07-31",
+      "assetsSum": "1068766517029",
+      "debtSum": "670516806303",
+      "caplSum": "398249710726",
+      "chartChecked": true
+    },
+    "948": {
+      "asof": "2026-07-31",
+      "assetsSum": "1905833005833",
+      "debtSum": "1231925953555",
+      "caplSum": "673907052278",
+      "chartChecked": true
+    },
+    "943": {
+      "asof": "2026-09-30",
+      "assetsSum": "30311625431",
+      "debtSum": "21806415427",
+      "caplSum": "8505210004",
+      "chartChecked": true
+    },
+    "942": {
+      "asof": "2026-09-30",
+      "assetsSum": "28612982366",
+      "debtSum": "23269868762",
+      "caplSum": "5343113604",
+      "chartChecked": true
+    },
+    "940": {
+      "asof": "2026-07-31",
+      "assetsSum": "349715326017",
+      "debtSum": "226153022831",
+      "caplSum": "123562303186",
+      "chartChecked": true
+    },
+    "936": {
+      "asof": "2026-08-31",
+      "assetsSum": "115043528784",
+      "debtSum": "18479958301",
+      "caplSum": "96563570483",
+      "chartChecked": true
+    },
+    "934": {
+      "asof": "2026-09-30",
+      "assetsSum": "301635931",
+      "debtSum": "1382763",
+      "caplSum": "300253168",
+      "chartChecked": true
+    },
+    "932": {
+      "asof": "2026-09-30",
+      "assetsSum": "331644353963",
+      "debtSum": "279300434835",
+      "caplSum": "52343919128",
+      "chartChecked": true
+    },
+    "927": {
+      "asof": "2026-08-31",
+      "assetsSum": "459863938516",
+      "debtSum": "280943406983",
+      "caplSum": "178920531533",
+      "chartChecked": true
+    },
+    "921": {
+      "asof": "2026-09-30",
+      "assetsSum": "27594587061",
+      "debtSum": "18964266317",
+      "caplSum": "8630320744",
+      "chartChecked": true
+    },
+    "919": {
+      "asof": "2026-07-31",
+      "assetsSum": "287776194583",
+      "debtSum": "169458564674",
+      "caplSum": "118317629909",
+      "chartChecked": true
+    },
+    "916": {
+      "asof": "2026-07-31",
+      "assetsSum": "82882540344",
+      "debtSum": "56369336180",
+      "caplSum": "26513204164",
+      "chartChecked": true
+    },
+    "914": {
+      "asof": "2026-07-31",
+      "assetsSum": "472317965860",
+      "debtSum": "205126334878",
+      "caplSum": "267191630982",
+      "chartChecked": true
+    },
+    "911": {
+      "asof": "2026-09-30",
+      "assetsSum": "161662196290",
+      "debtSum": "100513112747",
+      "caplSum": "61149083543",
+      "chartChecked": true
+    },
+    "908": {
+      "asof": "2026-09-30",
+      "assetsSum": "76761761452",
+      "debtSum": "54546997273",
+      "caplSum": "22214764179",
+      "chartChecked": true
+    },
+    "898": {
+      "asof": "2026-09-30",
+      "assetsSum": "61999994789",
+      "debtSum": "48958560173",
+      "caplSum": "13041434616",
+      "chartChecked": true
+    },
+    "899": {
+      "asof": "2026-09-30",
+      "assetsSum": "424496898206",
+      "debtSum": "409313806711",
+      "caplSum": "15183091495",
+      "chartChecked": true
+    },
+    "892": {
+      "asof": "2026-09-30",
+      "assetsSum": "96819159698",
+      "debtSum": "105925774379",
+      "caplSum": "-9106614681",
+      "chartChecked": true
+    },
+    "883": {
+      "asof": "2026-07-31",
+      "assetsSum": "158492935567",
+      "debtSum": "122240955608",
+      "caplSum": "36251979959",
+      "chartChecked": true
+    },
+    "879": {
+      "asof": "2026-09-30",
+      "assetsSum": "124238228073",
+      "debtSum": "85459503988",
+      "caplSum": "38778724085",
+      "chartChecked": true
+    },
+    "876": {
+      "asof": "2026-09-30",
+      "assetsSum": "105951212172",
+      "debtSum": "80523707370",
+      "caplSum": "25427504802",
+      "chartChecked": true
+    },
+    "871": {
+      "asof": "2026-09-30",
+      "assetsSum": "66960198846",
+      "debtSum": "48621149809",
+      "caplSum": "18339049037",
+      "chartChecked": true
+    },
+    "870": {
+      "asof": "2026-09-30",
+      "assetsSum": "115034389219",
+      "debtSum": "79439932960",
+      "caplSum": "35594456259",
+      "chartChecked": true
+    },
+    "868": {
+      "asof": "2026-09-30",
+      "assetsSum": "78935328403",
+      "debtSum": "52497378149",
+      "caplSum": "26437950254",
+      "chartChecked": true
+    },
+    "866": {
+      "asof": "2026-07-31",
+      "assetsSum": "720099472737",
+      "debtSum": "552133276780",
+      "caplSum": "167966195957",
+      "chartChecked": true
+    },
+    "856": {
+      "asof": "2026-07-31",
+      "assetsSum": "60238121392",
+      "debtSum": "47172992200",
+      "caplSum": "13065129192",
+      "chartChecked": true
+    },
+    "852": {
+      "asof": "2026-08-31",
+      "assetsSum": "40492339429",
+      "debtSum": "25938092745",
+      "caplSum": "14554246684",
+      "chartChecked": true
+    },
+    "850": {
+      "asof": "2026-09-30",
+      "assetsSum": "277943482330",
+      "debtSum": "164502753813",
+      "caplSum": "113440728517",
+      "chartChecked": true
+    },
+    "843": {
+      "asof": "2026-07-31",
+      "assetsSum": "52248979909",
+      "debtSum": "38957631193",
+      "caplSum": "13291348716",
+      "chartChecked": true
+    },
+    "835": {
+      "asof": "2026-09-30",
+      "assetsSum": "51240025945",
+      "debtSum": "36774169941",
+      "caplSum": "14465856004",
+      "chartChecked": true
+    },
+    "826": {
+      "asof": "2026-08-31",
+      "assetsSum": "23934286835",
+      "debtSum": "17934676204",
+      "caplSum": "5999610631",
+      "chartChecked": true
+    },
+    "816": {
+      "asof": "2026-08-31",
+      "assetsSum": "1379333304368",
+      "debtSum": "114474316418",
+      "caplSum": "1264858987950",
+      "chartChecked": true
+    },
+    "814": {
+      "asof": "2026-08-31",
+      "assetsSum": "146687742325",
+      "debtSum": "97338781112",
+      "caplSum": "49348961213",
+      "chartChecked": true
+    },
+    "813": {
+      "asof": "2026-09-30",
+      "assetsSum": "75077278571",
+      "debtSum": "53894203085",
+      "caplSum": "21183075486",
+      "chartChecked": true
+    },
+    "810": {
+      "asof": "2026-07-31",
+      "assetsSum": "33515230477",
+      "debtSum": "25519436631",
+      "caplSum": "7995793846",
+      "chartChecked": true
+    },
+    "808": {
+      "asof": "2026-07-31",
+      "assetsSum": "398843941036",
+      "debtSum": "342332772792",
+      "caplSum": "56511168244",
+      "chartChecked": true
+    },
+    "803": {
+      "asof": "2026-09-30",
+      "assetsSum": "68105881594",
+      "debtSum": "49698693584",
+      "caplSum": "18407188010",
+      "chartChecked": true
+    },
+    "800": {
+      "asof": "2026-09-30",
+      "assetsSum": "545688806724",
+      "debtSum": "252891697735",
+      "caplSum": "292797108989",
+      "chartChecked": true
+    },
+    "796": {
+      "asof": "2026-09-30",
+      "assetsSum": "20135083687",
+      "debtSum": "15411604600",
+      "caplSum": "4723479087",
+      "chartChecked": true
+    },
+    "795": {
+      "asof": "2026-09-30",
+      "assetsSum": "393403403166",
+      "debtSum": "95253570954",
+      "caplSum": "298149832212",
+      "chartChecked": true
+    },
+    "794": {
+      "asof": "2026-08-31",
+      "assetsSum": "1402127634825",
+      "debtSum": "945494717356",
+      "caplSum": "456632917469",
+      "chartChecked": true
+    },
+    "785": {
+      "asof": "2026-09-30",
+      "assetsSum": "75368517144",
+      "debtSum": "55074901914",
+      "caplSum": "20293615230",
+      "chartChecked": true
+    },
+    "786": {
+      "asof": "2026-08-31",
+      "assetsSum": "299008018084",
+      "debtSum": "207883210138",
+      "caplSum": "91124807946",
+      "chartChecked": true
+    },
+    "784": {
+      "asof": "2026-09-30",
+      "assetsSum": "1412546902602",
+      "debtSum": "482184216214",
+      "caplSum": "930362686388",
+      "chartChecked": true
+    },
+    "777": {
+      "asof": "2026-09-30",
+      "assetsSum": "58517701647",
+      "debtSum": "41616999845",
+      "caplSum": "16900701802",
+      "chartChecked": true
+    },
+    "774": {
+      "asof": "2026-09-30",
+      "assetsSum": "495630015777",
+      "debtSum": "268550571739",
+      "caplSum": "227079444038",
+      "chartChecked": true
+    },
+    "773": {
+      "asof": "2026-09-30",
+      "assetsSum": "109091505385",
+      "debtSum": "82754955248",
+      "caplSum": "26336550137",
+      "chartChecked": true
+    },
+    "760": {
+      "asof": "2026-07-31",
+      "assetsSum": "262120963340",
+      "debtSum": "196062744396",
+      "caplSum": "66058218944",
+      "chartChecked": true
+    },
+    "754": {
+      "asof": "2026-08-31",
+      "assetsSum": "615004883267",
+      "debtSum": "160798583307",
+      "caplSum": "454206299960",
+      "chartChecked": true
+    },
+    "750": {
+      "asof": "2026-08-31",
+      "assetsSum": "96481461101",
+      "debtSum": "2961159886",
+      "caplSum": "93520301215",
+      "chartChecked": true
+    },
+    "745": {
+      "asof": "2026-09-30",
+      "assetsSum": "2859921867748",
+      "debtSum": "1762736378026",
+      "caplSum": "1097185489722",
+      "chartChecked": true
+    },
+    "729": {
+      "asof": "2026-08-31",
+      "assetsSum": "30847140278",
+      "debtSum": "25616599686",
+      "caplSum": "5230540592",
+      "chartChecked": true
+    },
+    "715": {
+      "asof": "2026-08-31",
+      "assetsSum": "106647646884",
+      "debtSum": "77050947360",
+      "caplSum": "29596699524",
+      "chartChecked": true
+    },
+    "697": {
+      "asof": "2026-09-30",
+      "assetsSum": "126226017312",
+      "debtSum": "95205401720",
+      "caplSum": "31020615592",
+      "chartChecked": true
+    },
+    "690": {
+      "asof": "2026-08-31",
+      "assetsSum": "150489589795",
+      "debtSum": "123703527912",
+      "caplSum": "26786061883",
+      "chartChecked": true
+    },
+    "673": {
+      "asof": "2026-07-31",
+      "assetsSum": "160120046023",
+      "debtSum": "132066362202",
+      "caplSum": "28053683821",
+      "chartChecked": true
+    },
+    "189": {
+      "asof": "2026-09-30",
+      "assetsSum": "247850115423",
+      "debtSum": "208450379438",
+      "caplSum": "39399735985",
+      "chartChecked": true
+    },
+    "141": {
+      "asof": "2026-09-30",
+      "assetsSum": "294560580768",
+      "debtSum": "259664937470",
+      "caplSum": "34895643298",
+      "chartChecked": true
+    },
+    "597": {
+      "asof": "2026-08-31",
+      "assetsSum": "461298878776",
+      "debtSum": "306172448",
+      "caplSum": "460992706328",
+      "chartChecked": true
+    },
+    "244": {
+      "asof": "2026-09-30",
+      "assetsSum": "71447923206",
+      "debtSum": "33759929808",
+      "caplSum": "37687993398",
+      "chartChecked": true
+    },
+    "254": {
+      "asof": "2026-09-30",
+      "assetsSum": "105456408091",
+      "debtSum": "79119822687",
+      "caplSum": "26336585404",
+      "chartChecked": true
+    },
+    "249": {
+      "asof": "2026-09-30",
+      "assetsSum": "216688084345",
+      "debtSum": "112522914588",
+      "caplSum": "104165169757",
+      "chartChecked": true
+    },
+    "248": {
+      "asof": "2026-09-30",
+      "assetsSum": "73859053573",
+      "debtSum": "50946835065",
+      "caplSum": "22912218508",
+      "chartChecked": true
+    },
+    "462": {
+      "asof": "2026-09-30",
+      "assetsSum": "544726552582",
+      "debtSum": "292563382093",
+      "caplSum": "252163170489",
+      "chartChecked": true
+    },
+    "1269": {
+      "chartChecked": true
+    },
+    "1245": {
+      "chartChecked": true
+    },
+    "1264": {
+      "chartChecked": true
+    },
+    "1268": {
+      "chartChecked": true
+    },
+    "1260": {
+      "chartChecked": true
+    },
+    "1270": {
+      "chartChecked": true
+    },
+    "1267": {
+      "chartChecked": true
+    },
+    "1266": {
+      "chartChecked": true
+    },
+    "1252": {
+      "chartChecked": true
+    },
+    "1256": {
+      "chartChecked": true
+    },
+    "1265": {
+      "chartChecked": true
+    },
+    "1250": {
+      "chartChecked": true
+    },
+    "1251": {
+      "chartChecked": true
+    },
+    "1257": {
+      "chartChecked": true
+    },
+    "1255": {
+      "chartChecked": true
+    },
+    "1241": {
+      "asof": "2026-09-30",
+      "assetsSum": "10557992199",
+      "debtSum": "38860491",
+      "caplSum": "10519131708",
+      "chartChecked": true
+    },
+    "1259": {
+      "chartChecked": true
+    },
+    "1249": {
+      "chartChecked": true
+    },
+    "1253": {
+      "chartChecked": true
+    },
+    "1238": {
+      "asof": "2026-09-30",
+      "assetsSum": "300167805",
+      "debtSum": "1440000",
+      "caplSum": "298727805",
+      "chartChecked": true
+    },
+    "1244": {
+      "chartChecked": true
+    },
+    "1254": {
+      "asof": "2026-09-30",
+      "assetsSum": "300000000",
+      "debtSum": "0",
+      "caplSum": "300000000",
+      "chartChecked": true
+    },
+    "1246": {
+      "asof": "2026-09-30",
+      "assetsSum": "22507423950",
+      "debtSum": "23045488",
+      "caplSum": "22484378462",
+      "chartChecked": true
+    },
+    "1205": {
+      "asof": "2026-09-30",
+      "assetsSum": "22481515444",
+      "debtSum": "1211607751",
+      "caplSum": "21269907693",
+      "chartChecked": true
+    },
+    "1204": {
+      "asof": "2026-09-30",
+      "assetsSum": "17946608960",
+      "debtSum": "1119221086",
+      "caplSum": "16827387874",
+      "chartChecked": true
+    },
+    "1243": {
+      "asof": "2026-09-30",
+      "assetsSum": "4975253552",
+      "debtSum": "87637681",
+      "caplSum": "4887615871",
+      "chartChecked": true
+    },
+    "1239": {
+      "asof": "2026-09-30",
+      "assetsSum": "293096055",
+      "debtSum": "0",
+      "caplSum": "293096055",
+      "chartChecked": true
+    },
+    "1212": {
+      "asof": "2026-09-30",
+      "assetsSum": "264009083974",
+      "debtSum": "41026362443",
+      "caplSum": "222982721531",
+      "chartChecked": true
+    },
+    "1242": {
+      "asof": "2026-09-30",
+      "assetsSum": "4974853400",
+      "debtSum": "15726483",
+      "caplSum": "4959126917",
+      "chartChecked": true
+    },
+    "1210": {
+      "asof": "2026-09-30",
+      "assetsSum": "293260255",
+      "debtSum": "0",
+      "caplSum": "293260255",
+      "chartChecked": true
+    },
+    "1215": {
+      "asof": "2026-09-30",
+      "assetsSum": "54828456735",
+      "debtSum": "27241874717",
+      "caplSum": "27586582018",
+      "chartChecked": true
+    },
+    "1213": {
+      "asof": "2026-09-30",
+      "assetsSum": "293274781",
+      "debtSum": "0",
+      "caplSum": "293274781",
+      "chartChecked": true
+    },
+    "1219": {
+      "asof": "2026-09-30",
+      "assetsSum": "101287995089",
+      "debtSum": "70523667485",
+      "caplSum": "30764327604",
+      "chartChecked": true
+    },
+    "1216": {
+      "asof": "2026-09-30",
+      "assetsSum": "300152080",
+      "debtSum": "275000",
+      "caplSum": "299877080",
+      "chartChecked": true
+    },
+    "1217": {
+      "asof": "2026-09-30",
+      "assetsSum": "94927536000",
+      "debtSum": "9985255",
+      "caplSum": "94917550745",
+      "chartChecked": true
+    },
+    "1218": {
+      "chartChecked": true
+    },
+    "1221": {
+      "asof": "2026-09-30",
+      "assetsSum": "5020639916",
+      "debtSum": "297857048",
+      "caplSum": "4722782868",
+      "chartChecked": true
+    },
+    "1222": {
+      "asof": "2026-09-30",
+      "assetsSum": "5001602189",
+      "debtSum": "334204110",
+      "caplSum": "4667398079",
+      "chartChecked": true
+    },
+    "1209": {
+      "asof": "2026-09-30",
+      "assetsSum": "4767818889",
+      "debtSum": "16233666",
+      "caplSum": "4751585223",
+      "chartChecked": true
+    },
+    "1207": {
+      "chartChecked": true
+    },
+    "1070": {
+      "asof": "2026-09-30",
+      "assetsSum": "4749237114",
+      "debtSum": "46597237",
+      "caplSum": "4702639877",
+      "chartChecked": true
+    },
+    "1200": {
+      "asof": "2026-08-31",
+      "assetsSum": "575493342329",
+      "debtSum": "335560442231",
+      "caplSum": "239932900098",
+      "chartChecked": true
+    },
+    "1203": {
+      "asof": "2026-09-30",
+      "assetsSum": "21640092704",
+      "debtSum": "7115955246",
+      "caplSum": "14524137458",
+      "chartChecked": true
+    },
+    "1202": {
+      "asof": "2026-09-30",
+      "assetsSum": "138323043093",
+      "debtSum": "75701219501",
+      "caplSum": "62621823592",
+      "chartChecked": true
+    },
+    "1201": {
+      "asof": "2026-09-30",
+      "assetsSum": "5118229343",
+      "debtSum": "258694417",
+      "caplSum": "4859534926",
+      "chartChecked": true
+    },
+    "1194": {
+      "asof": "2026-09-30",
+      "assetsSum": "72897295817",
+      "debtSum": "53651962277",
+      "caplSum": "19245333540",
+      "chartChecked": true
+    },
+    "1191": {
+      "asof": "2026-09-30",
+      "assetsSum": "68727247122",
+      "debtSum": "29153529294",
+      "caplSum": "39573717828",
+      "chartChecked": true
+    },
+    "1100": {
+      "asof": "2026-09-30",
+      "assetsSum": "89885572424",
+      "debtSum": "36893956163",
+      "caplSum": "52991616261",
+      "chartChecked": true
+    },
+    "1197": {
+      "asof": "2026-09-30",
+      "assetsSum": "40352168289",
+      "debtSum": "27926251857",
+      "caplSum": "12425916432",
+      "chartChecked": true
+    },
+    "1190": {
+      "asof": "2026-09-30",
+      "assetsSum": "304068679990",
+      "debtSum": "204440117556",
+      "caplSum": "99628562434",
+      "chartChecked": true
+    },
+    "1185": {
+      "asof": "2026-09-30",
+      "assetsSum": "27187333195",
+      "debtSum": "3016684820",
+      "caplSum": "24170648375",
+      "chartChecked": true
+    },
+    "1184": {
+      "asof": "2026-09-30",
+      "assetsSum": "117172876610",
+      "debtSum": "48578812480",
+      "caplSum": "68594064130",
+      "chartChecked": true
+    },
+    "1186": {
+      "asof": "2026-09-30",
+      "assetsSum": "230541803954",
+      "debtSum": "83146261322",
+      "caplSum": "147395542632",
+      "chartChecked": true
+    },
+    "1183": {
+      "chartChecked": true
+    },
+    "1192": {
+      "asof": "2026-08-31",
+      "assetsSum": "50995608434",
+      "debtSum": "817752220",
+      "caplSum": "50177856214",
+      "chartChecked": true
+    },
+    "1188": {
+      "asof": "2026-09-30",
+      "assetsSum": "145970591445",
+      "debtSum": "107661969399",
+      "caplSum": "38308622046",
+      "chartChecked": true
+    },
+    "1178": {
+      "asof": "2026-09-30",
+      "assetsSum": "118716232986",
+      "debtSum": "94411558131",
+      "caplSum": "24304674855",
+      "chartChecked": true
+    },
+    "1142": {
+      "asof": "2026-09-30",
+      "assetsSum": "445949243278",
+      "debtSum": "351232160377",
+      "caplSum": "94717082901",
+      "chartChecked": true
+    },
+    "1159": {
+      "asof": "2026-09-30",
+      "assetsSum": "8987859041",
+      "debtSum": "2244815772",
+      "caplSum": "6743043269",
+      "chartChecked": true
+    },
+    "1172": {
+      "asof": "2026-09-30",
+      "assetsSum": "50250467155",
+      "debtSum": "550000",
+      "caplSum": "50249917155",
+      "chartChecked": true
+    },
+    "1173": {
+      "asof": "2026-09-30",
+      "assetsSum": "158910220114",
+      "debtSum": "60837985153",
+      "caplSum": "98072234961",
+      "chartChecked": true
+    },
+    "858": {
+      "asof": "2026-09-30",
+      "assetsSum": "171626507651",
+      "debtSum": "124863016549",
+      "caplSum": "46763491102",
+      "chartChecked": true
+    },
+    "1141": {
+      "asof": "2026-09-30",
+      "assetsSum": "747123801803",
+      "debtSum": "670816495043",
+      "caplSum": "76307306760",
+      "chartChecked": true
+    },
+    "1053": {
+      "asof": "2026-09-30",
+      "assetsSum": "334934438529",
+      "debtSum": "275535449315",
+      "caplSum": "59398989214",
+      "chartChecked": true
+    },
+    "1179": {
+      "asof": "2026-09-30",
+      "assetsSum": "30152316186",
+      "debtSum": "189594917",
+      "caplSum": "29962721269",
+      "chartChecked": true
+    },
+    "1180": {
+      "asof": "2026-09-30",
+      "assetsSum": "58360486527",
+      "debtSum": "32731864094",
+      "caplSum": "25628622433",
+      "chartChecked": true
+    },
+    "1165": {
+      "asof": "2026-09-30",
+      "assetsSum": "112381421595",
+      "debtSum": "40030975661",
+      "caplSum": "72350445934",
+      "chartChecked": true
+    },
+    "1171": {
+      "chartChecked": true
+    },
+    "1177": {
+      "asof": "2026-09-30",
+      "assetsSum": "70677972175",
+      "debtSum": "21093842603",
+      "caplSum": "49584129572",
+      "chartChecked": true
+    },
+    "1169": {
+      "asof": "2026-09-30",
+      "assetsSum": "178927327271",
+      "debtSum": "86063098664",
+      "caplSum": "92864228607",
+      "chartChecked": true
+    },
+    "1175": {
+      "asof": "2026-09-30",
+      "assetsSum": "157833580002",
+      "debtSum": "108544984342",
+      "caplSum": "49288595660",
+      "chartChecked": true
+    },
+    "1154": {
+      "asof": "2026-09-30",
+      "assetsSum": "23220487618",
+      "debtSum": "14671079595",
+      "caplSum": "8549408023",
+      "chartChecked": true
+    },
+    "1158": {
+      "asof": "2026-09-30",
+      "assetsSum": "146107025228",
+      "debtSum": "110313899420",
+      "caplSum": "35793125808",
+      "chartChecked": true
+    },
+    "1168": {
+      "asof": "2026-09-30",
+      "assetsSum": "41620998067",
+      "debtSum": "29787355840",
+      "caplSum": "11833642227",
+      "chartChecked": true
+    },
+    "1153": {
+      "asof": "2026-09-30",
+      "assetsSum": "456971768",
+      "debtSum": "13200000",
+      "caplSum": "443771768",
+      "chartChecked": true
+    },
+    "1170": {
+      "asof": "2026-09-30",
+      "assetsSum": "154109302100",
+      "debtSum": "95696157201",
+      "caplSum": "58413144899",
+      "chartChecked": true
+    },
+    "1167": {
+      "asof": "2026-09-30",
+      "assetsSum": "94944990057",
+      "debtSum": "34985361369",
+      "caplSum": "59959628688",
+      "chartChecked": true
+    },
+    "1161": {
+      "asof": "2026-09-30",
+      "assetsSum": "71011763550",
+      "debtSum": "23039259071",
+      "caplSum": "47972504479",
+      "chartChecked": true
+    },
+    "1162": {
+      "asof": "2026-09-30",
+      "assetsSum": "199931323075",
+      "debtSum": "66031054440",
+      "caplSum": "133900268635",
+      "chartChecked": true
+    },
+    "1160": {
+      "chartChecked": true
+    },
+    "1157": {
+      "asof": "2026-07-31",
+      "assetsSum": "273843929225",
+      "debtSum": "191526097471",
+      "caplSum": "82317831754",
+      "chartChecked": true
+    },
+    "1150": {
+      "asof": "2026-09-30",
+      "assetsSum": "88921445433",
+      "debtSum": "78255752537",
+      "caplSum": "10665692896",
+      "chartChecked": true
+    },
+    "1125": {
+      "asof": "2026-09-30",
+      "assetsSum": "52411638323",
+      "debtSum": "40341118665",
+      "caplSum": "12070519658",
+      "chartChecked": true
+    },
+    "1144": {
+      "asof": "2026-09-30",
+      "assetsSum": "221056000648",
+      "debtSum": "145584369142",
+      "caplSum": "75471631506",
+      "chartChecked": true
+    },
+    "1088": {
+      "asof": "2026-09-30",
+      "assetsSum": "73149477295",
+      "debtSum": "63851120492",
+      "caplSum": "9298356803",
+      "chartChecked": true
+    },
+    "1126": {
+      "asof": "2026-09-30",
+      "assetsSum": "102098954425",
+      "debtSum": "81743995088",
+      "caplSum": "20354959337",
+      "chartChecked": true
+    },
+    "1122": {
+      "asof": "2026-09-30",
+      "assetsSum": "24662971208",
+      "debtSum": "10277869927",
+      "caplSum": "14385101281",
+      "chartChecked": true
+    },
+    "1124": {
+      "chartChecked": true
+    },
+    "1120": {
+      "chartChecked": true
+    },
+    "1118": {
+      "asof": "2026-09-30",
+      "assetsSum": "287165688627",
+      "debtSum": "177070688184",
+      "caplSum": "110095000443",
+      "chartChecked": true
+    },
+    "1116": {
+      "asof": "2026-08-31",
+      "assetsSum": "196706232657",
+      "debtSum": "111001680394",
+      "caplSum": "85704552263",
+      "chartChecked": true
+    },
+    "1112": {
+      "asof": "2026-09-30",
+      "assetsSum": "134795762630",
+      "debtSum": "100028599547",
+      "caplSum": "34767163083",
+      "chartChecked": true
+    },
+    "1109": {
+      "asof": "2026-09-30",
+      "assetsSum": "137013791771",
+      "debtSum": "55791136644",
+      "caplSum": "81222655127",
+      "chartChecked": true
+    },
+    "1111": {
+      "asof": "2026-09-30",
+      "assetsSum": "589236342645",
+      "debtSum": "410283613697",
+      "caplSum": "178952728948",
+      "chartChecked": true
+    },
+    "1106": {
+      "asof": "2026-09-30",
+      "assetsSum": "61333015912",
+      "debtSum": "26878811782",
+      "caplSum": "34454204130",
+      "chartChecked": true
+    },
+    "1107": {
+      "asof": "2026-08-31",
+      "assetsSum": "38705380305",
+      "debtSum": "62225753",
+      "caplSum": "38643154552",
+      "chartChecked": true
+    },
+    "961": {
+      "asof": "2026-09-30",
+      "assetsSum": "197869736440",
+      "debtSum": "177736358747",
+      "caplSum": "20133377693",
+      "chartChecked": true
+    },
+    "1087": {
+      "asof": "2026-09-30",
+      "assetsSum": "96667664782",
+      "debtSum": "49743631700",
+      "caplSum": "46924033082",
+      "chartChecked": true
+    },
+    "1084": {
+      "asof": "2026-09-30",
+      "assetsSum": "75339011610",
+      "debtSum": "61170966934",
+      "caplSum": "14168044676",
+      "chartChecked": true
+    },
+    "1083": {
+      "chartChecked": true
+    },
+    "1082": {
+      "asof": "2026-09-30",
+      "assetsSum": "268082505790",
+      "debtSum": "176382858433",
+      "caplSum": "91699647357",
+      "chartChecked": true
+    },
+    "1081": {
+      "asof": "2026-09-30",
+      "assetsSum": "300219375290",
+      "debtSum": "145903972440",
+      "caplSum": "154315402850",
+      "chartChecked": true
+    },
+    "1080": {
+      "asof": "2026-09-30",
+      "assetsSum": "136751551352",
+      "debtSum": "84029401402",
+      "caplSum": "52722149950",
+      "chartChecked": true
+    },
+    "1076": {
+      "asof": "2026-09-30",
+      "assetsSum": "63676451557",
+      "debtSum": "17518996307",
+      "caplSum": "46157455250",
+      "chartChecked": true
+    },
+    "1074": {
+      "chartChecked": true
+    },
+    "1075": {
+      "chartChecked": true
+    },
+    "1063": {
+      "chartChecked": true
+    },
+    "1062": {
+      "chartChecked": true
+    },
+    "1073": {
+      "asof": "2026-09-30",
+      "assetsSum": "301322174521",
+      "debtSum": "193745819210",
+      "caplSum": "107576355311",
+      "chartChecked": true
+    },
+    "1060": {
+      "asof": "2026-08-31",
+      "assetsSum": "709492171575",
+      "debtSum": "431128722915",
+      "caplSum": "278363448660",
+      "chartChecked": true
+    },
+    "1068": {
+      "asof": "2026-09-30",
+      "assetsSum": "220763487243",
+      "debtSum": "122473868304",
+      "caplSum": "98289618939",
+      "chartChecked": true
+    },
+    "1069": {
+      "asof": "2026-09-30",
+      "assetsSum": "85221642753",
+      "debtSum": "1440520628",
+      "caplSum": "83781122125",
+      "chartChecked": true
+    },
+    "1049": {
+      "asof": "2026-09-30",
+      "assetsSum": "44184492005",
+      "debtSum": "25144725056",
+      "caplSum": "19039766949",
+      "chartChecked": true
+    },
+    "1054": {
+      "asof": "2026-09-30",
+      "assetsSum": "78101298440",
+      "debtSum": "44439617366",
+      "caplSum": "33661681074",
+      "chartChecked": true
+    },
+    "1055": {
+      "asof": "2026-09-30",
+      "assetsSum": "81731210556",
+      "debtSum": "44346151410",
+      "caplSum": "37385059146",
+      "chartChecked": true
+    },
+    "1067": {
+      "asof": "2026-09-30",
+      "assetsSum": "396514970925",
+      "debtSum": "258582139950",
+      "caplSum": "137932830975",
+      "chartChecked": true
+    },
+    "1051": {
+      "asof": "2026-09-30",
+      "assetsSum": "113957817282",
+      "debtSum": "58418708475",
+      "caplSum": "55539108807",
+      "chartChecked": true
+    },
+    "1028": {
+      "asof": "2026-09-30",
+      "assetsSum": "278380176064",
+      "debtSum": "40254768018",
+      "caplSum": "238125408046",
+      "chartChecked": true
+    },
+    "1027": {
+      "chartChecked": true
+    },
+    "1026": {
+      "chartChecked": true
+    },
+    "1025": {
+      "asof": "2026-09-30",
+      "assetsSum": "252018868890",
+      "debtSum": "154423538762",
+      "caplSum": "97595330128",
+      "chartChecked": true
+    },
+    "1024": {
+      "asof": "2026-07-31",
+      "assetsSum": "292621725700",
+      "debtSum": "220256027",
+      "caplSum": "292401469673",
+      "chartChecked": true
+    },
+    "1023": {
+      "asof": "2026-09-30",
+      "assetsSum": "185059683153",
+      "debtSum": "103562884957",
+      "caplSum": "81496798196",
+      "chartChecked": true
+    },
+    "1022": {
+      "asof": "2026-09-30",
+      "assetsSum": "35771454461",
+      "debtSum": "15640791188",
+      "caplSum": "20130663273",
+      "chartChecked": true
+    },
+    "1021": {
+      "chartChecked": true
+    },
+    "1020": {
+      "asof": "2026-09-30",
+      "assetsSum": "118782610930",
+      "debtSum": "77849197782",
+      "caplSum": "40933413148",
+      "chartChecked": true
+    },
+    "1018": {
+      "asof": "2026-09-30",
+      "assetsSum": "160988143377",
+      "debtSum": "75410999",
+      "caplSum": "160912732378",
+      "chartChecked": true
+    },
+    "1016": {
+      "chartChecked": true
+    },
+    "1017": {
+      "asof": "2026-09-30",
+      "assetsSum": "318775845698",
+      "debtSum": "228035289219",
+      "caplSum": "90740556479",
+      "chartChecked": true
+    },
+    "1013": {
+      "chartChecked": true
+    },
+    "1012": {
+      "asof": "2026-09-30",
+      "assetsSum": "240202758159",
+      "debtSum": "170185400619",
+      "caplSum": "70017357540",
+      "chartChecked": true
+    },
+    "1011": {
+      "asof": "2026-09-30",
+      "assetsSum": "37536162706",
+      "debtSum": "23327276812",
+      "caplSum": "14208885894",
+      "chartChecked": true
+    },
+    "1009": {
+      "chartChecked": true
+    },
+    "1008": {
+      "asof": "2026-09-30",
+      "assetsSum": "222251145579",
+      "debtSum": "140289592500",
+      "caplSum": "81961553079",
+      "chartChecked": true
+    },
+    "1006": {
+      "chartChecked": true
+    },
+    "1005": {
+      "asof": "2026-09-30",
+      "assetsSum": "58140652825",
+      "debtSum": "32301068970",
+      "caplSum": "25839583855",
+      "chartChecked": true
+    },
+    "1003": {
+      "asof": "2026-09-30",
+      "assetsSum": "311126854604",
+      "debtSum": "209147880256",
+      "caplSum": "101978974348",
+      "chartChecked": true
+    },
+    "1002": {
+      "asof": "2026-09-30",
+      "assetsSum": "85910429137",
+      "debtSum": "66067709060",
+      "caplSum": "19842720077",
+      "chartChecked": true
+    },
+    "1000": {
+      "asof": "2026-08-31",
+      "assetsSum": "107277378825",
+      "debtSum": "38500000",
+      "caplSum": "107238878825",
+      "chartChecked": true
+    },
+    "999": {
+      "asof": "2026-09-30",
+      "assetsSum": "66421047972",
+      "debtSum": "45013535720",
+      "caplSum": "21407512252",
+      "chartChecked": true
+    },
+    "997": {
+      "asof": "2026-07-31",
+      "assetsSum": "131439851407",
+      "debtSum": "67687315653",
+      "caplSum": "63752535754",
+      "chartChecked": true
+    },
+    "996": {
+      "asof": "2026-09-30",
+      "assetsSum": "103416189798",
+      "debtSum": "81319672357",
+      "caplSum": "22096517441",
+      "chartChecked": true
+    },
+    "995": {
+      "asof": "2026-09-30",
+      "assetsSum": "343851324791",
+      "debtSum": "253488480878",
+      "caplSum": "90362843913",
+      "chartChecked": true
+    },
+    "994": {
+      "asof": "2026-09-30",
+      "assetsSum": "292913662764",
+      "debtSum": "241919112676",
+      "caplSum": "50994550088",
+      "chartChecked": true
+    },
+    "993": {
+      "asof": "2026-09-30",
+      "assetsSum": "49247347771",
+      "debtSum": "32898031152",
+      "caplSum": "16349316619",
+      "chartChecked": true
+    },
+    "992": {
+      "asof": "2026-09-30",
+      "assetsSum": "371940120317",
+      "debtSum": "302894809590",
+      "caplSum": "69045310727",
+      "chartChecked": true
+    },
+    "988": {
+      "asof": "2026-09-30",
+      "assetsSum": "123520707903",
+      "debtSum": "84216845394",
+      "caplSum": "39303862509",
+      "chartChecked": true
+    },
+    "986": {
+      "asof": "2026-09-30",
+      "assetsSum": "653979453965",
+      "debtSum": "125930875",
+      "caplSum": "653853523090",
+      "chartChecked": true
+    },
+    "984": {
+      "asof": "2026-09-30",
+      "assetsSum": "174274749487",
+      "debtSum": "130990835051",
+      "caplSum": "43283914436",
+      "chartChecked": true
+    },
+    "985": {
+      "asof": "2026-09-30",
+      "assetsSum": "75048745068",
+      "debtSum": "41633340220",
+      "caplSum": "33415404848",
+      "chartChecked": true
+    },
+    "983": {
+      "asof": "2026-09-30",
+      "assetsSum": "117723663828",
+      "debtSum": "93105205166",
+      "caplSum": "24618458662",
+      "chartChecked": true
+    },
+    "981": {
+      "chartChecked": true
+    },
+    "979": {
+      "chartChecked": true
+    },
+    "978": {
+      "chartChecked": true
+    },
+    "976": {
+      "asof": "2026-08-31",
+      "assetsSum": "253328996252",
+      "debtSum": "157694919086",
+      "caplSum": "95634077166",
+      "chartChecked": true
+    },
+    "975": {
+      "asof": "2026-09-30",
+      "assetsSum": "88300436087",
+      "debtSum": "73685048364",
+      "caplSum": "14615387723",
+      "chartChecked": true
+    },
+    "974": {
+      "asof": "2026-09-30",
+      "assetsSum": "116847155831",
+      "debtSum": "94071247711",
+      "caplSum": "22775908120",
+      "chartChecked": true
+    },
+    "973": {
+      "asof": "2026-09-30",
+      "assetsSum": "56589719512",
+      "debtSum": "42732220550",
+      "caplSum": "13857498962",
+      "chartChecked": true
+    },
+    "971": {
+      "asof": "2026-09-30",
+      "assetsSum": "57594834973",
+      "debtSum": "43108935",
+      "caplSum": "57551726038",
+      "chartChecked": true
+    },
+    "970": {
+      "chartChecked": true
+    },
+    "969": {
+      "asof": "2026-07-31",
+      "assetsSum": "90740300102",
+      "debtSum": "52324113874",
+      "caplSum": "38416186228",
+      "chartChecked": true
+    },
+    "967": {
+      "asof": "2026-09-30",
+      "assetsSum": "145435576996",
+      "debtSum": "116564220443",
+      "caplSum": "28871356553",
+      "chartChecked": true
+    },
+    "968": {
+      "asof": "2026-09-30",
+      "assetsSum": "119071356721",
+      "debtSum": "95595970519",
+      "caplSum": "23475386202",
+      "chartChecked": true
+    },
+    "965": {
+      "asof": "2026-09-30",
+      "assetsSum": "187994846378",
+      "debtSum": "129949841553",
+      "caplSum": "58045004825",
+      "chartChecked": true
+    },
+    "963": {
+      "asof": "2026-09-30",
+      "assetsSum": "299434219",
+      "debtSum": "29400000",
+      "caplSum": "270034219",
+      "chartChecked": true
+    },
+    "960": {
+      "asof": "2026-09-30",
+      "assetsSum": "197184052331",
+      "debtSum": "155302341161",
+      "caplSum": "41881711170",
+      "chartChecked": true
+    },
+    "958": {
+      "asof": "2026-09-30",
+      "assetsSum": "38989271376",
+      "debtSum": "34273485395",
+      "caplSum": "4715785981",
+      "chartChecked": true
+    },
+    "959": {
+      "asof": "2026-09-30",
+      "assetsSum": "325854132501",
+      "debtSum": "223169385226",
+      "caplSum": "102684747275",
+      "chartChecked": true
+    },
+    "956": {
+      "asof": "2026-09-30",
+      "assetsSum": "79470617936",
+      "debtSum": "77807569",
+      "caplSum": "79392810367",
+      "chartChecked": true
+    },
+    "955": {
+      "asof": "2026-07-31",
+      "assetsSum": "110333426592",
+      "debtSum": "61926045677",
+      "caplSum": "48407380915",
+      "chartChecked": true
+    },
+    "949": {
+      "chartChecked": true
+    },
+    "947": {
+      "asof": "2026-09-30",
+      "assetsSum": "160436185367",
+      "debtSum": "81631837955",
+      "caplSum": "78804347412",
+      "chartChecked": true
+    },
+    "946": {
+      "asof": "2026-07-31",
+      "assetsSum": "294813944365",
+      "debtSum": "181755019958",
+      "caplSum": "113058924407",
+      "chartChecked": true
+    },
+    "941": {
+      "asof": "2026-08-31",
+      "assetsSum": "430898322490",
+      "debtSum": "256841827501",
+      "caplSum": "174056494989",
+      "chartChecked": true
+    },
+    "937": {
+      "asof": "2026-09-30",
+      "assetsSum": "88493929078",
+      "debtSum": "30105062108",
+      "caplSum": "58388866970",
+      "chartChecked": true
+    },
+    "935": {
+      "asof": "2026-08-31",
+      "assetsSum": "136769345869",
+      "debtSum": "3183027808",
+      "caplSum": "133586318061",
+      "chartChecked": true
+    },
+    "933": {
+      "asof": "2026-09-30",
+      "assetsSum": "318992745709",
+      "debtSum": "267126703901",
+      "caplSum": "51866041808",
+      "chartChecked": true
+    },
+    "931": {
+      "asof": "2026-09-30",
+      "assetsSum": "105993571379",
+      "debtSum": "61962493585",
+      "caplSum": "44031077794",
+      "chartChecked": true
+    },
+    "930": {
+      "chartChecked": true
+    },
+    "929": {
+      "asof": "2026-07-31",
+      "assetsSum": "50143783390",
+      "debtSum": "96718100",
+      "caplSum": "50047065290",
+      "chartChecked": true
+    },
+    "928": {
+      "asof": "2026-09-30",
+      "assetsSum": "198799777690",
+      "debtSum": "151992509432",
+      "caplSum": "46807268258",
+      "chartChecked": true
+    },
+    "925": {
+      "asof": "2026-09-30",
+      "assetsSum": "24044619037",
+      "debtSum": "3551746854",
+      "caplSum": "20492872183",
+      "chartChecked": true
+    },
+    "923": {
+      "asof": "2026-09-30",
+      "assetsSum": "473289195261",
+      "debtSum": "18210460",
+      "caplSum": "473270984801",
+      "chartChecked": true
+    },
+    "924": {
+      "asof": "2026-09-30",
+      "assetsSum": "299665389",
+      "debtSum": "34196000",
+      "caplSum": "265469389",
+      "chartChecked": true
+    },
+    "922": {
+      "asof": "2026-07-31",
+      "assetsSum": "138227562823",
+      "debtSum": "88445090876",
+      "caplSum": "49782471947",
+      "chartChecked": true
+    },
+    "920": {
+      "asof": "2026-07-31",
+      "assetsSum": "34783703244",
+      "debtSum": "6839320513",
+      "caplSum": "27944382731",
+      "chartChecked": true
+    },
+    "917": {
+      "chartChecked": true
+    },
+    "918": {
+      "asof": "2026-09-30",
+      "assetsSum": "142324389635",
+      "debtSum": "22305880",
+      "caplSum": "142302083755",
+      "chartChecked": true
+    },
+    "915": {
+      "chartChecked": true
+    },
+    "912": {
+      "chartChecked": true
+    },
+    "910": {
+      "asof": "2026-09-30",
+      "assetsSum": "136439857362",
+      "debtSum": "115988037719",
+      "caplSum": "20451819643",
+      "chartChecked": true
+    },
+    "909": {
+      "asof": "2026-09-30",
+      "assetsSum": "321515528",
+      "debtSum": "22000000",
+      "caplSum": "299515528",
+      "chartChecked": true
+    },
+    "907": {
+      "asof": "2026-09-30",
+      "assetsSum": "4724493969",
+      "debtSum": "21350000",
+      "caplSum": "4703143969",
+      "chartChecked": true
+    },
+    "906": {
+      "asof": "2026-09-30",
+      "assetsSum": "53671207631",
+      "debtSum": "44256262514",
+      "caplSum": "9414945117",
+      "chartChecked": true
+    },
+    "904": {
+      "asof": "2026-07-31",
+      "assetsSum": "417316331144",
+      "debtSum": "318837909668",
+      "caplSum": "98478421476",
+      "chartChecked": true
+    },
+    "905": {
+      "asof": "2026-09-30",
+      "assetsSum": "132151324064",
+      "debtSum": "106022631616",
+      "caplSum": "26128692448",
+      "chartChecked": true
+    },
+    "902": {
+      "asof": "2026-09-30",
+      "assetsSum": "67359833283",
+      "debtSum": "19059455598",
+      "caplSum": "48300377685",
+      "chartChecked": true
+    },
+    "900": {
+      "asof": "2026-08-31",
+      "assetsSum": "197070965008",
+      "debtSum": "153430820215",
+      "caplSum": "43640144793",
+      "chartChecked": true
+    },
+    "901": {
+      "asof": "2026-09-30",
+      "assetsSum": "260252145644",
+      "debtSum": "220691555186",
+      "caplSum": "39560590458",
+      "chartChecked": true
+    },
+    "896": {
+      "asof": "2026-09-30",
+      "assetsSum": "29395332743",
+      "debtSum": "10935778586",
+      "caplSum": "18459554157",
+      "chartChecked": true
+    },
+    "895": {
+      "asof": "2026-08-31",
+      "assetsSum": "14098868724",
+      "debtSum": "2845867997",
+      "caplSum": "11253000727",
+      "chartChecked": true
+    },
+    "893": {
+      "asof": "2026-09-30",
+      "assetsSum": "18879104183",
+      "debtSum": "9453936118",
+      "caplSum": "9425168065",
+      "chartChecked": true
+    },
+    "894": {
+      "chartChecked": true
+    },
+    "890": {
+      "asof": "2026-07-31",
+      "assetsSum": "74804986168",
+      "debtSum": "38231562",
+      "caplSum": "74766754606",
+      "chartChecked": true
+    },
+    "891": {
+      "chartChecked": true
+    },
+    "888": {
+      "asof": "2026-09-30",
+      "assetsSum": "279341378650",
+      "debtSum": "236056064566",
+      "caplSum": "43285314084",
+      "chartChecked": true
+    },
+    "887": {
+      "asof": "2026-09-30",
+      "assetsSum": "64061434820",
+      "debtSum": "41640606023",
+      "caplSum": "22420828797",
+      "chartChecked": true
+    },
+    "884": {
+      "asof": "2026-09-30",
+      "assetsSum": "300230196",
+      "debtSum": "285000",
+      "caplSum": "299945196",
+      "chartChecked": true
+    },
+    "885": {
+      "asof": "2026-07-31",
+      "assetsSum": "468358065674",
+      "debtSum": "338906522732",
+      "caplSum": "129451542942",
+      "chartChecked": true
+    },
+    "886": {
+      "asof": "2026-09-30",
+      "assetsSum": "168465119523",
+      "debtSum": "102628701051",
+      "caplSum": "65836418472",
+      "chartChecked": true
+    },
+    "882": {
+      "asof": "2026-08-31",
+      "assetsSum": "927154254784",
+      "debtSum": "547932807876",
+      "caplSum": "379221446908",
+      "chartChecked": true
+    },
+    "881": {
+      "chartChecked": true
+    },
+    "880": {
+      "asof": "2026-09-30",
+      "assetsSum": "91292076084",
+      "debtSum": "12147737691",
+      "caplSum": "79144338393",
+      "chartChecked": true
+    },
+    "878": {
+      "asof": "2026-08-10",
+      "assetsSum": "12976518444",
+      "debtSum": "4511185402",
+      "caplSum": "8465333042",
+      "chartChecked": true
+    },
+    "877": {
+      "chartChecked": true
+    },
+    "875": {
+      "chartChecked": true
+    },
+    "874": {
+      "asof": "2026-07-31",
+      "assetsSum": "566245300883",
+      "debtSum": "442816251715",
+      "caplSum": "123429049168",
+      "chartChecked": true
+    },
+    "873": {
+      "asof": "2026-09-30",
+      "assetsSum": "306210592761",
+      "debtSum": "28605913",
+      "caplSum": "306181986848",
+      "chartChecked": true
+    },
+    "869": {
+      "chartChecked": true
+    },
+    "867": {
+      "asof": "2026-09-30",
+      "assetsSum": "73227731336",
+      "debtSum": "57913308636",
+      "caplSum": "15314422700",
+      "chartChecked": true
+    },
+    "863": {
+      "asof": "2026-07-31",
+      "assetsSum": "744077134363",
+      "debtSum": "629613419873",
+      "caplSum": "114463714490",
+      "chartChecked": true
+    },
+    "864": {
+      "asof": "2026-07-31",
+      "assetsSum": "165885297007",
+      "debtSum": "130830206610",
+      "caplSum": "35055090397",
+      "chartChecked": true
+    },
+    "862": {
+      "chartChecked": true
+    },
+    "861": {
+      "chartChecked": true
+    },
+    "860": {
+      "asof": "2026-08-31",
+      "assetsSum": "136548305987",
+      "debtSum": "112376329808",
+      "caplSum": "24171976179",
+      "chartChecked": true
+    },
+    "859": {
+      "asof": "2026-09-30",
+      "assetsSum": "486902488213",
+      "debtSum": "375312808960",
+      "caplSum": "111589679253",
+      "chartChecked": true
+    },
+    "857": {
+      "chartChecked": true
+    },
+    "851": {
+      "asof": "2026-09-30",
+      "assetsSum": "136304696448",
+      "debtSum": "119928453053",
+      "caplSum": "16376243395",
+      "chartChecked": true
+    },
+    "849": {
+      "chartChecked": true
+    },
+    "848": {
+      "asof": "2026-09-30",
+      "assetsSum": "122370236494",
+      "debtSum": "105521098829",
+      "caplSum": "16849137665",
+      "chartChecked": true
+    },
+    "846": {
+      "chartChecked": true
+    },
+    "845": {
+      "asof": "2026-09-30",
+      "assetsSum": "419852095613",
+      "debtSum": "365995702558",
+      "caplSum": "53856393055",
+      "chartChecked": true
+    },
+    "847": {
+      "asof": "2026-09-30",
+      "assetsSum": "248133382",
+      "debtSum": "275000",
+      "caplSum": "247858382",
+      "chartChecked": true
+    },
+    "842": {
+      "asof": "2026-09-30",
+      "assetsSum": "92713757622",
+      "debtSum": "62225434269",
+      "caplSum": "30488323353",
+      "chartChecked": true
+    },
+    "841": {
+      "asof": "2026-07-31",
+      "assetsSum": "647959583099",
+      "debtSum": "539202739307",
+      "caplSum": "108756843792",
+      "chartChecked": true
+    },
+    "840": {
+      "asof": "2026-09-30",
+      "assetsSum": "163710396267",
+      "debtSum": "134086342175",
+      "caplSum": "29624054092",
+      "chartChecked": true
+    },
+    "839": {
+      "asof": "2026-09-30",
+      "assetsSum": "160608227736",
+      "debtSum": "110953770923",
+      "caplSum": "49654456813",
+      "chartChecked": true
+    },
+    "837": {
+      "asof": "2026-09-30",
+      "assetsSum": "609249227130",
+      "debtSum": "111635000",
+      "caplSum": "609137592130",
+      "chartChecked": true
+    },
+    "836": {
+      "asof": "2026-08-31",
+      "assetsSum": "1220967017660",
+      "debtSum": "677078768976",
+      "caplSum": "543888248684",
+      "chartChecked": true
+    },
+    "832": {
+      "asof": "2026-09-30",
+      "assetsSum": "332792684159",
+      "debtSum": "292944948121",
+      "caplSum": "39847736038",
+      "chartChecked": true
+    },
+    "831": {
+      "asof": "2026-09-30",
+      "assetsSum": "104264898504",
+      "debtSum": "60234532145",
+      "caplSum": "44030366359",
+      "chartChecked": true
+    },
+    "829": {
+      "asof": "2026-09-30",
+      "assetsSum": "306221910500",
+      "debtSum": "48185297444",
+      "caplSum": "258036613056",
+      "chartChecked": true
+    },
+    "830": {
+      "asof": "2026-09-30",
+      "assetsSum": "186867685452",
+      "debtSum": "97618485546",
+      "caplSum": "89249199906",
+      "chartChecked": true
+    },
+    "824": {
+      "asof": "2026-09-30",
+      "assetsSum": "389063507187",
+      "debtSum": "13325000",
+      "caplSum": "389050182187",
+      "chartChecked": true
+    },
+    "825": {
+      "asof": "2026-07-31",
+      "assetsSum": "239984936711",
+      "debtSum": "148540698293",
+      "caplSum": "91444238418",
+      "chartChecked": true
+    },
+    "822": {
+      "asof": "2026-09-30",
+      "assetsSum": "273408526438",
+      "debtSum": "235111541899",
+      "caplSum": "38296984539",
+      "chartChecked": true
+    },
+    "823": {
+      "asof": "2026-09-30",
+      "assetsSum": "174862831725",
+      "debtSum": "148570888860",
+      "caplSum": "26291942865",
+      "chartChecked": true
+    },
+    "820": {
+      "chartChecked": true
+    },
+    "819": {
+      "asof": "2026-09-30",
+      "assetsSum": "460951920083",
+      "debtSum": "405950523581",
+      "caplSum": "55001396502",
+      "chartChecked": true
+    },
+    "815": {
+      "asof": "2026-08-31",
+      "assetsSum": "1416231189972",
+      "debtSum": "927282621352",
+      "caplSum": "488948568620",
+      "chartChecked": true
+    },
+    "811": {
+      "chartChecked": true
+    },
+    "809": {
+      "asof": "2026-09-30",
+      "assetsSum": "335903878939",
+      "debtSum": "211308324984",
+      "caplSum": "124595553955",
+      "chartChecked": true
+    },
+    "807": {
+      "chartChecked": true
+    },
+    "806": {
+      "asof": "2026-09-30",
+      "assetsSum": "245959212475",
+      "debtSum": "214804741342",
+      "caplSum": "31154471133",
+      "chartChecked": true
+    },
+    "805": {
+      "chartChecked": true
+    },
+    "802": {
+      "asof": "2026-09-30",
+      "assetsSum": "12340064744",
+      "debtSum": "7886931682",
+      "caplSum": "4453133062",
+      "chartChecked": true
+    },
+    "801": {
+      "asof": "2026-09-30",
+      "assetsSum": "212254318705",
+      "debtSum": "192608772843",
+      "caplSum": "19645545862",
+      "chartChecked": true
+    },
+    "798": {
+      "chartChecked": true
+    },
+    "793": {
+      "asof": "2026-09-30",
+      "assetsSum": "7969550788",
+      "debtSum": "781555455",
+      "caplSum": "7187995333",
+      "chartChecked": true
+    },
+    "792": {
+      "asof": "2026-09-30",
+      "assetsSum": "216023990396",
+      "debtSum": "187598157351",
+      "caplSum": "28425833045",
+      "chartChecked": true
+    },
+    "791": {
+      "asof": "2026-09-30",
+      "assetsSum": "66390035579",
+      "debtSum": "54488068205",
+      "caplSum": "11901967374",
+      "chartChecked": true
+    },
+    "790": {
+      "asof": "2026-09-30",
+      "assetsSum": "203991363882",
+      "debtSum": "173901509812",
+      "caplSum": "30089854070",
+      "chartChecked": true
+    },
+    "789": {
+      "asof": "2026-09-30",
+      "assetsSum": "153381623439",
+      "debtSum": "122309770380",
+      "caplSum": "31071853059",
+      "chartChecked": true
+    },
+    "788": {
+      "asof": "2026-09-30",
+      "assetsSum": "151324943680",
+      "debtSum": "134619168682",
+      "caplSum": "16705774998",
+      "chartChecked": true
+    },
+    "787": {
+      "asof": "2026-08-31",
+      "assetsSum": "64611001184",
+      "debtSum": "337435948",
+      "caplSum": "64273565236",
+      "chartChecked": true
+    },
+    "782": {
+      "asof": "2026-09-30",
+      "assetsSum": "329714444115",
+      "debtSum": "276635417179",
+      "caplSum": "53079026936",
+      "chartChecked": true
+    },
+    "783": {
+      "asof": "2026-09-30",
+      "assetsSum": "432756494719",
+      "debtSum": "360544486008",
+      "caplSum": "72212008711",
+      "chartChecked": true
+    },
+    "780": {
+      "asof": "2026-09-30",
+      "assetsSum": "224725756589",
+      "debtSum": "199531471767",
+      "caplSum": "25194284822",
+      "chartChecked": true
+    },
+    "779": {
+      "asof": "2026-07-31",
+      "assetsSum": "297382612295",
+      "debtSum": "251258774765",
+      "caplSum": "46123837530",
+      "chartChecked": true
+    },
+    "778": {
+      "asof": "2026-09-30",
+      "assetsSum": "146783790124",
+      "debtSum": "54614647644",
+      "caplSum": "92169142480",
+      "chartChecked": true
+    },
+    "772": {
+      "asof": "2026-09-30",
+      "assetsSum": "416811711229",
+      "debtSum": "79125000",
+      "caplSum": "416732586229",
+      "chartChecked": true
+    },
+    "771": {
+      "chartChecked": true
+    },
+    "770": {
+      "asof": "2026-09-30",
+      "assetsSum": "188091853500",
+      "debtSum": "166027842360",
+      "caplSum": "22064011140",
+      "chartChecked": true
+    },
+    "769": {
+      "asof": "2026-08-31",
+      "assetsSum": "54068851268",
+      "debtSum": "41698512521",
+      "caplSum": "12370338747",
+      "chartChecked": true
+    },
+    "767": {
+      "asof": "2026-09-30",
+      "assetsSum": "64212647846",
+      "debtSum": "53207595438",
+      "caplSum": "11005052408",
+      "chartChecked": true
+    },
+    "768": {
+      "asof": "2026-09-30",
+      "assetsSum": "321612881416",
+      "debtSum": "274174867214",
+      "caplSum": "47438014202",
+      "chartChecked": true
+    },
+    "764": {
+      "asof": "2026-09-30",
+      "assetsSum": "121959110040",
+      "debtSum": "107203740876",
+      "caplSum": "14755369164",
+      "chartChecked": true
+    },
+    "761": {
+      "chartChecked": true
+    },
+    "758": {
+      "asof": "2026-09-30",
+      "assetsSum": "60313235885",
+      "debtSum": "16500000",
+      "caplSum": "60296735885",
+      "chartChecked": true
+    },
+    "759": {
+      "asof": "2026-09-30",
+      "assetsSum": "318767219651",
+      "debtSum": "291822240742",
+      "caplSum": "26944978909",
+      "chartChecked": true
+    },
+    "757": {
+      "asof": "2026-07-31",
+      "assetsSum": "112679637891",
+      "debtSum": "75741739471",
+      "caplSum": "36937898420",
+      "chartChecked": true
+    },
+    "749": {
+      "chartChecked": true
+    },
+    "747": {
+      "asof": "2026-09-30",
+      "assetsSum": "390394444352",
+      "debtSum": "231552088298",
+      "caplSum": "158842356054",
+      "chartChecked": true
+    },
+    "740": {
+      "asof": "2026-09-30",
+      "assetsSum": "207796402691",
+      "debtSum": "145980840394",
+      "caplSum": "61815562297",
+      "chartChecked": true
+    },
+    "739": {
+      "asof": "2026-09-30",
+      "assetsSum": "79902062756",
+      "debtSum": "75774653249",
+      "caplSum": "4127409507",
+      "chartChecked": true
+    },
+    "741": {
+      "asof": "2026-09-30",
+      "assetsSum": "557072773263",
+      "debtSum": "147602500",
+      "caplSum": "556925170763",
+      "chartChecked": true
+    },
+    "737": {
+      "asof": "2026-09-30",
+      "assetsSum": "188607333345",
+      "debtSum": "169631277863",
+      "caplSum": "18976055482",
+      "chartChecked": true
+    },
+    "738": {
+      "asof": "2026-09-30",
+      "assetsSum": "174902960693",
+      "debtSum": "147204906285",
+      "caplSum": "27698054408",
+      "chartChecked": true
+    },
+    "735": {
+      "asof": "2026-09-30",
+      "assetsSum": "179303850268",
+      "debtSum": "147331975572",
+      "caplSum": "31971874696",
+      "chartChecked": true
+    },
+    "736": {
+      "asof": "2026-09-30",
+      "assetsSum": "116329885589",
+      "debtSum": "93053160241",
+      "caplSum": "23276725348",
+      "chartChecked": true
+    },
+    "734": {
+      "asof": "2026-09-30",
+      "assetsSum": "239296723711",
+      "debtSum": "205169761718",
+      "caplSum": "34126961993",
+      "chartChecked": true
+    },
+    "733": {
+      "asof": "2026-09-30",
+      "assetsSum": "105993125600",
+      "debtSum": "911308938",
+      "caplSum": "105081816662",
+      "chartChecked": true
+    },
+    "727": {
+      "asof": "2026-09-30",
+      "assetsSum": "429731678088",
+      "debtSum": "398180679871",
+      "caplSum": "31550998217",
+      "chartChecked": true
+    },
+    "728": {
+      "asof": "2026-09-30",
+      "assetsSum": "66455103266",
+      "debtSum": "57216330682",
+      "caplSum": "9238772584",
+      "chartChecked": true
+    },
+    "726": {
+      "asof": "2026-09-30",
+      "assetsSum": "452012828774",
+      "debtSum": "412480629832",
+      "caplSum": "39532198942",
+      "chartChecked": true
+    },
+    "724": {
+      "asof": "2026-09-30",
+      "assetsSum": "34270527000",
+      "debtSum": "23134513489",
+      "caplSum": "11136013511",
+      "chartChecked": true
+    },
+    "722": {
+      "asof": "2026-09-30",
+      "assetsSum": "489022370352",
+      "debtSum": "232279701395",
+      "caplSum": "256742668957",
+      "chartChecked": true
+    },
+    "719": {
+      "asof": "2026-09-30",
+      "assetsSum": "490480631765",
+      "debtSum": "503298344346",
+      "caplSum": "-12817712581",
+      "chartChecked": true
+    },
+    "718": {
+      "asof": "2026-09-30",
+      "assetsSum": "205966969108",
+      "debtSum": "186812105884",
+      "caplSum": "19154863224",
+      "chartChecked": true
+    },
+    "716": {
+      "asof": "2026-09-30",
+      "assetsSum": "59205137927",
+      "debtSum": "30233169074",
+      "caplSum": "28971968853",
+      "chartChecked": true
+    },
+    "714": {
+      "asof": "2026-09-30",
+      "assetsSum": "524412991287",
+      "debtSum": "307004160314",
+      "caplSum": "217408830973",
+      "chartChecked": true
+    },
+    "713": {
+      "asof": "2026-09-30",
+      "assetsSum": "410777884137",
+      "debtSum": "362166828154",
+      "caplSum": "48611055983",
+      "chartChecked": true
+    },
+    "711": {
+      "asof": "2026-09-30",
+      "assetsSum": "236978710734",
+      "debtSum": "198264297597",
+      "caplSum": "38714413137",
+      "chartChecked": true
+    },
+    "712": {
+      "asof": "2026-09-30",
+      "assetsSum": "296460542114",
+      "debtSum": "257429560516",
+      "caplSum": "39030981598",
+      "chartChecked": true
+    },
+    "708": {
+      "asof": "2026-09-30",
+      "assetsSum": "43484220264",
+      "debtSum": "25723999453",
+      "caplSum": "17760220811",
+      "chartChecked": true
+    },
+    "707": {
+      "asof": "2026-09-30",
+      "assetsSum": "76341194650",
+      "debtSum": "7598101210",
+      "caplSum": "68743093440",
+      "chartChecked": true
+    },
+    "699": {
+      "asof": "2026-09-30",
+      "assetsSum": "60726093149",
+      "debtSum": "50667429165",
+      "caplSum": "10058663984",
+      "chartChecked": true
+    },
+    "700": {
+      "asof": "2026-09-30",
+      "assetsSum": "719022682781",
+      "debtSum": "414866327246",
+      "caplSum": "304156355535",
+      "chartChecked": true
+    },
+    "694": {
+      "chartChecked": true
+    },
+    "693": {
+      "asof": "2026-09-30",
+      "assetsSum": "100263513152",
+      "debtSum": "83730614329",
+      "caplSum": "16532898823",
+      "chartChecked": true
+    },
+    "692": {
+      "asof": "2026-09-30",
+      "assetsSum": "221486825508",
+      "debtSum": "199718490303",
+      "caplSum": "21768335205",
+      "chartChecked": true
+    },
+    "691": {
+      "asof": "2026-09-30",
+      "assetsSum": "157907253848",
+      "debtSum": "144369440695",
+      "caplSum": "13537813153",
+      "chartChecked": true
+    },
+    "689": {
+      "asof": "2026-09-30",
+      "assetsSum": "9523120008",
+      "debtSum": "6457411831",
+      "caplSum": "3065708177",
+      "chartChecked": true
+    },
+    "688": {
+      "asof": "2026-09-30",
+      "assetsSum": "48244669097",
+      "debtSum": "35975230442",
+      "caplSum": "12269438655",
+      "chartChecked": true
+    },
+    "687": {
+      "asof": "2026-09-30",
+      "assetsSum": "168812374601",
+      "debtSum": "156499447",
+      "caplSum": "168655875154",
+      "chartChecked": true
+    },
+    "686": {
+      "asof": "2026-09-30",
+      "assetsSum": "791141146441",
+      "debtSum": "791055863851",
+      "caplSum": "85282590",
+      "chartChecked": true
+    },
+    "685": {
+      "asof": "2026-09-30",
+      "assetsSum": "436203947783",
+      "debtSum": "339445058171",
+      "caplSum": "96758889612",
+      "chartChecked": true
+    },
+    "684": {
+      "asof": "2026-09-30",
+      "assetsSum": "30228921538",
+      "debtSum": "17907207856",
+      "caplSum": "12321713682",
+      "chartChecked": true
+    },
+    "683": {
+      "asof": "2026-09-30",
+      "assetsSum": "314714345525",
+      "debtSum": "272608005967",
+      "caplSum": "42106339558",
+      "chartChecked": true
+    },
+    "681": {
+      "asof": "2026-09-30",
+      "assetsSum": "159127822846",
+      "debtSum": "142932765241",
+      "caplSum": "16195057605",
+      "chartChecked": true
+    },
+    "672": {
+      "asof": "2026-09-30",
+      "assetsSum": "615621316129",
+      "debtSum": "60083808003",
+      "caplSum": "555537508126",
+      "chartChecked": true
+    },
+    "674": {
+      "asof": "2026-09-30",
+      "assetsSum": "870721881495",
+      "debtSum": "875913252380",
+      "caplSum": "-5191370885",
+      "chartChecked": true
+    },
+    "675": {
+      "asof": "2026-09-30",
+      "assetsSum": "660629838718",
+      "debtSum": "672638195821",
+      "caplSum": "-12008357103",
+      "chartChecked": true
+    },
+    "670": {
+      "asof": "2026-09-30",
+      "assetsSum": "77327605483",
+      "debtSum": "72738431652",
+      "caplSum": "4589173831",
+      "chartChecked": true
+    },
+    "668": {
+      "chartChecked": true
+    },
+    "667": {
+      "asof": "2026-09-30",
+      "assetsSum": "78568551969",
+      "debtSum": "73505760338",
+      "caplSum": "5062791631",
+      "chartChecked": true
+    },
+    "666": {
+      "chartChecked": true
+    },
+    "662": {
+      "asof": "2026-08-31",
+      "assetsSum": "494658512087",
+      "debtSum": "305443812556",
+      "caplSum": "189214699531",
+      "chartChecked": true
+    },
+    "646": {
+      "asof": "2026-09-30",
+      "assetsSum": "1019366999610",
+      "debtSum": "788101354975",
+      "caplSum": "231265644635",
+      "chartChecked": true
+    },
+    "645": {
+      "asof": "2026-09-30",
+      "assetsSum": "414482034971",
+      "debtSum": "353105119723",
+      "caplSum": "61376915248",
+      "chartChecked": true
+    },
+    "637": {
+      "asof": "2026-09-30",
+      "assetsSum": "253680992171",
+      "debtSum": "210598996896",
+      "caplSum": "43081995275",
+      "chartChecked": true
+    },
+    "636": {
+      "asof": "2026-09-30",
+      "assetsSum": "236777468429",
+      "debtSum": "202267422926",
+      "caplSum": "34510045503",
+      "chartChecked": true
+    },
+    "638": {
+      "asof": "2026-09-30",
+      "assetsSum": "191477634322",
+      "debtSum": "179099196417",
+      "caplSum": "12378437905",
+      "chartChecked": true
+    },
+    "198": {
+      "asof": "2026-09-30",
+      "assetsSum": "255650577743",
+      "debtSum": "239461380528",
+      "caplSum": "16189197215",
+      "chartChecked": true
+    },
+    "190": {
+      "asof": "2026-09-30",
+      "assetsSum": "298233056",
+      "debtSum": "0",
+      "caplSum": "298233056",
+      "chartChecked": true
+    },
+    "191": {
+      "asof": "2026-09-30",
+      "assetsSum": "697776355380",
+      "debtSum": "576076953157",
+      "caplSum": "121699402223",
+      "chartChecked": true
+    },
+    "196": {
+      "asof": "2026-09-30",
+      "assetsSum": "158971381408",
+      "debtSum": "146497390900",
+      "caplSum": "12473990508",
+      "chartChecked": true
+    },
+    "197": {
+      "asof": "2026-09-30",
+      "assetsSum": "122301305576",
+      "debtSum": "123901681896",
+      "caplSum": "-1600376320",
+      "chartChecked": true
+    },
+    "199": {
+      "asof": "2026-09-30",
+      "assetsSum": "195341482596",
+      "debtSum": "186194352123",
+      "caplSum": "9147130473",
+      "chartChecked": true
+    },
+    "183": {
+      "asof": "2026-09-30",
+      "assetsSum": "60428849293",
+      "debtSum": "42950233202",
+      "caplSum": "17478616091",
+      "chartChecked": true
+    },
+    "184": {
+      "asof": "2026-09-30",
+      "assetsSum": "777358390932",
+      "debtSum": "730229612497",
+      "caplSum": "47128778435",
+      "chartChecked": true
+    },
+    "182": {
+      "asof": "2026-09-30",
+      "assetsSum": "828477949496",
+      "debtSum": "857992069510",
+      "caplSum": "-29514120014",
+      "chartChecked": true
+    },
+    "186": {
+      "asof": "2026-09-30",
+      "assetsSum": "818132635298",
+      "debtSum": "718585164021",
+      "caplSum": "99547471277",
+      "chartChecked": true
+    },
+    "176": {
+      "asof": "2026-09-30",
+      "assetsSum": "508895080374",
+      "debtSum": "444830153203",
+      "caplSum": "64064927171",
+      "chartChecked": true
+    },
+    "193": {
+      "asof": "2026-09-30",
+      "assetsSum": "873241429017",
+      "debtSum": "269988722737",
+      "caplSum": "603252706280",
+      "chartChecked": true
+    },
+    "185": {
+      "asof": "2026-09-30",
+      "assetsSum": "2654321418933",
+      "debtSum": "1155219049819",
+      "caplSum": "1499102369114",
+      "chartChecked": true
+    },
+    "181": {
+      "asof": "2026-09-30",
+      "assetsSum": "186831110069",
+      "debtSum": "184588431153",
+      "caplSum": "2242678916",
+      "chartChecked": true
+    },
+    "205": {
+      "asof": "2026-09-30",
+      "assetsSum": "258842847753",
+      "debtSum": "221641892584",
+      "caplSum": "37200955169",
+      "chartChecked": true
+    },
+    "175": {
+      "asof": "2026-09-30",
+      "assetsSum": "494669865763",
+      "debtSum": "115266974133",
+      "caplSum": "379402891630",
+      "chartChecked": true
+    },
+    "179": {
+      "asof": "2026-09-30",
+      "assetsSum": "534568718129",
+      "debtSum": "391747182058",
+      "caplSum": "142821536071",
+      "chartChecked": true
+    },
+    "139": {
+      "asof": "2026-09-30",
+      "assetsSum": "367025291218",
+      "debtSum": "278950134577",
+      "caplSum": "88075156641",
+      "chartChecked": true
+    },
+    "174": {
+      "asof": "2026-09-30",
+      "assetsSum": "104523502363",
+      "debtSum": "91636432059",
+      "caplSum": "12887070304",
+      "chartChecked": true
+    },
+    "170": {
+      "asof": "2026-07-31",
+      "assetsSum": "200277845406",
+      "debtSum": "175695073648",
+      "caplSum": "24582771758",
+      "chartChecked": true
+    },
+    "171": {
+      "asof": "2026-09-30",
+      "assetsSum": "277810795541",
+      "debtSum": "239650495113",
+      "caplSum": "38160300428",
+      "chartChecked": true
+    },
+    "178": {
+      "chartChecked": true
+    },
+    "165": {
+      "asof": "2026-09-30",
+      "assetsSum": "358612708310",
+      "debtSum": "301196756016",
+      "caplSum": "57415952294",
+      "chartChecked": true
+    },
+    "162": {
+      "asof": "2026-09-30",
+      "assetsSum": "1202628342092",
+      "debtSum": "1014542688741",
+      "caplSum": "188085653351",
+      "chartChecked": true
+    },
+    "167": {
+      "asof": "2026-09-30",
+      "assetsSum": "50552430094",
+      "debtSum": "39437652757",
+      "caplSum": "11114777337",
+      "chartChecked": true
+    },
+    "144": {
+      "asof": "2026-09-30",
+      "assetsSum": "234465868673",
+      "debtSum": "235004582735",
+      "caplSum": "-538714062",
+      "chartChecked": true
+    },
+    "157": {
+      "asof": "2026-09-30",
+      "assetsSum": "285203090208",
+      "debtSum": "270366535116",
+      "caplSum": "14836555092",
+      "chartChecked": true
+    },
+    "159": {
+      "asof": "2026-08-31",
+      "assetsSum": "291935338023",
+      "debtSum": "248025134233",
+      "caplSum": "43910203790",
+      "chartChecked": true
+    },
+    "158": {
+      "asof": "2026-09-30",
+      "assetsSum": "170707047858",
+      "debtSum": "158009634873",
+      "caplSum": "12697412985",
+      "chartChecked": true
+    },
+    "151": {
+      "asof": "2026-09-30",
+      "assetsSum": "96612550870",
+      "debtSum": "79374706917",
+      "caplSum": "17237843953",
+      "chartChecked": true
+    },
+    "153": {
+      "asof": "2026-09-30",
+      "assetsSum": "86406953804",
+      "debtSum": "41089272613",
+      "caplSum": "45317681191",
+      "chartChecked": true
+    },
+    "154": {
+      "asof": "2026-09-30",
+      "assetsSum": "103884416125",
+      "debtSum": "91820091346",
+      "caplSum": "12064324779",
+      "chartChecked": true
+    },
+    "166": {
+      "asof": "2026-09-30",
+      "assetsSum": "588675125368",
+      "debtSum": "527296663652",
+      "caplSum": "61378461716",
+      "chartChecked": true
+    },
+    "168": {
+      "asof": "2026-09-30",
+      "assetsSum": "889066268176",
+      "debtSum": "793210040504",
+      "caplSum": "95856227672",
+      "chartChecked": true
+    },
+    "148": {
+      "asof": "2026-07-30",
+      "assetsSum": "72882392019",
+      "debtSum": "52746415236",
+      "caplSum": "20135976783",
+      "chartChecked": true
+    },
+    "142": {
+      "chartChecked": true
+    },
+    "149": {
+      "asof": "2026-09-30",
+      "assetsSum": "391691590779",
+      "debtSum": "315723573891",
+      "caplSum": "75968016888",
+      "chartChecked": true
+    },
+    "155": {
+      "asof": "2026-09-30",
+      "assetsSum": "133654932038",
+      "debtSum": "92931156440",
+      "caplSum": "40723775598",
+      "chartChecked": true
+    },
+    "605": {
+      "asof": "2026-09-30",
+      "assetsSum": "205166980798",
+      "debtSum": "195783523885",
+      "caplSum": "9383456913",
+      "chartChecked": true
+    },
+    "607": {
+      "asof": "2026-09-30",
+      "assetsSum": "234463808097",
+      "debtSum": "232499160663",
+      "caplSum": "1964647434",
+      "chartChecked": true
+    },
+    "608": {
+      "asof": "2026-09-30",
+      "assetsSum": "495884254658",
+      "debtSum": "144784917044",
+      "caplSum": "351099337614",
+      "chartChecked": true
+    },
+    "523": {
+      "asof": "2026-09-30",
+      "assetsSum": "915903193345",
+      "debtSum": "625664989376",
+      "caplSum": "290238203969",
+      "chartChecked": true
+    },
+    "599": {
+      "asof": "2026-09-30",
+      "assetsSum": "245269414685",
+      "debtSum": "233176389301",
+      "caplSum": "12093025384",
+      "chartChecked": true
+    },
+    "595": {
+      "asof": "2026-09-30",
+      "assetsSum": "469497324815",
+      "debtSum": "411114380710",
+      "caplSum": "58382944105",
+      "chartChecked": true
+    },
+    "594": {
+      "asof": "2026-09-30",
+      "assetsSum": "297211391533",
+      "debtSum": "295536927160",
+      "caplSum": "1674464373",
+      "chartChecked": true
+    },
+    "592": {
+      "asof": "2026-09-30",
+      "assetsSum": "56886084210",
+      "debtSum": "41632445167",
+      "caplSum": "15253639043",
+      "chartChecked": true
+    },
+    "593": {
+      "asof": "2026-09-30",
+      "assetsSum": "37702022376",
+      "debtSum": "31706763180",
+      "caplSum": "5995259196",
+      "chartChecked": true
+    },
+    "590": {
+      "asof": "2026-09-30",
+      "assetsSum": "726089317030",
+      "debtSum": "598890996607",
+      "caplSum": "127198320423",
+      "chartChecked": true
+    },
+    "602": {
+      "asof": "2026-09-30",
+      "assetsSum": "914659337701",
+      "debtSum": "589211386112",
+      "caplSum": "325447951589",
+      "chartChecked": true
+    },
+    "589": {
+      "asof": "2026-08-31",
+      "assetsSum": "817989756984",
+      "debtSum": "623169096332",
+      "caplSum": "194820660652",
+      "chartChecked": true
+    },
+    "604": {
+      "asof": "2026-09-30",
+      "assetsSum": "57913739750",
+      "debtSum": "43690091323",
+      "caplSum": "14223648427",
+      "chartChecked": true
+    },
+    "612": {
+      "asof": "2026-09-30",
+      "assetsSum": "465348603011",
+      "debtSum": "343632280112",
+      "caplSum": "121716322899",
+      "chartChecked": true
+    },
+    "586": {
+      "asof": "2026-09-30",
+      "assetsSum": "50548195516",
+      "debtSum": "23332410219",
+      "caplSum": "27215785297",
+      "chartChecked": true
+    },
+    "615": {
+      "asof": "2026-09-30",
+      "assetsSum": "68518883613",
+      "debtSum": "44843849572",
+      "caplSum": "23675034041",
+      "chartChecked": true
+    },
+    "614": {
+      "asof": "2026-09-30",
+      "assetsSum": "204876109802",
+      "debtSum": "117828323320",
+      "caplSum": "87047786482",
+      "chartChecked": true
+    },
+    "580": {
+      "asof": "2026-09-30",
+      "assetsSum": "1001362490487",
+      "debtSum": "870100454352",
+      "caplSum": "131262036135",
+      "chartChecked": true
+    },
+    "579": {
+      "asof": "2026-08-31",
+      "assetsSum": "148141509310",
+      "debtSum": "89075344595",
+      "caplSum": "59066164715",
+      "chartChecked": true
+    },
+    "616": {
+      "asof": "2026-09-30",
+      "assetsSum": "18586152759",
+      "debtSum": "10725049122",
+      "caplSum": "7861103637",
+      "chartChecked": true
+    },
+    "521": {
+      "asof": "2026-09-30",
+      "assetsSum": "425018547680",
+      "debtSum": "297306123652",
+      "caplSum": "127712424028",
+      "chartChecked": true
+    },
+    "574": {
+      "asof": "2026-09-30",
+      "assetsSum": "669041202091",
+      "debtSum": "526122906791",
+      "caplSum": "142918295300",
+      "chartChecked": true
+    },
+    "617": {
+      "asof": "2026-09-30",
+      "assetsSum": "161004162262",
+      "debtSum": "114218208437",
+      "caplSum": "46785953825",
+      "chartChecked": true
+    },
+    "545": {
+      "asof": "2026-09-30",
+      "assetsSum": "858833826143",
+      "debtSum": "589134246306",
+      "caplSum": "269699579837",
+      "chartChecked": true
+    },
+    "546": {
+      "asof": "2026-09-30",
+      "assetsSum": "304449751144",
+      "debtSum": "237708779007",
+      "caplSum": "66740972137",
+      "chartChecked": true
+    },
+    "541": {
+      "asof": "2026-09-30",
+      "assetsSum": "79800782711",
+      "debtSum": "48598247910",
+      "caplSum": "31202534801",
+      "chartChecked": true
+    },
+    "540": {
+      "asof": "2026-09-30",
+      "assetsSum": "5373114592",
+      "debtSum": "381673287",
+      "caplSum": "4991441305",
+      "chartChecked": true
+    },
+    "477": {
+      "chartChecked": true
+    },
+    "454": {
+      "asof": "2026-09-30",
+      "assetsSum": "38114677188",
+      "debtSum": "21421396870",
+      "caplSum": "16693280318",
+      "chartChecked": true
+    },
+    "539": {
+      "asof": "2026-09-30",
+      "assetsSum": "227559567807",
+      "debtSum": "185469841711",
+      "caplSum": "42089726096",
+      "chartChecked": true
+    },
+    "528": {
+      "asof": "2026-07-31",
+      "assetsSum": "49135041454",
+      "debtSum": "99595025294",
+      "caplSum": "-50459983840",
+      "chartChecked": true
+    },
+    "499": {
+      "chartChecked": true
+    },
+    "484": {
+      "chartChecked": true
+    },
+    "554": {
+      "asof": "2026-09-30",
+      "assetsSum": "34440338654",
+      "debtSum": "19421487636",
+      "caplSum": "15018851018",
+      "chartChecked": true
+    },
+    "471": {
+      "chartChecked": true
+    },
+    "472": {
+      "chartChecked": true
+    },
+    "491": {
+      "chartChecked": true
+    }
+  },
+  "catalog_checked_at": "2026-12-10T02:32:58.454094+00:00",
+  "catalog_count": 494
+}

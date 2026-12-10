@@ -1,0 +1,150 @@
+{
+  "run_id": "20261209T143244Z-6c9b913e",
+  "started_scope": "8 user-supplied public pages; no API operations or bulk collection",
+  "finished_at": "2026-12-09T14:32:51.259831+00:00",
+  "sources": [
+    {
+      "id": "reits_api_docs",
+      "name": "리츠 정보 API 명세",
+      "kind": "api_documentation",
+      "url": "https://www.data.go.kr/data/15139797/openapi.do#/",
+      "checked_at": "2026-12-09T14:32:44.251237+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "amc_api_docs",
+      "name": "AMC 정보 API 명세",
+      "kind": "api_documentation",
+      "url": "https://www.data.go.kr/data/15139942/openapi.do#/",
+      "checked_at": "2026-12-09T14:32:44.257562+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "reits_home",
+      "name": "리츠정보시스템",
+      "kind": "website",
+      "url": "https://reits.molit.go.kr/",
+      "checked_at": "2026-12-09T14:32:45.257765+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "investment_reports",
+      "name": "리츠 투자보고서",
+      "kind": "investment_report",
+      "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+      "checked_at": "2026-12-09T14:32:46.259003+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "amc_reports",
+      "name": "AMC 영업보고서",
+      "kind": "amc_report",
+      "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "checked_at": "2026-12-09T14:32:47.261371+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "disclosures",
+      "name": "리츠 수시공시",
+      "kind": "disclosure",
+      "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "checked_at": "2026-12-09T14:32:48.258520+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "investment_report_dataset",
+      "name": "투자보고서 공공데이터",
+      "kind": "dataset",
+      "url": "https://www.data.go.kr/data/15134455/fileData.do",
+      "checked_at": "2026-12-09T14:32:49.259723+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    },
+    {
+      "id": "dart_home",
+      "name": "Open DART",
+      "kind": "website",
+      "url": "https://opendart.fss.or.kr/",
+      "checked_at": "2026-12-09T14:32:50.258418+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "NETWORK_DENIED",
+      "transport_status": 403
+    }
+  ],
+  "credentials": {
+    "DATA_GO_KR_SERVICE_KEY_present": false,
+    "OPENDART_API_KEY_present": false
+  },
+  "capabilities": [
+    {
+      "id": "official_api_response",
+      "name": "공식 API 응답·필드·페이지네이션 검증",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "investment_report_download",
+      "name": "실제 투자보고서 자동 다운로드",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "investment_report_extraction",
+      "name": "실제 보고서의 재무·차입·계약 추출 정확성",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "disclosure_events",
+      "name": "실제 수시공시·첨부 다운로드와 안건별 이벤트 추출",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "amc_report_download",
+      "name": "실제 AMC 영업보고서 자동 다운로드",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    }
+  ],
+  "real_documents_downloaded": 0,
+  "real_documents_parsed": 0,
+  "bulk_collection_authorized": false
+}

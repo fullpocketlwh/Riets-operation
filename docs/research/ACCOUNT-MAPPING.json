@@ -1,0 +1,17 @@
+{
+  "status": "PROVISIONAL_UNVERIFIED_ON_OFFICIAL_DOCUMENTS",
+  "mapping": {
+    "자산총계": "total_assets",
+    "부채총계": "total_liabilities",
+    "자본총계": "total_equity",
+    "현금및현금성자산": "cash_and_equivalents",
+    "투자부동산": "investment_property",
+    "장기차입금": "long_term_borrowings",
+    "단기차입금": "short_term_borrowings",
+    "영업수익": "operating_revenue",
+    "영업이익": "operating_profit",
+    "당기순이익": "net_income",
+    "이자비용": "interest_expense",
+    "영업활동현금흐름": "operating_cash_flow"
+  }
+}

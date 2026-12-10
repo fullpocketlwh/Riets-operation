@@ -1,0 +1,3521 @@
+{
+  "run_id": "20261209T144246Z-62f417d0",
+  "started_scope": "8 user-supplied public pages; no API operations or bulk collection",
+  "finished_at": "2026-12-09T14:43:14.423042+00:00",
+  "sources": [
+    {
+      "id": "reits_api_docs",
+      "name": "리츠 정보 API 명세",
+      "kind": "api_documentation",
+      "url": "https://www.data.go.kr/data/15139797/openapi.do",
+      "checked_at": "2026-12-09T14:42:46.019234+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://www.data.go.kr/data/15139797/openapi.do",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [],
+      "sha256": "d36f32715aacc8c3fe99f5036bacf0495f369b833aab1aed56738536a2afcf39",
+      "bytes": 235796,
+      "html": {
+        "title": "국토교통부_리츠정보_부동산투자회사(리츠)정보_서비스 | 공공데이터포털",
+        "forms": [
+          {
+            "action": "https://www.data.go.kr/tcs/dss/selectDataSetList.do",
+            "method": "GET",
+            "fields": [],
+            "status": "UNVERIFIED"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "DATA.GO.KR 공공데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/en/index.do",
+            "text": "English",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/en/index.do",
+            "text": "English",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "홈",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=&keyword=%5BREDACTED%5D&orgNm=%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80&conditionType=search",
+            "text": "국토교통부",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "이용허락범위 제한 없음",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/catalog/15139797/openapi.json",
+            "text": "Schema.org",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/biz/dcat/metadata/15139797.do",
+            "text": "DCAT",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.mois.go.kr/",
+            "text": "행정안전부",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.nia.or.kr/",
+            "text": "한국지능정보사회진흥원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.odf.or.kr/",
+            "text": "오픈데이터포럼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.nirs.go.kr/",
+            "text": "국가정보자원관리원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.klid.or.kr/",
+            "text": "한국지역정보개발원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.seoul.go.kr/",
+            "text": "서울 열린데이터광장",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.gg.go.kr/",
+            "text": "경기데이터드림",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.busan.go.kr/",
+            "text": "부산데이터웨이브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.daegu.go.kr/",
+            "text": "D-데이터허브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.incheon.go.kr/",
+            "text": "인천데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.ulsan.go.kr/",
+            "text": "울산광역시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://bigdata.gwangju.go.kr/",
+            "text": "전남광주통합특별시 빅데이터 플랫폼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://openlab.daejeon.go.kr/",
+            "text": "대전광역시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.sejong.go.kr/",
+            "text": "세종특별자치시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.chungbuk.go.kr/",
+            "text": "충청북도 데이터허브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.kma.go.kr/",
+            "text": "기상자료개방포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.vworld.kr/",
+            "text": "국토교통부 공간정보오픈플랫폼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.bigdata-environment.kr/",
+            "text": "환경부 환경데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.culture.go.kr/",
+            "text": "문화데이터광장",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.mafra.go.kr/",
+            "text": "농림축산식품 공공데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://opendata.hira.or.kr/",
+            "text": "보건의료빅데이터개방시스템",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.foodsafetykorea.go.kr/",
+            "text": "식품의약품안전처 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://kess.kedi.re.kr/",
+            "text": "교육통계서비스",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "공공데이터포털 바로가기",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "tel:1566-0025",
+            "text": "1566-0025",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPublicDataUseGuideView.do",
+            "text": "이용가이드",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/tcs/dor/insertTrublMdatReqstProcssView.do",
+            "text": "분쟁조정 신청",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/bbs/faq/selectFaqList.do",
+            "text": "문의하기",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.youtube.com/@koropendata",
+            "text": "유튜브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://twitter.com/koreadataportal",
+            "text": "X",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.facebook.com/koreadataportal",
+            "text": "페이스북",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://blog.naver.com/nia_korea",
+            "text": "블로그",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "이용약관",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "개인정보처리방침",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalInfoView.do",
+            "text": "공공데이터포털 소개",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://www.data.go.kr/common/js/jquery-3.7.1.min.js",
+          "https://www.data.go.kr/common/js/plugin/slick.min.js",
+          "https://www.data.go.kr/common/js/plugin/swiper-bundle.min.js",
+          "https://www.data.go.kr/common/js/component/ui-script.js",
+          "https://www.data.go.kr/common/portal/js/custom.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/loading.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_cmmFunction.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_cmmPopup.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_numberUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_openSourceSetting.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_stringUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_codeSetting.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_formUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/file-category-util.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/checkbox-util.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_voiceCaptcha.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_sessionExtend.js",
+          "https://www.data.go.kr/js/biz/sch/marked/marked.min.js",
+          "https://www.data.go.kr/js/handlebars/handlebars-v4.5.3.min.js",
+          "https://www.data.go.kr/js/handlebars/handlebars-helper.js",
+          "https://www.data.go.kr/js/app/script_favorites.js",
+          "https://www.data.go.kr/js/app/script_shortcut.js",
+          "https://www.data.go.kr/js/swagger-v4/swagger-ui-bundle.js",
+          "https://www.data.go.kr/js/swagger-v4/swagger-ui-standalone-preset.js",
+          "https://www.data.go.kr/js/biz/dss/script_errorReport.js",
+          "https://www.data.go.kr/js/biz/dss/script_dataOfferReqst.js",
+          "https://www.data.go.kr/js/biz/datset/script_fileDetail.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-7TYF9K5TBJ"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "amc_api_docs",
+      "name": "AMC 정보 API 명세",
+      "kind": "api_documentation",
+      "url": "https://www.data.go.kr/data/15139942/openapi.do",
+      "checked_at": "2026-12-09T14:42:49.173307+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://www.data.go.kr/data/15139942/openapi.do",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [],
+      "sha256": "469ab6d0d8600437841902255852f88da5b50bd522a1e4ad39c41ba15c94959b",
+      "bytes": 226657,
+      "html": {
+        "title": "국토교통부_리츠정보_자산관리회사정보_서비스 | 공공데이터포털",
+        "forms": [
+          {
+            "action": "https://www.data.go.kr/tcs/dss/selectDataSetList.do",
+            "method": "GET",
+            "fields": [],
+            "status": "UNVERIFIED"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "DATA.GO.KR 공공데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/en/index.do",
+            "text": "English",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/en/index.do",
+            "text": "English",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "홈",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=&keyword=%5BREDACTED%5D&orgNm=%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80&conditionType=search",
+            "text": "국토교통부",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "이용허락범위 제한 없음",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/catalog/15139942/openapi.json",
+            "text": "Schema.org",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/biz/dcat/metadata/15139942.do",
+            "text": "DCAT",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.mois.go.kr/",
+            "text": "행정안전부",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.nia.or.kr/",
+            "text": "한국지능정보사회진흥원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.odf.or.kr/",
+            "text": "오픈데이터포럼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.nirs.go.kr/",
+            "text": "국가정보자원관리원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.klid.or.kr/",
+            "text": "한국지역정보개발원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.seoul.go.kr/",
+            "text": "서울 열린데이터광장",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.gg.go.kr/",
+            "text": "경기데이터드림",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.busan.go.kr/",
+            "text": "부산데이터웨이브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.daegu.go.kr/",
+            "text": "D-데이터허브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.incheon.go.kr/",
+            "text": "인천데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.ulsan.go.kr/",
+            "text": "울산광역시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://bigdata.gwangju.go.kr/",
+            "text": "전남광주통합특별시 빅데이터 플랫폼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://openlab.daejeon.go.kr/",
+            "text": "대전광역시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.sejong.go.kr/",
+            "text": "세종특별자치시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.chungbuk.go.kr/",
+            "text": "충청북도 데이터허브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.kma.go.kr/",
+            "text": "기상자료개방포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.vworld.kr/",
+            "text": "국토교통부 공간정보오픈플랫폼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.bigdata-environment.kr/",
+            "text": "환경부 환경데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.culture.go.kr/",
+            "text": "문화데이터광장",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.mafra.go.kr/",
+            "text": "농림축산식품 공공데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://opendata.hira.or.kr/",
+            "text": "보건의료빅데이터개방시스템",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.foodsafetykorea.go.kr/",
+            "text": "식품의약품안전처 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://kess.kedi.re.kr/",
+            "text": "교육통계서비스",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "공공데이터포털 바로가기",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "tel:1566-0025",
+            "text": "1566-0025",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPublicDataUseGuideView.do",
+            "text": "이용가이드",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/tcs/dor/insertTrublMdatReqstProcssView.do",
+            "text": "분쟁조정 신청",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/bbs/faq/selectFaqList.do",
+            "text": "문의하기",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.youtube.com/@koropendata",
+            "text": "유튜브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://twitter.com/koreadataportal",
+            "text": "X",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.facebook.com/koreadataportal",
+            "text": "페이스북",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://blog.naver.com/nia_korea",
+            "text": "블로그",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "이용약관",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "개인정보처리방침",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalInfoView.do",
+            "text": "공공데이터포털 소개",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://www.data.go.kr/common/js/jquery-3.7.1.min.js",
+          "https://www.data.go.kr/common/js/plugin/slick.min.js",
+          "https://www.data.go.kr/common/js/plugin/swiper-bundle.min.js",
+          "https://www.data.go.kr/common/js/component/ui-script.js",
+          "https://www.data.go.kr/common/portal/js/custom.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/loading.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_cmmFunction.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_cmmPopup.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_numberUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_openSourceSetting.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_stringUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_codeSetting.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_formUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/file-category-util.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/checkbox-util.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_voiceCaptcha.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_sessionExtend.js",
+          "https://www.data.go.kr/js/biz/sch/marked/marked.min.js",
+          "https://www.data.go.kr/js/handlebars/handlebars-v4.5.3.min.js",
+          "https://www.data.go.kr/js/handlebars/handlebars-helper.js",
+          "https://www.data.go.kr/js/app/script_favorites.js",
+          "https://www.data.go.kr/js/app/script_shortcut.js",
+          "https://www.data.go.kr/js/swagger-v4/swagger-ui-bundle.js",
+          "https://www.data.go.kr/js/swagger-v4/swagger-ui-standalone-preset.js",
+          "https://www.data.go.kr/js/biz/dss/script_errorReport.js",
+          "https://www.data.go.kr/js/biz/dss/script_dataOfferReqst.js",
+          "https://www.data.go.kr/js/biz/datset/script_fileDetail.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-7TYF9K5TBJ"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "reits_home",
+      "name": "리츠정보시스템",
+      "kind": "website",
+      "url": "https://reits.molit.go.kr/",
+      "checked_at": "2026-12-09T14:42:51.533597+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://reits.molit.go.kr/pub/main/mainPage",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [
+        {
+          "from": "https://reits.molit.go.kr/",
+          "to": "https://reits.molit.go.kr/pub",
+          "status": 302
+        },
+        {
+          "from": "https://reits.molit.go.kr/pub",
+          "to": "https://reits.molit.go.kr/pub/",
+          "status": 302
+        },
+        {
+          "from": "https://reits.molit.go.kr/pub/",
+          "to": "https://reits.molit.go.kr/pub/main/mainPage",
+          "status": 302
+        }
+      ],
+      "sha256": "5a46a77b1c8291d24107d35d02291067b233113ce07b20a299c9c6e7a367c64c",
+      "bytes": 202964,
+      "html": {
+        "title": "리츠정보시스템 대국민 홈페이지",
+        "forms": [],
+        "links": [
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=11",
+            "text": "리츠소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=25",
+            "text": "인가등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=8",
+            "text": "자산운용전문인력",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=49",
+            "text": "상장리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=52",
+            "text": "공모현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.molit.go.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.reb.or.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/cmpny/login",
+            "text": "사업자 전용",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.kareit.or.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.fsc.go.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://dart.fss.or.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.krx.co.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.reb.or.kr/r-one/main.do",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.wa.or.kr/board/list.asp?BoardID=0006",
+            "text": "",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/jquery.extend.js",
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery-ui-1.12.1.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/kendo.all.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/cultures/kendo.culture.ko-KR.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/messages/kendo.messages.ko-KR.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/dist/echarts.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO-obj.js",
+          "https://reits.molit.go.kr/pub/static/js/swiperjs/swiperjs.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.min.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.ko.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/min/moment.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/locale/ko.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/raonkupload.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/jszip/jszip.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/REITS.js?ver=20261209",
+          "https://reits.molit.go.kr/pub/static/js/cmm/PAGING.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/ECHARTS.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/ui.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/header.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/include.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.rwdImageMaps.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/waypoints.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.counterup.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/interact.min.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-14E6EPV0QS",
+          "https://cert.mobile-ok.com/resources/js/index.js"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "investment_reports",
+      "name": "리츠 투자보고서",
+      "kind": "investment_report",
+      "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+      "checked_at": "2026-12-09T14:42:56.524190+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [],
+      "sha256": "05ecfffc32a9d0392615d9cc32b8b28992d797df10a64c209857faf683ad946b",
+      "bytes": 128370,
+      "html": {
+        "title": "리츠정보시스템 대국민 홈페이지",
+        "forms": [
+          {
+            "action": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "method": "GET",
+            "fields": [
+              "pblntfDe1",
+              "pblntfDe2",
+              "listYear",
+              "psacntNo",
+              "quNo",
+              "cmpnyNm",
+              "cmpnySeCode"
+            ],
+            "status": "UNVERIFIED"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=11",
+            "text": "리츠소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=25",
+            "text": "인가등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=8",
+            "text": "자산운용전문인력",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=49",
+            "text": "상장리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=52",
+            "text": "공모현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.molit.go.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.reb.or.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/cmpny/login",
+            "text": "사업자 전용",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/main/mainPage",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.wa.or.kr/board/list.asp?BoardID=0006",
+            "text": "",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/jquery.extend.js",
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery-ui-1.12.1.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/kendo.all.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/cultures/kendo.culture.ko-KR.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/messages/kendo.messages.ko-KR.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/dist/echarts.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO-obj.js",
+          "https://reits.molit.go.kr/pub/static/js/swiperjs/swiperjs.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.min.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.ko.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/min/moment.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/locale/ko.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/raonkupload.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/jszip/jszip.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/REITS.js?ver=20261209",
+          "https://reits.molit.go.kr/pub/static/js/cmm/PAGING.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/ECHARTS.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/ui.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/header.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/include.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.rwdImageMaps.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/waypoints.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.counterup.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/interact.min.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-14E6EPV0QS",
+          "https://cert.mobile-ok.com/resources/js/index.js"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "amc_reports",
+      "name": "AMC 영업보고서",
+      "kind": "amc_report",
+      "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "checked_at": "2026-12-09T14:42:57.729737+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [],
+      "sha256": "ed00d7744e6dc69b84748a3f78143a0a3cefc479123587775c480c089c34c375",
+      "bytes": 125350,
+      "html": {
+        "title": "리츠정보시스템 대국민 홈페이지",
+        "forms": [
+          {
+            "action": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "method": "GET",
+            "fields": [
+              "pblntfDe1",
+              "pblntfDe2",
+              "listYear",
+              "quNo",
+              "mberNm",
+              "bsnmTyCode"
+            ],
+            "status": "UNVERIFIED"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=11",
+            "text": "리츠소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=25",
+            "text": "인가등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=8",
+            "text": "자산운용전문인력",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=49",
+            "text": "상장리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=52",
+            "text": "공모현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.molit.go.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.reb.or.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/cmpny/login",
+            "text": "사업자 전용",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/main/mainPage",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.wa.or.kr/board/list.asp?BoardID=0006",
+            "text": "",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/jquery.extend.js",
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery-ui-1.12.1.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/kendo.all.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/cultures/kendo.culture.ko-KR.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/messages/kendo.messages.ko-KR.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/dist/echarts.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO-obj.js",
+          "https://reits.molit.go.kr/pub/static/js/swiperjs/swiperjs.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.min.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.ko.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/min/moment.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/locale/ko.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/raonkupload.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/jszip/jszip.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/REITS.js?ver=20261209",
+          "https://reits.molit.go.kr/pub/static/js/cmm/PAGING.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/ECHARTS.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/ui.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/header.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/include.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.rwdImageMaps.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/waypoints.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.counterup.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/interact.min.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-14E6EPV0QS",
+          "https://cert.mobile-ok.com/resources/js/index.js"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "disclosures",
+      "name": "리츠 수시공시",
+      "kind": "disclosure",
+      "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "checked_at": "2026-12-09T14:42:58.684517+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [],
+      "sha256": "ae9ace7d5156c1dedca2fac09a2b8598f8dde07d59294f6880955231f02909ad",
+      "bytes": 204308,
+      "html": {
+        "title": "리츠정보시스템 대국민 홈페이지",
+        "forms": [
+          {
+            "action": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "method": "GET",
+            "fields": [
+              "matterCode",
+              "cmpnyNm",
+              "pblntfContent",
+              "pblntfDe1",
+              "pblntfDe2"
+            ],
+            "status": "UNVERIFIED"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=11",
+            "text": "리츠소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=25",
+            "text": "인가등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=8",
+            "text": "자산운용전문인력",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=49",
+            "text": "상장리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=52",
+            "text": "공모현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.molit.go.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.reb.or.kr",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/cmpny/login",
+            "text": "사업자 전용",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=12",
+            "text": "리츠(Reits)란",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits02?pmn=13",
+            "text": "도입 및 배경",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits03?pmn=14",
+            "text": "리츠 구조",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/cnfm/cnfmOrdrTab01?pmn=26",
+            "text": "리츠 영업인가(등록)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/amc/amcOrdrTab01?pmn=27",
+            "text": "AMC 인가",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/icb/icbOrdrTab01?pmn=28",
+            "text": "투자자문회사 등록",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsOpratnTab01?pmn=57",
+            "text": "소개 및 자격요건",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegist?pmn=58",
+            "text": "등록절차",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/assets/assetsRegistSearch?pmn=61",
+            "text": "수료(등록) 조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=70",
+            "text": "GIS 맵",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=50",
+            "text": "상장리츠 현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedCdltSearch?pmn=51",
+            "text": "신용평가결과",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/pssrp/pssrpSttusSearch?pmn=53",
+            "text": "공모일정",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=62",
+            "text": "리츠 현황통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_6?pmn=80",
+            "text": "상장리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch02_1?pmn=2",
+            "text": "연도별 리츠현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=65",
+            "text": "공지사항",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsReportSearch?pmn=66",
+            "text": "보도자료",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsFaqSearch?pmn=67",
+            "text": "FAQ",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsLawSearch?pmn=68",
+            "text": "관련법률",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsSttemntInfo?pmn=69",
+            "text": "리츠신고·상담",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=71",
+            "text": "개발·운영리츠",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcInvtCnfmSearch?pmn=86",
+            "text": "접수현황",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/main/mainPage",
+            "text": "",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/intro/info/infoReits01?pmn=4",
+            "text": "소개",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=5",
+            "text": "리츠정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/gis/gisMapSearch?pmn=6",
+            "text": "GIS정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/invt/lsted/lstedReitsSearch?pmn=7",
+            "text": "투자정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/chart/chartSearch01?pmn=9",
+            "text": "리츠통계",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/bbs/bbsNoticeSearch?pmn=10",
+            "text": "게시판",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearch?pmn=30",
+            "text": "리츠조회",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+            "text": "공시정보",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearch?pmn=41",
+            "text": "자산관리회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/cmpny/cmpnyIcbSearch?pmn=42",
+            "text": "투자자문회사",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37",
+            "text": "수시공시",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "투자보고서(리츠)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/bsnReprt/pblntfBsnReprtSearch?pmn=39",
+            "text": "영업보고서(자산관리회사 등)",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.wa.or.kr/board/list.asp?BoardID=0006",
+            "text": "",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/jquery.extend.js",
+          "https://reits.molit.go.kr/pub/static/js/jquery/jquery-ui-1.12.1.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/kendo.all.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/cultures/kendo.culture.ko-KR.min.js",
+          "https://reits.molit.go.kr/pub/static/js/kendo-ui/messages/kendo.messages.ko-KR.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/dist/echarts.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO.js",
+          "https://reits.molit.go.kr/pub/static/webjars/echarts/5.4.2/i18n/langKO-obj.js",
+          "https://reits.molit.go.kr/pub/static/js/swiperjs/swiperjs.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.min.js",
+          "https://reits.molit.go.kr/pub/static/js/datepicker/datepicker.ko.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/min/moment.min.js",
+          "https://reits.molit.go.kr/pub/static/webjars/moment/2.29.4/locale/ko.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/raonkupload.js",
+          "https://reits.molit.go.kr/pub/static/raonkupload/js/jszip/jszip.min.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/REITS.js?ver=20261209",
+          "https://reits.molit.go.kr/pub/static/js/cmm/PAGING.js",
+          "https://reits.molit.go.kr/pub/static/js/cmm/ECHARTS.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/ui.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/header.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/include.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.rwdImageMaps.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/waypoints.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/jquery.counterup.min.js",
+          "https://reits.molit.go.kr/pub/static/pub/js/interact.min.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-14E6EPV0QS",
+          "https://cert.mobile-ok.com/resources/js/index.js"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "investment_report_dataset",
+      "name": "투자보고서 공공데이터",
+      "kind": "dataset",
+      "url": "https://www.data.go.kr/data/15134455/fileData.do",
+      "checked_at": "2026-12-09T14:42:59.973610+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": 200,
+      "status": "VERIFIED",
+      "error_code": null,
+      "final_url": "https://www.data.go.kr/data/15134455/fileData.do",
+      "content_type": "text/html;charset=UTF-8",
+      "redirects": [],
+      "sha256": "fdaa3871daf3ed436cf8e77e21ba6a4fba207de7cc02e2a9b86d6ec8c2626dbe",
+      "bytes": 170340,
+      "html": {
+        "title": "국토교통부_리츠정보_투자보고서_20240830 | 공공데이터포털",
+        "forms": [
+          {
+            "action": "https://www.data.go.kr/tcs/dss/selectDataSetList.do",
+            "method": "GET",
+            "fields": [],
+            "status": "UNVERIFIED"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "DATA.GO.KR 공공데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/en/index.do",
+            "text": "English",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/en/index.do",
+            "text": "English",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "홈",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=&keyword=%5BREDACTED%5D&orgNm=%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80&conditionType=search",
+            "text": "국토교통부",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "text": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/catalog/15134455/fileData.json",
+            "text": "Schema.org",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/biz/dcat/metadata/15134455.do",
+            "text": "DCAT",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "이용허락범위 제한 없음",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.mois.go.kr/",
+            "text": "행정안전부",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.nia.or.kr/",
+            "text": "한국지능정보사회진흥원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.odf.or.kr/",
+            "text": "오픈데이터포럼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.nirs.go.kr/",
+            "text": "국가정보자원관리원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.klid.or.kr/",
+            "text": "한국지역정보개발원",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.seoul.go.kr/",
+            "text": "서울 열린데이터광장",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.gg.go.kr/",
+            "text": "경기데이터드림",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.busan.go.kr/",
+            "text": "부산데이터웨이브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.daegu.go.kr/",
+            "text": "D-데이터허브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.incheon.go.kr/",
+            "text": "인천데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.ulsan.go.kr/",
+            "text": "울산광역시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://bigdata.gwangju.go.kr/",
+            "text": "전남광주통합특별시 빅데이터 플랫폼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://openlab.daejeon.go.kr/",
+            "text": "대전광역시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.sejong.go.kr/",
+            "text": "세종특별자치시 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.chungbuk.go.kr/",
+            "text": "충청북도 데이터허브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.kma.go.kr/",
+            "text": "기상자료개방포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.vworld.kr/",
+            "text": "국토교통부 공간정보오픈플랫폼",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.bigdata-environment.kr/",
+            "text": "환경부 환경데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.culture.go.kr/",
+            "text": "문화데이터광장",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://data.mafra.go.kr/",
+            "text": "농림축산식품 공공데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://opendata.hira.or.kr/",
+            "text": "보건의료빅데이터개방시스템",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.foodsafetykorea.go.kr/",
+            "text": "식품의약품안전처 데이터포털",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://kess.kedi.re.kr/",
+            "text": "교육통계서비스",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/index.do",
+            "text": "공공데이터포털 바로가기",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "tel:1566-0025",
+            "text": "1566-0025",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPublicDataUseGuideView.do",
+            "text": "이용가이드",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/tcs/dor/insertTrublMdatReqstProcssView.do",
+            "text": "분쟁조정 신청",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/bbs/faq/selectFaqList.do",
+            "text": "문의하기",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.youtube.com/@koropendata",
+            "text": "유튜브",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://twitter.com/koreadataportal",
+            "text": "X",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://www.facebook.com/koreadataportal",
+            "text": "페이스북",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "http://blog.naver.com/nia_korea",
+            "text": "블로그",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "이용약관",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+            "text": "개인정보처리방침",
+            "status": "UNVERIFIED"
+          },
+          {
+            "url": "https://www.data.go.kr/ugs/selectPortalInfoView.do",
+            "text": "공공데이터포털 소개",
+            "status": "UNVERIFIED"
+          }
+        ],
+        "scripts": [
+          "https://www.data.go.kr/common/js/jquery-3.7.1.min.js",
+          "https://www.data.go.kr/common/js/plugin/slick.min.js",
+          "https://www.data.go.kr/common/js/plugin/swiper-bundle.min.js",
+          "https://www.data.go.kr/common/js/component/ui-script.js",
+          "https://www.data.go.kr/common/portal/js/custom.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/loading.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_cmmFunction.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_cmmPopup.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_numberUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_openSourceSetting.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_stringUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_codeSetting.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_formUtil.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/file-category-util.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/checkbox-util.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_voiceCaptcha.js",
+          "https://www.data.go.kr/js/biz/cmm/cmm/script_sessionExtend.js",
+          "https://www.data.go.kr/js/biz/sch/marked/marked.min.js",
+          "https://www.data.go.kr/js/biz/dss/script_errorReport.js",
+          "https://www.data.go.kr/js/biz/dss/script_dataOfferReqst.js",
+          "https://www.data.go.kr/js/handlebars/handlebars-helper.js",
+          "https://www.data.go.kr/js/biz/datset/script_fileDetail.js",
+          "https://www.googletagmanager.com/gtag/js?id=G-7TYF9K5TBJ"
+        ],
+        "note": "Observed HTML attributes only; list/download endpoints and API contracts are not verified."
+      }
+    },
+    {
+      "id": "dart_home",
+      "name": "Open DART",
+      "kind": "website",
+      "url": "https://opendart.fss.or.kr/",
+      "checked_at": "2026-12-09T14:43:01.813307+00:00",
+      "method": "GET",
+      "request_parameters": {},
+      "http_status": null,
+      "status": "FAILED",
+      "error_code": "HTTP_ERROR",
+      "transport_status": 503
+    }
+  ],
+  "credentials": {
+    "DATA_GO_KR_SERVICE_KEY_present": false,
+    "OPENDART_API_KEY_present": false
+  },
+  "capabilities": [
+    {
+      "id": "official_api_response",
+      "name": "공식 API 응답·필드·페이지네이션 검증",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "investment_report_download",
+      "name": "실제 투자보고서 자동 다운로드",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "investment_report_extraction",
+      "name": "실제 보고서의 재무·차입·계약 추출 정확성",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "disclosure_events",
+      "name": "실제 수시공시·첨부 다운로드와 안건별 이벤트 추출",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    },
+    {
+      "id": "amc_report_download",
+      "name": "실제 AMC 영업보고서 자동 다운로드",
+      "status": "UNVERIFIED",
+      "reason": "Requires actual API response or downloaded official document; page retrieval alone is insufficient."
+    }
+  ],
+  "real_documents_downloaded": 0,
+  "real_documents_parsed": 0,
+  "bulk_collection_authorized": false
+}
