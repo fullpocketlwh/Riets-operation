@@ -177,3 +177,24 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   await expect(structure.getByRole('table')).toHaveCount(0);
   await expect(structure.getByRole('link')).toHaveAttribute('href', /no=1193$/);
 });
+
+test('호매실 투자보고서에서 분기 손익과 공시된 상환 구간을 표시한다', async ({page}) => {
+  await page.route('**/api/research/reits/141/financial-history', route => route.fulfill({json: {records: []}}));
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('tab', {name: '재무', exact: true}).click();
+  await page.getByRole('combobox', {name: '조회할 리츠'}).selectOption('141');
+  const structure = page.getByRole('region', {name: '투자보고서 재무구조'});
+  await expect(structure.getByRole('link', {name: '2025-12-17'})).toHaveAttribute('href', /no=102515$/);
+  await expect(structure).toContainText('2025-07-01 ~ 2025-09-30');
+  await expect(structure).toContainText('-1,018,324,793원');
+  await expect(structure).toContainText('1,184,765,672원');
+  await structure.getByText('차입 조건 보기 · 3건').click();
+  const loans = structure.getByRole('table', {name: '차입처별 금융조건'});
+  const senior = loans.getByRole('row', {name: /삼성화재/});
+  await expect(senior).toContainText('64,300');
+  await expect(senior).toContainText('10.6년');
+  await expect(senior).toContainText('1년 초과~3년 이하');
+  await expect(senior).toContainText('PF 보증서');
+  await expect(loans.getByRole('row', {name: /주택도시기금/})).toHaveCount(2);
+});

@@ -201,7 +201,7 @@ function ReitDisclosures({record}) {
   </>;
 }
 
-export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, investmentReport, documents, managed = []}) {
+export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, investmentReports, documents, managed = []}) {
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
@@ -255,7 +255,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
         {id === 'amc' ? <AmcDashboard catalog={catalog} financials={financials} onSelectReit={openAmcReit}
           sync={quarterlySync} onSync={onQuarterlySync}/> : id === 'comparison'
-          ? <ReitComparison records={records} financials={financials} report={investmentReport}
+          ? <ReitComparison records={records} financials={financials} reports={investmentReports}
             onDetails={(reit, target) => {
               setSelected(String(reit.reitsNo));
               const index = tabs.findIndex(tab => tab.id === target);
@@ -287,7 +287,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           <OfficialReitFinancials record={record} financials={financials}/>}
         {id === 'financials' && record && <>
           <ReitFinancialHistory key={record.reitsNo} record={record}/>
-          <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReport} documents={documents}/>
+          <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
         </>}
         {id === 'companies' && record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
         {id === 'companies' && listing &&

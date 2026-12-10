@@ -131,24 +131,29 @@ function NoticeComparison({entries, onDetails}) {
   </>;
 }
 
-function LoanComparison({entries, report, onDetails}) {
-  const {document, structured} = report ?? {};
-  const matches = entry => String(document?.source_listing_company_number) === entry.id;
+function LoanComparison({entries, reports, onDetails}) {
+  const compared = entries.map(entry => ({...entry, report: reports?.[entry.id]}));
   return <>
-    <p>연결된 투자보고서의 공시값입니다. 금리와 만기는 표시된 각 보고기간의 조건입니다.</p>
-    <ComparisonTable entries={entries} rows={[
-      ['보고기간', entry => matches(entry) ? `${document.period_start} ~ ${document.period_end}` : '차입 자료 미확보'],
-      ['확인한 차입', entry => matches(entry) ? `${structured.loans.length}건` : '미확인'],
-      ['공시 대출금리', entry => matches(entry)
-        ? eachValue(structured.loans, 'rate_percent').map(rate => `${rate}%`).join(' · ') || '미확인' : '미확인'],
-      ['공시 만기일', entry => matches(entry) ? eachValue(structured.loans, 'matures_at').sort().join(' · ') || '미확인' : '미확인'],
+    <p>금리와 만기는 표시된 각 투자보고서의 조건입니다.</p>
+    <ComparisonTable entries={compared} rows={[
+      ['보고기간', ({report}) => report
+        ? report.document.period_start + ' ~ ' + report.document.period_end : '차입 자료 미확보'],
+      ['공시일', ({report}) => <FilingDate row={{
+        publishedAt: report?.document.disclosure_date, noticeUrl: report?.document.disclosure_url,
+      }}/>],
+      ['확인한 차입', ({report}) => report ? report.structured.loans.length + '건' : '미확인'],
+      ['공시 대출금리', ({report}) => report
+        ? eachValue(report.structured.loans, 'rate_percent').map(rate => rate + '%').join(' · ') || '미확인' : '미확인'],
+      ['공시 만기일·상환 구간', ({report}) => report
+        ? [...new Set(report.structured.loans.map(loan => loan.matures_at || loan.maturity_window).filter(Boolean))]
+          .sort().join(' · ') || '미확인' : '미확인'],
       ['차입처·담보·원문', entry => <button className="text-button" type="button"
-        onClick={() => onDetails(entry.reit, 'financials')}>{matches(entry) ? '차입 조건 보기' : '재무 상세'}</button>],
+        onClick={() => onDetails(entry.reit, 'financials')}>{entry.report ? '차입 조건 보기' : '재무 상세'}</button>],
     ]}/>
   </>;
 }
 
-export default function ReitComparison({records, financials, report, onDetails}) {
+export default function ReitComparison({records, financials, reports, onDetails}) {
   const [scope, setScope] = useState('reit');
   const [intent, setIntent] = useState('financials');
   const [targets, setTargets] = useState(['', '', '']);
@@ -207,7 +212,7 @@ export default function ReitComparison({records, financials, report, onDetails})
     {!available.length && <p role="status">검색 조건에 해당하는 리츠가 없습니다.</p>}
     {chosen.length < 2 ? <p>비교 대상을 2~3개 선택하세요.</p>
       : intent === 'notices' ? <NoticeComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>
-        : intent === 'loans' ? <LoanComparison entries={chosen} report={report} onDetails={onDetails}/>
+        : intent === 'loans' ? <LoanComparison entries={chosen} reports={reports} onDetails={onDetails}/>
           : bySector ? <SectorFinancialComparison entries={chosen} financials={financials}/>
             : <ReitFinancialComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>}
   </section>;

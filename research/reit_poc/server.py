@@ -10,6 +10,7 @@ from .transport import FetchError
 from .public_catalog import PUBLIC_CATALOG_PATH
 from .quarterly_financials import collect as collect_quarterly, collection_in_progress, current_quarterly_snapshot, financial_history, quarterly_detail
 from .probe import ROOT,EVIDENCE,run_probe
+from .report_samples import report_samples
 from .sources import SOURCES,CAPABILITIES
 
 lock=threading.Lock()
@@ -25,8 +26,8 @@ def status():
         'real_documents_downloaded':0,'real_documents_parsed':0}
     snapshot_path=EVIDENCE/'public-snapshot.json'
     snapshot=json.loads(snapshot_path.read_text()) if snapshot_path.exists() else None
-    document_path=EVIDENCE/'retail-document.json'
-    retail=json.loads(document_path.read_text()) if document_path.exists() else None
+    samples=report_samples()
+    retail=samples.get('697')
     receipts=[]
     for receipt_path in sorted((ROOT/'research'/'data'/'documents'/'receipts').glob('*.json')):
         receipt=json.loads(receipt_path.read_text())
@@ -42,10 +43,10 @@ def status():
                 status='PARTIAL' if successful else 'FAILED',
                 reason=f"{successful} of 2 list endpoints returned a valid sample response.",
             )
-        elif capability['id']=='investment_report_download' and retail:
-            capability.update(status='VERIFIED',reason='One official 49-page PDF downloaded and opened; SHA-256 recorded.')
-        elif capability['id']=='investment_report_extraction' and retail:
-            capability.update(status='PARTIAL',reason='One sample: statement/loan tables extracted; multiple templates, OCR appendices and full reconciliation remain unverified.')
+        elif capability['id']=='investment_report_download' and samples:
+            capability.update(status='VERIFIED',reason=f'{len(samples)} official investment report PDFs verified with SHA-256.')
+        elif capability['id']=='investment_report_extraction' and samples:
+            capability.update(status='PARTIAL',reason='Selected statement and loan figures checked against the source reports.')
         elif capability['id']=='disclosure_events' and snapshot:
             capability.update(status='PARTIAL',reason='Public detail JSON and four agendas obtained. Board PDF/OCR sample requires limited manual reconciliation.')
         elif capability['id']=='amc_report_download' and any(x.get('document_type')=='amc_report' for x in receipts):
@@ -54,7 +55,7 @@ def status():
         'real_documents_parsed':sum(x.get('parsing_status')=='PARTIAL' for x in receipts),
         'official_api_sample':api_sample,'public_catalog':public_catalog,'quarterly_financials':quarterly_financials,
         'quarterly_job':{**quarterly_job,'running':quarterly_job['running'] or collection_in_progress()},
-        'public_snapshot':snapshot,'retail_sample':retail,
+        'public_snapshot':snapshot,'retail_sample':retail,'investment_reports':samples,
         'documents':receipts,'job':dict(job),'deployment':'single_owner_poc'}
 
 class Handler(SimpleHTTPRequestHandler):

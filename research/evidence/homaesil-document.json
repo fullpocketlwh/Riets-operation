@@ -1,0 +1,2408 @@
+{
+  "document": {
+    "original_filename": "최종_분기_힐스테이트호매실뉴스테이위탁관리부동산투자회사_10기_3분기_20251113.pdf",
+    "source_page": "https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38&no=141#none",
+    "page_count": 68,
+    "mime_type": "application/pdf",
+    "sha256": "468624dc7cfa745b8388e43d54e1c69677a8593556e089441f9092aed0297d19",
+    "file_size": 1623406,
+    "downloaded_at": "2026-12-10T23:19:57.532169+00:00",
+    "download_method": "playwright_verified_tls",
+    "document_type": "investment_report",
+    "source_listing_company_number": "141",
+    "report_number": "22816",
+    "fiscal_period": "10기 3분기",
+    "period_start": "2025-01-01",
+    "period_end": "2025-09-30",
+    "disclosure_date": "2025-12-17",
+    "disclosure_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=102515",
+    "parsing_status": "PARTIAL"
+  },
+  "structured": {
+    "document_sha256": "468624dc7cfa745b8388e43d54e1c69677a8593556e089441f9092aed0297d19",
+    "status": "PARTIAL",
+    "cross_template_accuracy": "UNVERIFIED",
+    "financial_statements": [
+      {
+        "type": "balance_sheet",
+        "page": 39,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "raw_headers": [
+          [
+            "과 목",
+            "제 10 (당)기 3 분기",
+            null,
+            "제 9 (전)기",
+            null
+          ],
+          [
+            null,
+            "금 액",
+            null,
+            "금 액",
+            null
+          ],
+          [
+            "1. 유동자산",
+            "",
+            "33,762,182,662",
+            "",
+            "31,816,150,384"
+          ]
+        ],
+        "date_context": [
+          "2025.09.30",
+          "2024.12.31"
+        ],
+        "unit": "KRW",
+        "statement_scope": null,
+        "accounts": [
+          {
+            "original_account": "1. 유동자산",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "33,762,182,662",
+                "value": "33762182662"
+              },
+              {
+                "column_index": 4,
+                "raw": "31,816,150,384",
+                "value": "31816150384"
+              }
+            ],
+            "row_index": 2
+          },
+          {
+            "original_account": "1) 현금및현금성자산",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "12,239,773,861",
+                "value": "12239773861"
+              },
+              {
+                "column_index": 3,
+                "raw": "18,144,999,910",
+                "value": "18144999910"
+              }
+            ],
+            "row_index": 3
+          },
+          {
+            "original_account": "2) 단기금융상품",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "21,000,000,000",
+                "value": "21000000000"
+              },
+              {
+                "column_index": 3,
+                "raw": "13,000,000,000",
+                "value": "13000000000"
+              }
+            ],
+            "row_index": 4
+          },
+          {
+            "original_account": "5) 미수수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "198,801,149",
+                "value": "198801149"
+              },
+              {
+                "column_index": 3,
+                "raw": "190,835,502",
+                "value": "190835502"
+              }
+            ],
+            "row_index": 5
+          },
+          {
+            "original_account": "7) 기타미수금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "76,984,994",
+                "value": "76984994"
+              },
+              {
+                "column_index": 3,
+                "raw": "92,685,944",
+                "value": "92685944"
+              }
+            ],
+            "row_index": 6
+          },
+          {
+            "original_account": "9) 선급비용",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "165,286,419",
+                "value": "165286419"
+              },
+              {
+                "column_index": 3,
+                "raw": "297,554,928",
+                "value": "297554928"
+              }
+            ],
+            "row_index": 7
+          },
+          {
+            "original_account": "10) 부가세대급금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "14,971,999",
+                "value": "14971999"
+              }
+            ],
+            "row_index": 8
+          },
+          {
+            "original_account": "11) 선급법인세",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "66,364,240",
+                "value": "66364240"
+              },
+              {
+                "column_index": 3,
+                "raw": "90,074,100",
+                "value": "90074100"
+              }
+            ],
+            "row_index": 9
+          },
+          {
+            "original_account": "14) 재고자산",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 3,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 10
+          },
+          {
+            "original_account": "2. 비유동자산",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "260,975,715,713",
+                "value": "260975715713"
+              },
+              {
+                "column_index": 4,
+                "raw": "263,605,808,998",
+                "value": "263605808998"
+              }
+            ],
+            "row_index": 11
+          },
+          {
+            "original_account": "4) 유가증권",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 3,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 12
+          },
+          {
+            "original_account": "5) 유형자산",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "260,707,565,713",
+                "value": "260707565713"
+              },
+              {
+                "column_index": 3,
+                "raw": "263,337,658,998",
+                "value": "263337658998"
+              }
+            ],
+            "row_index": 13
+          },
+          {
+            "original_account": "토지",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "109,612,680,920",
+                "value": "109612680920"
+              },
+              {
+                "column_index": 3,
+                "raw": "109,612,680,920",
+                "value": "109612680920"
+              }
+            ],
+            "row_index": 14
+          },
+          {
+            "original_account": "건물",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "175,339,684,242",
+                "value": "175339684242"
+              },
+              {
+                "column_index": 3,
+                "raw": "175,339,684,242",
+                "value": "175339684242"
+              }
+            ],
+            "row_index": 15
+          },
+          {
+            "original_account": "감가상각누계액(유형자산-건물)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "(24,244,799,449)",
+                "value": "-24244799449"
+              },
+              {
+                "column_index": 3,
+                "raw": "(21,614,706,164)",
+                "value": "-21614706164"
+              }
+            ],
+            "row_index": 16
+          },
+          {
+            "original_account": "6) 투자부동산",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 3,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 17
+          },
+          {
+            "original_account": "7) 무형자산",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 3,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 18
+          },
+          {
+            "original_account": "8) 비유동보증금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "268,150,000",
+                "value": "268150000"
+              },
+              {
+                "column_index": 3,
+                "raw": "268,150,000",
+                "value": "268150000"
+              }
+            ],
+            "row_index": 19
+          },
+          {
+            "original_account": "자 산 총 계",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "294,737,898,375",
+                "value": "294737898375"
+              },
+              {
+                "column_index": 4,
+                "raw": "295,421,959,382",
+                "value": "295421959382"
+              }
+            ],
+            "row_index": 20
+          },
+          {
+            "original_account": "1. 유동부채",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "254,683,895",
+                "value": "254683895"
+              },
+              {
+                "column_index": 4,
+                "raw": "263,468,275",
+                "value": "263468275"
+              }
+            ],
+            "row_index": 21
+          },
+          {
+            "original_account": "5) 선수수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "1,007,150",
+                "value": "1007150"
+              },
+              {
+                "column_index": 3,
+                "raw": "852,850",
+                "value": "852850"
+              }
+            ],
+            "row_index": 22
+          },
+          {
+            "original_account": "6) 미지급금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "216,314,340",
+                "value": "216314340"
+              },
+              {
+                "column_index": 3,
+                "raw": "231,268,522",
+                "value": "231268522"
+              }
+            ],
+            "row_index": 23
+          },
+          {
+            "original_account": "7) 미지급비용",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "10,904,640",
+                "value": "10904640"
+              },
+              {
+                "column_index": 3,
+                "raw": "16,320,913",
+                "value": "16320913"
+              }
+            ],
+            "row_index": 24
+          },
+          {
+            "original_account": "8) 예수금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "26,457,765",
+                "value": "26457765"
+              },
+              {
+                "column_index": 3,
+                "raw": "15,025,990",
+                "value": "15025990"
+              }
+            ],
+            "row_index": 25
+          },
+          {
+            "original_account": "2. 비유동부채",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "256,749,047,301",
+                "value": "256749047301"
+              },
+              {
+                "column_index": 4,
+                "raw": "255,238,445,507",
+                "value": "255238445507"
+              }
+            ],
+            "row_index": 26
+          },
+          {
+            "original_account": "3) 장기차입금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "153,900,000,000",
+                "value": "153900000000"
+              },
+              {
+                "column_index": 3,
+                "raw": "153,900,000,000",
+                "value": "153900000000"
+              }
+            ],
+            "row_index": 27
+          },
+          {
+            "original_account": "5) 비유동보증금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "102,367,710,000",
+                "value": "102367710000"
+              },
+              {
+                "column_index": 3,
+                "raw": "100,735,810,000",
+                "value": "100735810000"
+              }
+            ],
+            "row_index": 28
+          },
+          {
+            "original_account": "8) 비유동충당부채",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "481,337,301",
+                "value": "481337301"
+              },
+              {
+                "column_index": 3,
+                "raw": "602,635,507",
+                "value": "602635507"
+              }
+            ],
+            "row_index": 29
+          },
+          {
+            "original_account": "부 채 총 계",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "257,003,731,196",
+                "value": "257003731196"
+              },
+              {
+                "column_index": 4,
+                "raw": "255,501,913,782",
+                "value": "255501913782"
+              }
+            ],
+            "row_index": 30
+          },
+          {
+            "original_account": "1. 자본금",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "67,583,620,000",
+                "value": "67583620000"
+              },
+              {
+                "column_index": 4,
+                "raw": "67,583,620,000",
+                "value": "67583620000"
+              }
+            ],
+            "row_index": 31
+          },
+          {
+            "original_account": "1) 보통주자본금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "18,260,730,000",
+                "value": "18260730000"
+              },
+              {
+                "column_index": 3,
+                "raw": "18,260,730,000",
+                "value": "18260730000"
+              }
+            ],
+            "row_index": 32
+          },
+          {
+            "original_account": "2) 종류주자본금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "49,322,890,000",
+                "value": "49322890000"
+              },
+              {
+                "column_index": 3,
+                "raw": "49,322,890,000",
+                "value": "49322890000"
+              }
+            ],
+            "row_index": 33
+          },
+          {
+            "original_account": "2. 자본잉여금",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 4,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 34
+          },
+          {
+            "original_account": "3. 자본조정",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "(339,385,463)",
+                "value": "-339385463"
+              },
+              {
+                "column_index": 4,
+                "raw": "(339,385,463)",
+                "value": "-339385463"
+              }
+            ],
+            "row_index": 35
+          },
+          {
+            "original_account": "1) 주식할인발행차금",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "(339,385,463)",
+                "value": "-339385463"
+              },
+              {
+                "column_index": 3,
+                "raw": "(339,385,463)",
+                "value": "-339385463"
+              }
+            ],
+            "row_index": 36
+          },
+          {
+            "original_account": "4. 기타포괄손익누계액",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 4,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 37
+          },
+          {
+            "original_account": "5. 이익잉여금(결손금)",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "(29,510,067,358)",
+                "value": "-29510067358"
+              },
+              {
+                "column_index": 4,
+                "raw": "(27,324,188,937)",
+                "value": "-27324188937"
+              }
+            ],
+            "row_index": 38
+          },
+          {
+            "original_account": "자 본 총 계",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "37,734,167,179",
+                "value": "37734167179"
+              },
+              {
+                "column_index": 4,
+                "raw": "39,920,045,600",
+                "value": "39920045600"
+              }
+            ],
+            "row_index": 39
+          },
+          {
+            "original_account": "부 채 및 자 본 총 계",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "294,737,898,375",
+                "value": "294737898375"
+              },
+              {
+                "column_index": 4,
+                "raw": "295,421,959,382",
+                "value": "295421959382"
+              }
+            ],
+            "row_index": 40
+          }
+        ],
+        "status": "PARTIAL"
+      },
+      {
+        "type": "income_statement",
+        "page": 40,
+        "bbox": [
+          75.03507,
+          121.63561959640003,
+          527.4557036348684,
+          502.11778065409237
+        ],
+        "raw_headers": [
+          [
+            "과 목",
+            "제 10 (당)기",
+            null,
+            "제 9 (전)기",
+            null
+          ],
+          [
+            null,
+            "금 액",
+            null,
+            "금 액",
+            null
+          ],
+          [
+            null,
+            "최근3개월",
+            "당기누적",
+            "최근3개월",
+            "전기누적"
+          ]
+        ],
+        "date_context": [
+          "2025.01.01",
+          "2025.09.30",
+          "2024.01.01",
+          "2024.09.30"
+        ],
+        "unit": "KRW",
+        "statement_scope": null,
+        "accounts": [
+          {
+            "original_account": "Ⅰ. 영업수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "1,631,612,300",
+                "value": "1631612300"
+              },
+              {
+                "column_index": 2,
+                "raw": "4,851,105,890",
+                "value": "4851105890"
+              },
+              {
+                "column_index": 3,
+                "raw": "1,585,054,140",
+                "value": "1585054140"
+              },
+              {
+                "column_index": 4,
+                "raw": "4,757,678,910",
+                "value": "4757678910"
+              }
+            ],
+            "row_index": 3
+          },
+          {
+            "original_account": "2) 임대료수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "1,631,612,300",
+                "value": "1631612300"
+              },
+              {
+                "column_index": 2,
+                "raw": "4,851,105,890",
+                "value": "4851105890"
+              },
+              {
+                "column_index": 3,
+                "raw": "1,585,054,140",
+                "value": "1585054140"
+              },
+              {
+                "column_index": 4,
+                "raw": "4,757,678,910",
+                "value": "4757678910"
+              }
+            ],
+            "row_index": 4
+          },
+          {
+            "original_account": "Ⅱ. 영업비용",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "1,620,248,635",
+                "value": "1620248635"
+              },
+              {
+                "column_index": 2,
+                "raw": "4,040,517,026",
+                "value": "4040517026"
+              },
+              {
+                "column_index": 3,
+                "raw": "1,677,376,120",
+                "value": "1677376120"
+              },
+              {
+                "column_index": 4,
+                "raw": "4,031,555,299",
+                "value": "4031555299"
+              }
+            ],
+            "row_index": 5
+          },
+          {
+            "original_account": "2) 급여",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "3,300,000",
+                "value": "3300000"
+              },
+              {
+                "column_index": 2,
+                "raw": "9,900,000",
+                "value": "9900000"
+              },
+              {
+                "column_index": 3,
+                "raw": "3,300,000",
+                "value": "3300000"
+              },
+              {
+                "column_index": 4,
+                "raw": "9,900,000",
+                "value": "9900000"
+              }
+            ],
+            "row_index": 6
+          },
+          {
+            "original_account": "6) 자산관리수수료(AMC수수료)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "37,500,000",
+                "value": "37500000"
+              },
+              {
+                "column_index": 2,
+                "raw": "112,500,000",
+                "value": "112500000"
+              },
+              {
+                "column_index": 3,
+                "raw": "37,500,000",
+                "value": "37500000"
+              },
+              {
+                "column_index": 4,
+                "raw": "112,500,000",
+                "value": "112500000"
+              }
+            ],
+            "row_index": 7
+          },
+          {
+            "original_account": "7) 부동산관리수수료(PM, FM 등)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "62,364,453",
+                "value": "62364453"
+              },
+              {
+                "column_index": 2,
+                "raw": "187,093,359",
+                "value": "187093359"
+              },
+              {
+                "column_index": 3,
+                "raw": "61,188,453",
+                "value": "61188453"
+              },
+              {
+                "column_index": 4,
+                "raw": "183,522,168",
+                "value": "183522168"
+              }
+            ],
+            "row_index": 8
+          },
+          {
+            "original_account": "8) 자산보관수수료",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "11,500,000",
+                "value": "11500000"
+              },
+              {
+                "column_index": 2,
+                "raw": "34,500,000",
+                "value": "34500000"
+              },
+              {
+                "column_index": 3,
+                "raw": "11,500,000",
+                "value": "11500000"
+              },
+              {
+                "column_index": 4,
+                "raw": "34,500,000",
+                "value": "34500000"
+              }
+            ],
+            "row_index": 9
+          },
+          {
+            "original_account": "9) 일반사무위탁수수료",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "17,500,000",
+                "value": "17500000"
+              },
+              {
+                "column_index": 2,
+                "raw": "52,500,000",
+                "value": "52500000"
+              },
+              {
+                "column_index": 3,
+                "raw": "17,500,000",
+                "value": "17500000"
+              },
+              {
+                "column_index": 4,
+                "raw": "52,500,000",
+                "value": "52500000"
+              }
+            ],
+            "row_index": 10
+          },
+          {
+            "original_account": "10) 기타지급수수료",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "38,651,112",
+                "value": "38651112"
+              },
+              {
+                "column_index": 2,
+                "raw": "172,761,074",
+                "value": "172761074"
+              },
+              {
+                "column_index": 3,
+                "raw": "40,449,492",
+                "value": "40449492"
+              },
+              {
+                "column_index": 4,
+                "raw": "178,436,010",
+                "value": "178436010"
+              }
+            ],
+            "row_index": 11
+          },
+          {
+            "original_account": "11) 유형자산감가상각비",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "876,698,420",
+                "value": "876698420"
+              },
+              {
+                "column_index": 2,
+                "raw": "2,630,093,285",
+                "value": "2630093285"
+              },
+              {
+                "column_index": 3,
+                "raw": "876,698,420",
+                "value": "876698420"
+              },
+              {
+                "column_index": 4,
+                "raw": "2,630,093,284",
+                "value": "2630093284"
+              }
+            ],
+            "row_index": 12
+          },
+          {
+            "original_account": "14) 세금과공과",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "478,570,728",
+                "value": "478570728"
+              },
+              {
+                "column_index": 2,
+                "raw": "479,320,632",
+                "value": "479320632"
+              },
+              {
+                "column_index": 3,
+                "raw": "457,567,093",
+                "value": "457567093"
+              },
+              {
+                "column_index": 4,
+                "raw": "458,398,268",
+                "value": "458398268"
+              }
+            ],
+            "row_index": 13
+          },
+          {
+            "original_account": "15) 광고선전비",
+            "cells": [
+              {
+                "column_index": 2,
+                "raw": "540,000",
+                "value": "540000"
+              },
+              {
+                "column_index": 4,
+                "raw": "540,000",
+                "value": "540000"
+              }
+            ],
+            "row_index": 14
+          },
+          {
+            "original_account": "16) 보험료",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "11,601,666",
+                "value": "11601666"
+              },
+              {
+                "column_index": 2,
+                "raw": "34,428,578",
+                "value": "34428578"
+              },
+              {
+                "column_index": 3,
+                "raw": "11,097,349",
+                "value": "11097349"
+              },
+              {
+                "column_index": 4,
+                "raw": "33,099,520",
+                "value": "33099520"
+              }
+            ],
+            "row_index": 15
+          },
+          {
+            "original_account": "21) 수선유지비",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "37,738,848",
+                "value": "37738848"
+              },
+              {
+                "column_index": 2,
+                "raw": "188,419,624",
+                "value": "188419624"
+              },
+              {
+                "column_index": 3,
+                "raw": "88,519,633",
+                "value": "88519633"
+              },
+              {
+                "column_index": 4,
+                "raw": "202,645,901",
+                "value": "202645901"
+              }
+            ],
+            "row_index": 16
+          },
+          {
+            "original_account": "29) 기타영업비용",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "44,823,408",
+                "value": "44823408"
+              },
+              {
+                "column_index": 2,
+                "raw": "138,460,474",
+                "value": "138460474"
+              },
+              {
+                "column_index": 3,
+                "raw": "72,055,680",
+                "value": "72055680"
+              },
+              {
+                "column_index": 4,
+                "raw": "135,420,148",
+                "value": "135420148"
+              }
+            ],
+            "row_index": 17
+          },
+          {
+            "original_account": "Ⅲ. 영업이익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "11,363,665",
+                "value": "11363665"
+              },
+              {
+                "column_index": 2,
+                "raw": "810,588,864",
+                "value": "810588864"
+              },
+              {
+                "column_index": 3,
+                "raw": "(92,321,980)",
+                "value": "-92321980"
+              },
+              {
+                "column_index": 4,
+                "raw": "726,123,611",
+                "value": "726123611"
+              }
+            ],
+            "row_index": 18
+          },
+          {
+            "original_account": "Ⅳ. 영업외수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "155,077,214",
+                "value": "155077214"
+              },
+              {
+                "column_index": 2,
+                "raw": "459,875,793",
+                "value": "459875793"
+              },
+              {
+                "column_index": 3,
+                "raw": "140,717,131",
+                "value": "140717131"
+              },
+              {
+                "column_index": 4,
+                "raw": "543,524,699",
+                "value": "543524699"
+              }
+            ],
+            "row_index": 19
+          },
+          {
+            "original_account": "1) 이자수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "145,809,987",
+                "value": "145809987"
+              },
+              {
+                "column_index": 2,
+                "raw": "438,916,674",
+                "value": "438916674"
+              },
+              {
+                "column_index": 3,
+                "raw": "131,728,171",
+                "value": "131728171"
+              },
+              {
+                "column_index": 4,
+                "raw": "315,712,672",
+                "value": "315712672"
+              }
+            ],
+            "row_index": 20
+          },
+          {
+            "original_account": "10) 기타영업외수익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "9,267,227",
+                "value": "9267227"
+              },
+              {
+                "column_index": 2,
+                "raw": "20,959,119",
+                "value": "20959119"
+              },
+              {
+                "column_index": 3,
+                "raw": "8,988,960",
+                "value": "8988960"
+              },
+              {
+                "column_index": 4,
+                "raw": "227,812,027",
+                "value": "227812027"
+              }
+            ],
+            "row_index": 21
+          },
+          {
+            "original_account": "Ⅴ. 영업외비용",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "1,184,765,672",
+                "value": "1184765672"
+              },
+              {
+                "column_index": 2,
+                "raw": "3,456,343,078",
+                "value": "3456343078"
+              },
+              {
+                "column_index": 3,
+                "raw": "1,143,408,428",
+                "value": "1143408428"
+              },
+              {
+                "column_index": 4,
+                "raw": "3,391,723,403",
+                "value": "3391723403"
+              }
+            ],
+            "row_index": 22
+          },
+          {
+            "original_account": "1) 이자비용",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "1,184,765,672",
+                "value": "1184765672"
+              },
+              {
+                "column_index": 2,
+                "raw": "3,456,343,078",
+                "value": "3456343078"
+              },
+              {
+                "column_index": 3,
+                "raw": "1,143,408,428",
+                "value": "1143408428"
+              },
+              {
+                "column_index": 4,
+                "raw": "3,391,723,403",
+                "value": "3391723403"
+              }
+            ],
+            "row_index": 23
+          },
+          {
+            "original_account": "Ⅵ. 법인세비용차감전순이익(손실)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "(1,018,324,793)",
+                "value": "-1018324793"
+              },
+              {
+                "column_index": 2,
+                "raw": "(2,185,878,421)",
+                "value": "-2185878421"
+              },
+              {
+                "column_index": 3,
+                "raw": "(1,095,013,277)",
+                "value": "-1095013277"
+              },
+              {
+                "column_index": 4,
+                "raw": "(2,122,075,093)",
+                "value": "-2122075093"
+              }
+            ],
+            "row_index": 24
+          },
+          {
+            "original_account": "Ⅷ. 당기순이익(손실)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "(1,018,324,793)",
+                "value": "-1018324793"
+              },
+              {
+                "column_index": 2,
+                "raw": "(2,185,878,421)",
+                "value": "-2185878421"
+              },
+              {
+                "column_index": 3,
+                "raw": "(1,095,013,277)",
+                "value": "-1095013277"
+              },
+              {
+                "column_index": 4,
+                "raw": "(2,122,075,093)",
+                "value": "-2122075093"
+              }
+            ],
+            "row_index": 25
+          },
+          {
+            "original_account": "Ⅸ. 기타포괄이익(손실)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 2,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 3,
+                "raw": "0",
+                "value": "0"
+              },
+              {
+                "column_index": 4,
+                "raw": "0",
+                "value": "0"
+              }
+            ],
+            "row_index": 26
+          },
+          {
+            "original_account": "Ⅹ. 총포괄이익(손실)",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "(1,018,324,793)",
+                "value": "-1018324793"
+              },
+              {
+                "column_index": 2,
+                "raw": "(2,185,878,421)",
+                "value": "-2185878421"
+              },
+              {
+                "column_index": 3,
+                "raw": "(1,095,013,277)",
+                "value": "-1095013277"
+              },
+              {
+                "column_index": 4,
+                "raw": "(2,122,075,093)",
+                "value": "-2122075093"
+              }
+            ],
+            "row_index": 27
+          },
+          {
+            "original_account": "ⅩⅠ. 주당손익",
+            "cells": [
+              {
+                "column_index": 1,
+                "raw": "(151)",
+                "value": "-151"
+              },
+              {
+                "column_index": 2,
+                "raw": "(324)",
+                "value": "-324"
+              },
+              {
+                "column_index": 3,
+                "raw": "(162)",
+                "value": "-162"
+              },
+              {
+                "column_index": 4,
+                "raw": "(314)",
+                "value": "-314"
+              }
+            ],
+            "row_index": 28
+          }
+        ],
+        "status": "PARTIAL",
+        "recent_three_month_starts": [
+          "2025-07-01",
+          "2024-07-01"
+        ],
+        "reviewed_accounts": [
+          "영업수익",
+          "영업비용",
+          "영업이익",
+          "영업외수익",
+          "영업외비용",
+          "이자비용",
+          "법인세비용차감전순이익(손실)",
+          "당기순이익(손실)"
+        ]
+      }
+    ],
+    "financial_facts": [
+      {
+        "original_account": "1. 유동자산",
+        "standard_account": null,
+        "value": "33762182662",
+        "previous_value": "31816150384",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 2,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "1. 유동자산 |  | 33,762,182,662 |  | 31,816,150,384",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "1) 현금및현금성자산",
+        "standard_account": "cash_and_equivalents",
+        "value": "12239773861",
+        "previous_value": "18144999910",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 3,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "1) 현금및현금성자산 | 12,239,773,861 |  | 18,144,999,910 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "2) 단기금융상품",
+        "standard_account": null,
+        "value": "21000000000",
+        "previous_value": "13000000000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 4,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "2) 단기금융상품 | 21,000,000,000 |  | 13,000,000,000 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "5) 미수수익",
+        "standard_account": null,
+        "value": "198801149",
+        "previous_value": "190835502",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 5,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "5) 미수수익 | 198,801,149 |  | 190,835,502 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "7) 기타미수금",
+        "standard_account": null,
+        "value": "76984994",
+        "previous_value": "92685944",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 6,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "7) 기타미수금 | 76,984,994 |  | 92,685,944 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "9) 선급비용",
+        "standard_account": null,
+        "value": "165286419",
+        "previous_value": "297554928",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 7,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "9) 선급비용 | 165,286,419 |  | 297,554,928 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "10) 부가세대급금",
+        "standard_account": null,
+        "value": "14971999",
+        "previous_value": null,
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 8,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "10) 부가세대급금 | 14,971,999 |  |  | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "11) 선급법인세",
+        "standard_account": null,
+        "value": "66364240",
+        "previous_value": "90074100",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 9,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "11) 선급법인세 | 66,364,240 |  | 90,074,100 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "14) 재고자산",
+        "standard_account": null,
+        "value": "0",
+        "previous_value": "0",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 10,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "14) 재고자산 | 0 |  | 0 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "2. 비유동자산",
+        "standard_account": null,
+        "value": "260975715713",
+        "previous_value": "263605808998",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 11,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "2. 비유동자산 |  | 260,975,715,713 |  | 263,605,808,998",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "4) 유가증권",
+        "standard_account": null,
+        "value": "0",
+        "previous_value": "0",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 12,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "4) 유가증권 | 0 |  | 0 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "5) 유형자산",
+        "standard_account": null,
+        "value": "260707565713",
+        "previous_value": "263337658998",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 13,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "5) 유형자산 | 260,707,565,713 |  | 263,337,658,998 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "토지",
+        "standard_account": null,
+        "value": "109612680920",
+        "previous_value": "109612680920",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 14,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "토지 | 109,612,680,920 |  | 109,612,680,920 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "건물",
+        "standard_account": null,
+        "value": "175339684242",
+        "previous_value": "175339684242",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 15,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "건물 | 175,339,684,242 |  | 175,339,684,242 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "감가상각누계액(유형자산-건물)",
+        "standard_account": null,
+        "value": "-24244799449",
+        "previous_value": "-21614706164",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 16,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "감가상각누계액(유형자산-건물) | (24,244,799,449) |  | (21,614,706,164) | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "6) 투자부동산",
+        "standard_account": "investment_property",
+        "value": "0",
+        "previous_value": "0",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 17,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "6) 투자부동산 | 0 |  | 0 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "7) 무형자산",
+        "standard_account": null,
+        "value": "0",
+        "previous_value": "0",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 18,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "7) 무형자산 | 0 |  | 0 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "8) 비유동보증금",
+        "standard_account": null,
+        "value": "268150000",
+        "previous_value": "268150000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 19,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "8) 비유동보증금 | 268,150,000 |  | 268,150,000 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "자 산 총 계",
+        "standard_account": "total_assets",
+        "value": "294737898375",
+        "previous_value": "295421959382",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 20,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "자 산 총 계 |  | 294,737,898,375 |  | 295,421,959,382",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "1. 유동부채",
+        "standard_account": null,
+        "value": "254683895",
+        "previous_value": "263468275",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 21,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "1. 유동부채 |  | 254,683,895 |  | 263,468,275",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "5) 선수수익",
+        "standard_account": null,
+        "value": "1007150",
+        "previous_value": "852850",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 22,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "5) 선수수익 | 1,007,150 |  | 852,850 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "6) 미지급금",
+        "standard_account": null,
+        "value": "216314340",
+        "previous_value": "231268522",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 23,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "6) 미지급금 | 216,314,340 |  | 231,268,522 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "7) 미지급비용",
+        "standard_account": null,
+        "value": "10904640",
+        "previous_value": "16320913",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 24,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "7) 미지급비용 | 10,904,640 |  | 16,320,913 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "8) 예수금",
+        "standard_account": null,
+        "value": "26457765",
+        "previous_value": "15025990",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 25,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "8) 예수금 | 26,457,765 |  | 15,025,990 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "2. 비유동부채",
+        "standard_account": null,
+        "value": "256749047301",
+        "previous_value": "255238445507",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 26,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "2. 비유동부채 |  | 256,749,047,301 |  | 255,238,445,507",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "3) 장기차입금",
+        "standard_account": "long_term_borrowings",
+        "value": "153900000000",
+        "previous_value": "153900000000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 27,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "3) 장기차입금 | 153,900,000,000 |  | 153,900,000,000 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "5) 비유동보증금",
+        "standard_account": null,
+        "value": "102367710000",
+        "previous_value": "100735810000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 28,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "5) 비유동보증금 | 102,367,710,000 |  | 100,735,810,000 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "8) 비유동충당부채",
+        "standard_account": null,
+        "value": "481337301",
+        "previous_value": "602635507",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 29,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "8) 비유동충당부채 | 481,337,301 |  | 602,635,507 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "부 채 총 계",
+        "standard_account": "total_liabilities",
+        "value": "257003731196",
+        "previous_value": "255501913782",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 30,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "부 채 총 계 |  | 257,003,731,196 |  | 255,501,913,782",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "1. 자본금",
+        "standard_account": null,
+        "value": "67583620000",
+        "previous_value": "67583620000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 31,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "1. 자본금 |  | 67,583,620,000 |  | 67,583,620,000",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "1) 보통주자본금",
+        "standard_account": null,
+        "value": "18260730000",
+        "previous_value": "18260730000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 32,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "1) 보통주자본금 | 18,260,730,000 |  | 18,260,730,000 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "2) 종류주자본금",
+        "standard_account": null,
+        "value": "49322890000",
+        "previous_value": "49322890000",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 33,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "2) 종류주자본금 | 49,322,890,000 |  | 49,322,890,000 | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "2. 자본잉여금",
+        "standard_account": null,
+        "value": "0",
+        "previous_value": "0",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 34,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "2. 자본잉여금 |  | 0 |  | 0",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "3. 자본조정",
+        "standard_account": null,
+        "value": "-339385463",
+        "previous_value": "-339385463",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 35,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "3. 자본조정 |  | (339,385,463) |  | (339,385,463)",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "1) 주식할인발행차금",
+        "standard_account": null,
+        "value": "-339385463",
+        "previous_value": "-339385463",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 36,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "1) 주식할인발행차금 | (339,385,463) |  | (339,385,463) | ",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "4. 기타포괄손익누계액",
+        "standard_account": null,
+        "value": "0",
+        "previous_value": "0",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 37,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "4. 기타포괄손익누계액 |  | 0 |  | 0",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "5. 이익잉여금(결손금)",
+        "standard_account": null,
+        "value": "-29510067358",
+        "previous_value": "-27324188937",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 38,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "5. 이익잉여금(결손금) |  | (29,510,067,358) |  | (27,324,188,937)",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "자 본 총 계",
+        "standard_account": "total_equity",
+        "value": "37734167179",
+        "previous_value": "39920045600",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 39,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "자 본 총 계 |  | 37,734,167,179 |  | 39,920,045,600",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      },
+      {
+        "original_account": "부 채 및 자 본 총 계",
+        "standard_account": null,
+        "value": "294737898375",
+        "previous_value": "295421959382",
+        "asof": "2025-09-30",
+        "previous_asof": "2024-12-31",
+        "unit": "KRW",
+        "statement_scope": null,
+        "page": 39,
+        "table_index": 1,
+        "row_index": 40,
+        "bbox": [
+          101.73888000000001,
+          143.10368341279997,
+          525.6477258928572,
+          644.5796478896
+        ],
+        "quote": "부 채 및 자 본 총 계 |  | 294,737,898,375 |  | 295,421,959,382",
+        "method": "observed_table_layout_rule",
+        "validation_status": "REVIEW_REQUIRED"
+      }
+    ],
+    "loans": [
+      {
+        "lender": "삼성화재해상보험",
+        "reported_balance": "64300",
+        "reported_unit": "KRW_million",
+        "all_in_rate_percent": "3.10",
+        "rate_percent": "3.10",
+        "fee_percent_as_displayed": "0.00",
+        "term_years": "10.6",
+        "borrowed_at": null,
+        "matures_at": null,
+        "maturity_window": "1년 초과~3년 이하",
+        "rate_condition_raw": "고정",
+        "rate_note": null,
+        "notes_page": 63,
+        "collateral_raw": "해당없음",
+        "collateral_note": "표준사업약정서·PF 보증서·책임준공확약 등",
+        "collateral_note_page": 64,
+        "rank": "선순위",
+        "page": 14,
+        "table_index": 0,
+        "row_index": 1,
+        "bbox": [
+          35.734425986842105,
+          91.23857500000003,
+          526.9213546875001,
+          208.81791899606304
+        ],
+        "quote": "차입금 | 삼성화재해상보험 | 64,300 | 3.10% | 3.10% | 0.00% | 10.6 | 고정 | 해당없음",
+        "validation_status": "VERIFIED"
+      },
+      {
+        "lender": "주택도시기금 (우리은행)",
+        "reported_balance": "32000",
+        "reported_unit": "KRW_million",
+        "all_in_rate_percent": "2.70",
+        "rate_percent": "2.70",
+        "fee_percent_as_displayed": "0.00",
+        "term_years": "12.0",
+        "borrowed_at": null,
+        "matures_at": null,
+        "maturity_window": "3년 이후",
+        "rate_condition_raw": "고정",
+        "rate_note": "국토교통부 기금운용계획에 따른 금리 변경 가능",
+        "notes_page": 63,
+        "collateral_raw": "해당없음",
+        "collateral_note": null,
+        "collateral_note_page": null,
+        "rank": "후순위",
+        "page": 14,
+        "table_index": 0,
+        "row_index": 2,
+        "bbox": [
+          35.734425986842105,
+          91.23857500000003,
+          526.9213546875001,
+          208.81791899606304
+        ],
+        "quote": "차입금 | 주택도시기금 (우리은행) | 32,000 | 2.70% | 2.70% | 0.00% | 12.0 | 고정 | 해당없음",
+        "validation_status": "VERIFIED"
+      },
+      {
+        "lender": "주택도시기금 (우리은행)",
+        "reported_balance": "57600",
+        "reported_unit": "KRW_million",
+        "all_in_rate_percent": "3.20",
+        "rate_percent": "3.20",
+        "fee_percent_as_displayed": "0.00",
+        "term_years": "12.0",
+        "borrowed_at": null,
+        "matures_at": null,
+        "maturity_window": "3년 이후",
+        "rate_condition_raw": "고정",
+        "rate_note": "국토교통부 기금운용계획에 따른 금리 변경 가능",
+        "notes_page": 63,
+        "collateral_raw": "해당없음",
+        "collateral_note": null,
+        "collateral_note_page": null,
+        "rank": "후순위",
+        "page": 14,
+        "table_index": 0,
+        "row_index": 3,
+        "bbox": [
+          35.734425986842105,
+          91.23857500000003,
+          526.9213546875001,
+          208.81791899606304
+        ],
+        "quote": "차입금 | 주택도시기금 (우리은행) | 57,600 | 3.20% | 3.20% | 0.00% | 12.0 | 고정 | 해당없음",
+        "validation_status": "VERIFIED"
+      }
+    ],
+    "lease_summary": [
+      {
+        "asset_name_raw": "1 수원호매실",
+        "leasable_area_m2": "71323.03",
+        "leased_area_m2": "70027.56",
+        "occupancy_percent": "98.18",
+        "contract_count": "785",
+        "tenant": null,
+        "lease_start": null,
+        "lease_end": null,
+        "rent": null,
+        "deposit": null,
+        "page": 19,
+        "table_index": 0,
+        "row_index": 1,
+        "quote": "1 수원호매실 | 71,323.03 | 70,027.56 | 98.18% | 785",
+        "validation_status": "REVIEW_REQUIRED"
+      }
+    ],
+    "management_contracts": [],
+    "management_contracts_status": "UNVERIFIED_REQUIRES_OCR_AND_NOTES_REVIEW",
+    "ocr_pages": [
+      23
+    ],
+    "checks": [
+      {
+        "type": "balance_sheet_arithmetic_same_table",
+        "status": "VERIFIED",
+        "difference": "0",
+        "tolerance": "0",
+        "note": "Arithmetic check only; accounting scope remains unconfirmed."
+      },
+      {
+        "type": "loan_balances_match_notes",
+        "status": "VERIFIED",
+        "pages": [
+          14,
+          63
+        ],
+        "total": "153900",
+        "unit": "KRW_million"
+      }
+    ]
+  }
+}

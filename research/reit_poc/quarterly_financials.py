@@ -13,6 +13,7 @@ from .market_detail import market_detail
 from .probe import EVIDENCE, timestamp, write_json
 from .public_catalog import PUBLIC_CATALOG_PATH, collect as collect_public_catalog
 from .public_web import BASE, PublicWeb
+from .report_samples import report_sample
 from .transport import FetchError
 
 SNAPSHOT_PATH = EVIDENCE / "quarterly-financials.json"
@@ -142,14 +143,10 @@ def _link_notices(records, chart_rows, notices, issuer):
 
 
 def _add_report_income(reit_number, records):
-    # Reuse the verified archived sample's two explicitly labelled three-month columns.
-    path = EVIDENCE / "retail-document.json"
-    if not path.exists():
+    sample = report_sample(reit_number)
+    if sample is None:
         return
-    sample = json.loads(path.read_text())
     document = sample["document"]
-    if document["source_listing_company_number"] != str(reit_number):
-        return
     statement = next((item for item in sample["structured"]["financial_statements"]
                       if item["type"] == "income_statement"), None)
     if not statement or statement["unit"] != "KRW":
@@ -161,12 +158,21 @@ def _add_report_income(reit_number, records):
     if len(headers) != 5 or (headers[1], headers[3]) != ("최근3개월", "최근3개월"):
         return
     source_row = records.get(document["period_end"], {})
-    source_published = next((
+    source_published = document.get("disclosure_date")
+    if source_row and source_published and document.get("disclosure_url"):
+        filing = {"publishedAt": source_published, "noticeUrl": document["disclosure_url"]}
+        filings = source_row.setdefault("filings", [])
+        if filing not in filings:
+            filings.append(filing)
+            filings.sort(key=lambda item: item["publishedAt"], reverse=True)
+            source_row.update(filings[0])
+    source_published = source_published or next((
         item["publishedAt"] for item in source_row.get("filings", [])
         if document["original_filename"].endswith(f'_{item["publishedAt"].replace("-", "")}.pdf')
     ), None)
-    for offset, column in ((0, 1), (2, 3)):
-        start, end = dates[offset:offset + 2]
+    starts = statement.get("recent_three_month_starts", dates[::2])
+    for index, column in enumerate((1, 3)):
+        start, end = starts[index], dates[index * 2 + 1]
         if end not in records:
             continue
         values = {}

@@ -2,13 +2,14 @@ import React from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount} from './amcPortfolio.js';
 import FinancialMetrics from './FinancialMetrics.jsx';
+import {FilingDate} from './ReitFinancialHistory.jsx';
 
 const cleanAccount = value => value.replace(/^(?:[0-9]+[.)]|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.)\s*/, '').replace(/\s/g, '');
 const formatAmount = value => balanceAmount(value)?.toLocaleString('ko-KR') ?? '미확인';
 const formatRate = value => value == null || String(value).trim() === '' ? '미확인' : `${value}%`;
 const balanceLabels = ['유동자산', '비유동자산', '현금및현금성자산', '유동부채', '비유동부채',
   '단기차입금', '유동성장기차입금', '자본금', '자본잉여금', '이익잉여금(결손금)'];
-const incomeLabels = ['영업수익', '영업이익', '당기순이익(손실)'];
+const incomeLabels = ['영업수익', '영업이익', '이자비용', '당기순이익(손실)'];
 
 function AccountTable({label, accounts, source}) {
   if (!accounts.length) return null;
@@ -47,6 +48,8 @@ export default function ReportFinancialStructure({record, sample, documents}) {
     item.date_context?.[0]?.replaceAll('.', '-') === doc.period_start &&
     item.date_context?.[1]?.replaceAll('.', '-') === doc.period_end &&
     item.raw_headers?.[2]?.[1] === '최근3개월');
+  const incomeStart = statement?.recent_three_month_starts?.[0] ?? doc.period_start;
+  const hasLoanTerms = loans.some(loan => loan.term_years);
   const income = incomeLabels.flatMap(name => {
     const account = statement?.accounts.find(item => cleanAccount(item.original_account) === name);
     const value = account?.cells.find(cell => cell.column_index === 1)?.value;
@@ -54,12 +57,14 @@ export default function ReportFinancialStructure({record, sample, documents}) {
   });
 
   return <section className="official-reit-financials report-financial-structure" aria-label="투자보고서 재무구조">
-    <header><div><h4>투자보고서 재무구조</h4><p>보고기간 {doc.period_start} ~ {doc.period_end}</p></div>
+    <header><div><h4>투자보고서 재무구조</h4><p>보고기간 {doc.period_start} ~ {doc.period_end}</p>
+      {doc.disclosure_date && <p>공시일 <FilingDate row={{publishedAt: doc.disclosure_date, noticeUrl: doc.disclosure_url}}/></p>}
+    </div>
       <a className="text-button" href={pdfAvailable ? pdf : reportLink} target="_blank" rel="noreferrer">
         {pdfAvailable ? '원본 투자보고서 PDF' : '공식 투자보고서 목록'} <ExternalLink size={13}/>
       </a>
     </header>
-    {income.length > 0 && <><h5>손익 · 최근 3개월</h5>
+    {income.length > 0 && <><h5>손익 · 최근 3개월</h5><p>{incomeStart} ~ {doc.period_end}</p>
       <FinancialMetrics items={income.map(({name, value}) => [name, value])}/>
     </>}
     <details className="report-detail-toggle">
@@ -78,20 +83,30 @@ export default function ReportFinancialStructure({record, sample, documents}) {
           <table className="report-loans" aria-label="차입처별 금융조건">
             <thead><tr><th scope="col">차입처</th><th scope="col">보고액 (백만원)</th>
               <th scope="col">공시 금리</th><th scope="col">공시 All-in 금리</th><th scope="col">금리 조건 원문</th>
-              <th scope="col">차입일</th><th scope="col">만기일</th><th scope="col">담보제공자산</th><th scope="col">출처</th></tr></thead>
+              {hasLoanTerms && <th scope="col">대출 기간</th>}
+              <th scope="col">차입일</th><th scope="col">{hasLoanTerms ? '만기일·상환 구간' : '만기일'}</th><th scope="col">담보제공자산</th><th scope="col">출처</th></tr></thead>
             <tbody>{loans.map(loan => (
               <tr key={`${loan.page}-${loan.table_index}-${loan.row_index}`}>
                 <th scope="row">{loan.lender}</th>
                 <td>{loan.reported_unit === 'KRW_million' ? formatAmount(loan.reported_balance) : '미확인'}</td>
                 <td>{formatRate(loan.rate_percent)}</td><td>{formatRate(loan.all_in_rate_percent)}</td>
-                <td className="report-loan-condition">{loan.rate_condition_raw || '미확인'}</td>
-                <td>{loan.borrowed_at || '미확인'}</td><td>{loan.matures_at || '미확인'}</td>
-                <td className="public-content">{loan.collateral_raw || '미확인'}</td>
+                <td className="report-loan-condition">{loan.rate_condition_raw || '미확인'}
+                  {loan.rate_note && <><br/><a href={source(loan.notes_page)} target="_blank" rel="noreferrer">{loan.rate_note}</a></>}
+                </td>
+                {hasLoanTerms && <td>{loan.term_years ? loan.term_years + '년' : '미확인'}</td>}
+                <td>{loan.borrowed_at || '미확인'}</td>
+                <td>{loan.matures_at || (loan.maturity_window
+                  ? <a href={source(loan.notes_page)} target="_blank" rel="noreferrer">{loan.maturity_window}</a>
+                  : '미확인')}</td>
+                <td className="public-content">{loan.collateral_raw || '미확인'}
+                  {loan.collateral_note && <><br/><a href={source(loan.collateral_note_page)} target="_blank" rel="noreferrer">주석 · {loan.collateral_note}</a></>}
+                </td>
                 <td><a className="text-button" href={source(loan.page)} target="_blank" rel="noreferrer">{loan.page}쪽 <ExternalLink size={12}/></a></td>
               </tr>
             ))}</tbody>
           </table>
         </div>
+        {hasLoanTerms && <p>상환 구간은 보고 기준일로부터의 범위입니다. 정확한 만기일은 보고서에서 확인되지 않았습니다.</p>}
         <p>금리와 All-in 금리는 보고서 표의 공시값입니다. 별도로 약정된 수수료와 실제 총 금융비용은 추가 확인이 필요합니다.</p>
       </div>
     </details>}

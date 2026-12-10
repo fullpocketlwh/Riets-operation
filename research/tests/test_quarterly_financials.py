@@ -56,6 +56,19 @@ class QuarterlyFinancialsTest(unittest.TestCase):
         self.assertEqual(recent['profitSum'], '-8')
         self.assertEqual(recent['assetsSum'], '40')
 
+    def test_homaesil_report_keeps_three_month_values_separate_from_ytd(self):
+        asof = '2025-09-30'
+        records = {asof: {'asof': asof}}
+        quarterly_financials._add_report_income(141, records)
+        row = records[asof]
+        self.assertEqual(row['publishedAt'], '2025-12-17')
+        self.assertTrue(row['noticeUrl'].endswith('no=102515'))
+        income = row['reportIncome']
+        self.assertEqual(income['periodStart'], '2025-07-01')
+        self.assertEqual(income['page'], 40)
+        self.assertEqual(income['values']['netIncome'], '-1018324793')
+        self.assertEqual(income['values']['interestCosts'], '1184765672')
+
     def test_full_catalog_includes_reits_without_report_listing_and_can_resume(self):
         with TemporaryDirectory() as directory:
             catalog = Path(directory) / 'catalog.json'
