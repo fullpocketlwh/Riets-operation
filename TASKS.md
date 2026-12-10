@@ -29,6 +29,7 @@
 | T0-13 | docs/01·02·06 [미확인] 항목 갱신 | claude | TODO | T0-04,T0-08 |
 | T0-14 | AMC 대시보드 분기 합계 전수 대조와 조회 상태 회귀 검증 | codex | DONE | |
 | T0-15 | AMC 2~3곳 분기 운용 규모 비교 화면 | codex | DONE | T0-14 |
+| T0-16 | 공식 목록에서 개인 MY REITs 선택 및 추가 | codex | DONE | |
 
 ## Phase 1 — 기반
 | ID | 태스크 | 담당 | 상태 | 의존 |

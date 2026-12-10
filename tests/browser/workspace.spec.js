@@ -18,3 +18,34 @@ test('mobile layout fits viewport and supports task creation',async({page})=>{
  await expect(page.getByRole('heading',{name:'리츠 운용, 한눈에.'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
  await page.getByRole('button',{name:'업무 등록',exact:true}).first().click();await expect(page.getByRole('dialog')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('MY REITs opens an existing official REIT and persists a new one with its work', async ({page}) => {
+  await page.goto('/');
+  const navigation = page.getByRole('navigation').first();
+  await navigation.getByRole('button', {name: '리츠 정보'}).click();
+  const chooser = page.getByText('공식 목록에서 리츠 선택', {exact: true});
+  await chooser.click();
+  const search = page.getByRole('searchbox', {name: '공식 리츠 검색'});
+  await search.fill('호매실뉴스테이');
+  await page.getByRole('button', {name: /힐스테이트호매실.*열기/}).click();
+  await expect(page.getByRole('link', {name: '리츠정보시스템 원문'})).toHaveAttribute('href', /no=141&type=N$/);
+  await expect(page.locator('.reit-selector button')).toHaveCount(3);
+
+  await chooser.click();
+  await search.fill('이리츠코크렙');
+  await page.getByRole('button', {name: /이리츠코크렙.*추가/}).click();
+  await expect(page.getByRole('heading', {name: '이리츠코크렙'})).toBeVisible();
+  await expect(page.getByRole('link', {name: '리츠정보시스템 원문'})).toHaveAttribute('href', /no=462&type=N$/);
+  await page.getByRole('button', {name: '업무 등록', exact: true}).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('[name=reitId]')).toHaveValue('official-462');
+  await dialog.locator('[name=title]').fill('운용 일정 확인');
+  await dialog.locator('[name=due]').fill('2026-12-21');
+  await dialog.getByRole('button', {name: '업무 등록', exact: true}).click();
+
+  await page.reload();
+  await navigation.getByRole('button', {name: '리츠 정보'}).click();
+  await expect(page.locator('.reit-selector button')).toHaveCount(4);
+  await page.locator('.reit-selector').getByRole('button', {name: '이리츠코크렙'}).click();
+  await expect(page.getByRole('row', {name: /운용 일정 확인.*이리츠코크렙/})).toBeVisible();
+});
