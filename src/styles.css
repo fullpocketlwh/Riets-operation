@@ -139,6 +139,19 @@
 .amc-method summary { cursor: pointer; }
 .amc-method p { margin: 8px 0; line-height: 1.6; }
 .amc-source-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.amc-comparison { min-width: 0; border: 1px solid #dce7df; border-radius: 9px; background: #f7faf7; }
+.amc-comparison summary { padding: 13px 16px; cursor: pointer; color: #174d37; font-weight: 700; }
+.amc-comparison-body { display: grid; gap: 12px; padding: 0 16px 16px; }
+.amc-comparison-pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 10px; }
+.amc-comparison-pickers label { display: grid; gap: 5px; min-width: 0; font-size: 13px; }
+.amc-comparison-pickers select { width: 100%; min-width: 0; }
+.amc-comparison-scroll { overflow-x: auto; border: 1px solid #dce7df; border-radius: 7px; background: white; }
+.amc-comparison table { width: 100%; border-collapse: collapse; }
+.amc-comparison table :is(th, td) { min-width: 98px; padding: 10px; text-align: left; white-space: normal; font-size: 13px; border-bottom: 1px solid #e3ebe5; }
+.amc-comparison thead th { background: #edf4ee; color: #1d372a; }
+.amc-comparison tbody td { font-variant-numeric: tabular-nums; }
+.amc-comparison td strong { margin-right: 4px; color: #174d37; }
+.amc-comparison meter { display: block; width: 100%; height: 9px; margin-top: 4px; accent-color: #377b56; }
 @container amc (min-width: 680px) {
   .amc-workspace { grid-template-columns: minmax(200px, 27%) minmax(0, 1fr); }
   .amc-compact-picker { display: none; }

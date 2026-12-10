@@ -40,6 +40,48 @@ function Pages({label, page, total, onChange}) {
   </nav>;
 }
 
+function AmcComparison({portfolios, quarter}) {
+  const [selection, setSelection] = useState(['', '', '']);
+  const options = [...portfolios].sort((a, b) => a.mberNm.localeCompare(b.mberNm, 'ko'));
+  const chosen = selection.map(id => options.find(amc => String(amc.mberNo) === id)).filter(Boolean);
+
+  return <details className="amc-comparison">
+    <summary>운용사 비교</summary>
+    <div className="amc-comparison-body">
+      <div className="amc-comparison-pickers">
+        {selection.map((id, index) => (
+          <label key={index}>운용사 {index + 1}{index === 2 && ' (선택)'}
+            <select value={options.some(amc => String(amc.mberNo) === id) ? id : ''}
+              onChange={event => setSelection(selection.map((value, slot) => slot === index ? event.target.value : value))}>
+              <option value="">운용사 선택</option>
+              {options.map(amc => (
+                <option key={amc.mberNo} value={amc.mberNo} disabled={id !== String(amc.mberNo) && selection.includes(String(amc.mberNo))}>{amc.mberNm}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      {chosen.length < 2 ? <p className="amc-coverage" role="status">비교할 운용사를 2곳 이상 선택하세요.</p> : <>
+        <p className="amc-coverage">{quarter ? `${quarter} · 자산총계가 확인된 리츠만 합산했습니다.` : '해당 분기의 재무 자료가 아직 없습니다.'}</p>
+        <div className="amc-comparison-scroll" tabIndex={0} role="region" aria-label="운용사 비교 결과">
+          <table>
+            <thead><tr><th scope="col">비교 항목</th>{chosen.map(amc => <th scope="col" key={amc.mberNo}>{amc.mberNm}</th>)}</tr></thead>
+            <tbody>
+              <tr><th scope="row">확인 자산 합계</th>{chosen.map(amc => <td key={amc.mberNo}>{amc.totalAssets === null ? '미확인' : <><strong>{amountLabel(amc.totalAssets)}</strong>억 원</>}</td>)}</tr>
+              <tr><th scope="row">운용 리츠</th>{chosen.map(amc => <td key={amc.mberNo}>{amc.reits.length}개</td>)}</tr>
+              <tr><th scope="row">자산 확인 리츠</th>{chosen.map(amc => (
+                <td key={amc.mberNo}>
+                  {amc.reits.length ? <>{amc.covered} / {amc.reits.length}개<meter aria-label={`${amc.mberNm} 자산 확인 범위`} max={amc.reits.length} value={amc.covered}/></> : '운용 리츠 없음'}
+                </td>
+              ))}</tr>
+            </tbody>
+          </table>
+        </div>
+      </>}
+    </div>
+  </details>;
+}
+
 export default function AmcDashboard({catalog, financials, onSelectReit, sync, onSync}) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('count');
@@ -90,6 +132,7 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
         </div>
         {quarter && <div className="amc-quarter"><strong>{quarter}</strong><span>{financials.start} ~ {financials.end}</span></div>}
       </header>
+      <AmcComparison portfolios={portfolios} quarter={quarter}/>
       <div className="amc-workspace">
         <section className="amc-directory" aria-labelledby="amc-directory-title">
           <div className="amc-directory-header">
