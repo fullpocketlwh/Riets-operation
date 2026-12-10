@@ -4,7 +4,7 @@ import MarketReits from './MarketReits.jsx';
 import {Database,ExternalLink,RefreshCw,FileText,ShieldCheck,AlertCircle,CheckCircle2,ArrowDownToLine} from 'lucide-react';
 const labels={VERIFIED:'확인 완료',PARTIAL:'일부 확인',UNVERIFIED:'미검증',FAILED:'요청 실패'};
 const errors={NETWORK_DENIED:'환경의 외부 접속 정책에서 차단됐습니다.',HTTP_DENIED:'제공기관이 접근을 거부했습니다.',TLS_VERIFICATION_FAILED:'인증서 검증에 실패했습니다. 검증을 끄지 않고 확인이 필요합니다.',TIMEOUT:'응답 대기 시간이 초과됐습니다.',PROXY_CONNECTION_FAILED:'네트워크 프록시에 연결할 수 없습니다.',RATE_LIMITED:'제공기관의 호출 제한에 도달했습니다.'};
-export default function Research(){
+export default function Research({managed}){
  const [resultTab,setResultTab]=useState('investment_reports');
  const [startingQuarterly,setStartingQuarterly]=useState(false),[quarterlyError,setQuarterlyError]=useState('');
  const [data,setData]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[tab,setTab]=useState('reports');
@@ -24,7 +24,7 @@ export default function Research(){
  const groups={reports:['investment_reports','amc_reports','investment_report_dataset'],disclosures:['disclosures'],apis:['reits_api_docs','amc_api_docs','dart_home','reits_home']};
  return <div className="research-page"><div className="research-intro"><div><span className="eyebrow">OFFICIAL DATA · SOURCE FIRST</span><h2>공식 데이터에서 시작하는 리츠 분석</h2><p>투자보고서·수시공시·AMC 자료를 수집하고, 원문 근거가 있는 정보만 분석에 사용합니다.</p></div><span className="research-emblem"><Database size={34}/></span></div>
  {error&&<div className="error-banner" role="alert">{error}</div>}
- <MarketReits investmentReport={data?.retail_sample} documents={data?.documents} catalog={data?.public_catalog} financials={data?.quarterly_financials} onQuarterlySync={syncQuarterly}
+ <MarketReits managed={managed} investmentReport={data?.retail_sample} documents={data?.documents} catalog={data?.public_catalog} financials={data?.quarterly_financials} onQuarterlySync={syncQuarterly}
   quarterlySync={{...data?.quarterly_job,running:startingQuarterly||data?.quarterly_job?.running,requestError:quarterlyError}}/>
  <div className="summary-grid"><div className="summary-card"><div>공식 자료 확인<FileText size={18}/></div><strong>{verified}<em>/ {sources.length||'—'}</em></strong><small>웹페이지 접속 성공 · 데이터 수집 성공과 구분</small></div><div className="summary-card"><div>확보한 원본 보고서<ArrowDownToLine size={18}/></div><strong>{data?.real_documents_downloaded??'—'}<em>개</em></strong><small>실제 다운로드 결과</small></div><div className="summary-card"><div>분석한 실제 문서<CheckCircle2 size={18}/></div><strong>{data?.real_documents_parsed??'—'}<em>개</em></strong><small>테스트용 문서는 집계하지 않습니다</small></div><div className="summary-card"><div>확인이 필요한 출처<AlertCircle size={18}/></div><strong>{data?failed:'—'}<em>곳</em></strong><small>{failed?'접속 실패 사유를 아래에서 확인하세요':'출처별 수집 상태'}</small></div></div>
  <OfficialApiSample report={data?.official_api_sample}/>

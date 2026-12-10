@@ -3,6 +3,8 @@ import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
 import AmcDashboard from './AmcDashboard.jsx';
 import ReportFinancialStructure from './ReportFinancialStructure.jsx';
+import ReitFinancialHistory from './ReitFinancialHistory.jsx';
+import {companySearchKey} from './amcPortfolio.js';
 import OfficialReitFinancials, {quarterBalance} from './OfficialReitFinancials.jsx';
 import {officialReitUrl} from './domain.js';
 
@@ -158,9 +160,10 @@ function DetailResults({reitNumber, kind}) {
   );
 }
 
-export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, investmentReport, documents}) {
+export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, investmentReport, documents, managed = []}) {
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState('');
+  const [financialSearch, setFinancialSearch] = useState('');
   const companyTab = useRef(null);
   const listing = catalog?.lists.find(item => item.kind === 'reits');
   const records = listing?.records || [];
@@ -168,6 +171,12 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
     .map(row => [String(row.reitsNo), row])).values()];
   const record = choices.find(row => String(row.reitsNo) === selected);
   const {id, operation} = tabs[active];
+  const search = companySearchKey(financialSearch);
+  const filtered = id === 'financials' && search
+    ? choices.filter(row => companySearchKey(row.reitsNm).includes(search) || String(row.reitsNo) === search)
+    : choices;
+  const options = record && !filtered.includes(record) ? [record, ...filtered] : filtered;
+  const quickReits = managed.filter(reit => choices.some(choice => choice.reitsNo === reit.reitsNo));
 
   function openAmcReit(row) {
     setSelected(String(row.reitsNo));
@@ -205,10 +214,14 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         {id === 'amc' ? <AmcDashboard catalog={catalog} financials={financials} onSelectReit={openAmcReit}
           sync={quarterlySync} onSync={onQuarterlySync}/> : <>
         <div className="market-controls">
+          {id === 'financials' && <label>리츠명 검색
+            <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
+              onChange={event => setFinancialSearch(event.target.value)}/>
+          </label>}
           <label>조회할 리츠
             <select value={selected} onChange={event => setSelected(event.target.value)}>
               <option value="">리츠 선택</option>
-              {choices.map(row => (
+              {options.map(row => (
                 <option key={row.reitsNo} value={row.reitsNo}>{row.reitsNm}</option>
               ))}
             </select>
@@ -218,11 +231,20 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           </a>
           <span className="market-endpoint">/{operation} · 명세상 일일 트래픽 1,000건</span></>}
         </div>
+        {id === 'financials' && search && <p className="market-message" role="status">검색 결과 {filtered.length}개</p>}
+        {id === 'financials' && quickReits.length > 0 && <div className="market-financial-quick">
+          <span>MY REITs</span>
+          {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={String(reit.reitsNo) === selected}
+            onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}
+        </div>}
         {(id === 'companies' || id === 'financials') && record &&
           <OfficialReitFinancials record={record} financials={financials}/>}
-        {id === 'financials' && record && <ReportFinancialStructure record={record} sample={investmentReport} documents={documents}/>}
+        {id === 'financials' && record && <>
+          <ReitFinancialHistory key={record.reitsNo} record={record}/>
+          <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReport} documents={documents}/>
+        </>}
         {id === 'companies' && record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
-        {(id === 'companies' || (id === 'financials' && !record)) && listing &&
+        {id === 'companies' && listing &&
           <CatalogListing listing={listing} onSelect={row => setSelected(String(row.reitsNo))}/>}
         {columns[id] && (record
           ? <DetailResults key={`${selected}:${id}`} reitNumber={selected} kind={id}/>

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from reit_poc import quarterly_financials
-from reit_poc.quarterly_financials import latest_completed_quarter, matching_balance_sheet
+from reit_poc.quarterly_financials import balance_sheet_series, latest_completed_quarter, matching_balance_sheet
 from reit_poc.transport import FetchError
 
 
@@ -27,6 +27,10 @@ class QuarterlyFinancialsTest(unittest.TestCase):
             "asof": "2026-09-30", "assetsSum": "126226017312", "debtSum": "0", "caplSum": "-20",
         })
         self.assertIsNone(matching_balance_sheet(rows[1:3], start, end))
+        series = balance_sheet_series(rows)
+        self.assertEqual([row['asof'] for row in series], ['2026-06-30', '2026-08-31', '2026-09-30', '2026-10-31'])
+        self.assertNotIn('debtSum', series[0])
+        self.assertEqual(series[2]['caplSum'], '-20')
 
     def test_full_catalog_includes_reits_without_report_listing_and_can_resume(self):
         with TemporaryDirectory() as directory:

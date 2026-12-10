@@ -8,7 +8,7 @@ from .api_sample import API_SAMPLE_PATH
 from .market_detail import market_detail
 from .transport import FetchError
 from .public_catalog import PUBLIC_CATALOG_PATH
-from .quarterly_financials import collect as collect_quarterly, collection_in_progress, current_quarterly_snapshot, quarterly_detail
+from .quarterly_financials import collect as collect_quarterly, collection_in_progress, current_quarterly_snapshot, financial_history, quarterly_detail
 from .probe import ROOT,EVIDENCE,run_probe
 from .sources import SOURCES,CAPABILITIES
 
@@ -72,9 +72,10 @@ class Handler(SimpleHTTPRequestHandler):
             try:self.json_response(200,status())
             except (ValueError,OSError):self.json_response(500,{'error':'EVIDENCE_UNREADABLE'})
             return
-        if match := re.fullmatch(r'/api/research/reits/([1-9][0-9]{0,8})/quarterly', path):
+        if match := re.fullmatch(r'/api/research/reits/([1-9][0-9]{0,8})/(quarterly|financial-history)', path):
             try:
-                self.json_response(200, quarterly_detail(int(match[1])))
+                lookup = quarterly_detail if match[2] == 'quarterly' else financial_history
+                self.json_response(200, lookup(int(match[1])))
             except LookupError:
                 self.json_response(404, {'error': 'REIT_NOT_IN_CATALOG'})
             except (FetchError, ValueError, TypeError, OSError):

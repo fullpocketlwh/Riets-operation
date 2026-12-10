@@ -1,6 +1,6 @@
 import React from 'react';
 import {ExternalLink} from 'lucide-react';
-import {balanceAmount} from './amcPortfolio.js';
+import FinancialMetrics from './FinancialMetrics.jsx';
 import {officialReitUrl} from './domain.js';
 
 const fields = [['assetsSum', '자산총계'], ['debtSum', '부채총계'], ['caplSum', '자본총계']];
@@ -38,12 +38,7 @@ export default function OfficialReitFinancials({record, financials}) {
       </header>
       {period && <p>{period}{balance && <> · 재무 기준일 <time dateTime={balance.asof}>{balance.asof}</time></>}</p>}
       {note && <p role="status">{note}</p>}
-      {balance && <dl>
-        {fields.map(([field, label]) => {
-          const amount = balanceAmount(balance[field]);
-          return <div key={field}><dt>{label} (원)</dt><dd>{amount === null ? '미확인' : amount.toLocaleString('ko-KR')}</dd></div>;
-        })}
-      </dl>}
+      {balance && <FinancialMetrics items={fields.map(([field, label]) => [label, balance[field]])}/>}
     </section>
   );
 }

@@ -37,11 +37,13 @@ def current_quarterly_snapshot():
             "source_url": REPORTS_PAGE, "records": {}}
 
 
-def matching_balance_sheet(rows, start, end):
+def balance_sheet_series(rows, start=date.min, end=date.max):
     if not isinstance(rows, list) or len(rows) > 6:
         raise ValueError("Unexpected financial series")
     periods = {}
     for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Unexpected financial series row")
         if not row.get("stacntRelmDe"):
             continue
         asof = date.fromisoformat(row["stacntRelmDe"])
@@ -51,36 +53,52 @@ def matching_balance_sheet(rows, start, end):
         if asof in periods and periods[asof] != values:
             raise ValueError("Conflicting balance sheets for the same date")
         periods[asof] = values
-    if not periods:
-        return None
-    asof = max(periods)
-    balance_sheet = {"asof": asof.isoformat()}
-    for field, amount in periods[asof].items():
-        if isinstance(amount, str) and amount.removeprefix("-").isascii() and amount.removeprefix("-").isdecimal():
-            balance_sheet[field] = amount
-    return balance_sheet
+    return [
+        {"asof": asof.isoformat(), **{
+            field: amount for field, amount in periods[asof].items()
+            if isinstance(amount, str) and amount.removeprefix("-").isascii() and amount.removeprefix("-").isdecimal()
+        }}
+        for asof in sorted(periods)
+    ]
+
+
+def matching_balance_sheet(rows, start, end):
+    series = balance_sheet_series(rows, start, end)
+    return series[-1] if series else None
 
 
 @lru_cache(maxsize=512)
-def _quarterly_detail(reit_number, start, end, time_bucket):
-    rows = _client.query(CHART, {"reitsNo": str(reit_number)})["data"]
-    balance = matching_balance_sheet(rows, start, end)
-    return {**(balance or {}), "chartChecked": True}
+def _financial_chart(reit_number, time_bucket):
+    return _client.query(CHART, {"reitsNo": str(reit_number)})["data"]
+
+
+def listed_reit(reit_number):
+    catalog = json.loads(PUBLIC_CATALOG_PATH.read_text())
+    listing = next(entry for entry in catalog["lists"] if entry["kind"] == "reits")
+    record = next((row for row in listing["records"] if row["reitsNo"] == reit_number), None)
+    if record is None:
+        raise LookupError("REIT outside the current catalog")
+    return record
+
+
+def financial_history(reit_number):
+    listed_reit(reit_number)
+    with _query_lock:
+        rows = _financial_chart(reit_number, int(time.monotonic() // 3600))
+    return {"records": balance_sheet_series(rows)}
 
 
 def quarterly_detail(reit_number):
     snapshot = current_quarterly_snapshot()
-    catalog = json.loads(PUBLIC_CATALOG_PATH.read_text())
-    listing = next(entry for entry in catalog["lists"] if entry["kind"] == "reits")
-    if not any(row["reitsNo"] == reit_number for row in listing["records"]):
-        raise LookupError("REIT outside the current catalog")
+    listed_reit(reit_number)
     start, end = (date.fromisoformat(snapshot[part]) for part in ("start", "end"))
     record = snapshot["records"].get(str(reit_number), {})
     if not record.get("queryFailed") and (record.get("asof") or record.get("chartChecked")):
         return {"end": end.isoformat(), "record": record}
     with _query_lock:
-        result = _quarterly_detail(reit_number, start, end, int(time.monotonic() // 3600))
-    return {"end": end.isoformat(), "record": result}
+        rows = _financial_chart(reit_number, int(time.monotonic() // 3600))
+    result = matching_balance_sheet(rows, start, end)
+    return {"end": end.isoformat(), "record": {**(result or {}), "chartChecked": True}}
 
 
 def collection_in_progress():

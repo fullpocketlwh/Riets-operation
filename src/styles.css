@@ -194,3 +194,26 @@
 .report-financial-structure .table-wrap { min-width: 0; background: white; border: 1px solid #dce7df; border-radius: 7px; }
 .report-financial-structure table tbody th { text-align: left; background: white; color: #263c30; }
 .report-financial-structure table tbody td { font-variant-numeric: tabular-nums; }
+
+.official-reit-financials .financial-metrics dd small { font-size: 12px; font-weight: 500; }
+.official-reit-financials .financial-metrics dd span { display: block; margin-top: 4px; color: #405b4c; font-size: 12px; font-weight: 400; }
+.report-detail-toggle { border-top: 1px solid #dce7df; }
+.report-detail-toggle summary { cursor: pointer; padding: 10px 0 3px; color: #174d37; font-size: 13px; font-weight: 650; }
+.report-detail-content { display: grid; gap: 9px; min-width: 0; margin-top: 10px; }
+.market-financial-quick { margin: 0 18px 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; }
+.market-financial-quick button { max-width: 100%; padding: 5px 9px; border: 1px solid #dce7df; border-radius: 6px; color: #174d37; overflow-wrap: anywhere; }
+.market-financial-quick button[aria-pressed="true"] { background: #e5f1e8; border-color: #a2c2ac; }
+.market-controls input { width: 100%; min-width: 0; }
+.reit-history { min-width: 0; }
+.reit-history-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: #405b4c; }
+.reit-history-controls button { padding: 6px 9px; }
+.reit-history-controls button[aria-pressed="true"] { background: #e5f1e8; border-color: #a2c2ac; }
+.reit-history-controls > span { margin-left: auto; }
+.reit-history-chart { display: grid; gap: 9px; margin: 0; padding: 7px 0; list-style: none; font-size: 12px; }
+.reit-history-chart li { display: grid; grid-template-columns: auto minmax(35px, 1fr) minmax(55px, max-content); align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+.reit-history-chart strong { text-align: right; }
+.reit-history-track { position: relative; height: 9px; border-radius: 4px; background: #e5eee6; }
+.reit-history-track i { position: absolute; height: 100%; border-radius: 4px; background: #377b56; }
+.reit-history .table-wrap { min-width: 0; border: 1px solid #dce7df; border-radius: 7px; background: white; }
+.reit-history table tbody th { background: white; color: #263c30; }
+.reit-history table td { font-variant-numeric: tabular-nums; }

@@ -1,6 +1,7 @@
 import React from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount} from './amcPortfolio.js';
+import FinancialMetrics from './FinancialMetrics.jsx';
 
 const cleanAccount = value => value.replace(/^(?:[0-9]+[.)]|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.)\s*/, '').replace(/\s/g, '');
 const formatAmount = value => balanceAmount(value)?.toLocaleString('ko-KR') ?? '미확인';
@@ -57,25 +58,33 @@ export default function ReportFinancialStructure({record, sample, documents}) {
         {pdfAvailable ? '원본 투자보고서 PDF' : '공식 투자보고서 목록'} <ExternalLink size={13}/>
       </a>
     </header>
-    <h5>주요 재무상태표 계정</h5>
-    <AccountTable label="주요 재무상태표 계정" accounts={balance} source={source}/>
-    {income.length > 0 && <><h5>손익 · 최근 3개월</h5><AccountTable label="최근 3개월 손익" accounts={income} source={source}/></>}
-    {loans.length > 0 && <>
-      <h5>차입처별 금융조건</h5>
-      <div className="table-wrap"><table aria-label="차입처별 금융조건">
-        <thead><tr><th scope="col">차입처</th><th scope="col">보고액 (백만원)</th><th scope="col">금리</th>
-          <th scope="col">만기</th><th scope="col">담보제공자산</th><th scope="col">출처</th></tr></thead>
-        <tbody>{loans.map(loan => (
-          <tr key={`${loan.page}-${loan.table_index}-${loan.row_index}`}>
-            <th scope="row">{loan.lender}</th>
-            <td>{loan.reported_unit === 'KRW_million' ? formatAmount(loan.reported_balance) : '미확인'}</td>
-            <td>{loan.rate_percent == null ? '미확인' : `${loan.rate_percent}%`}</td>
-            <td>{loan.matures_at || '미확인'}</td><td className="public-content">{loan.collateral_raw || '미확인'}</td>
-            <td><a className="text-button" href={source(loan.page)} target="_blank" rel="noreferrer">{loan.page}쪽 <ExternalLink size={12}/></a></td>
-          </tr>
-        ))}</tbody>
-      </table></div>
+    {income.length > 0 && <><h5>손익 · 최근 3개월</h5>
+      <FinancialMetrics items={income.map(({name, value}) => [name, value])}/>
     </>}
-    <p>해당 투자보고서에서 추출한 항목입니다. 연결·별도 재무제표 구분과 실제 총 금융비용은 추가 확인이 필요합니다.</p>
+    <details className="report-detail-toggle">
+      <summary>세부 계정과 차입 조건 보기</summary>
+      <div className="report-detail-content">
+        <h5>주요 재무상태표 계정</h5>
+        <AccountTable label="주요 재무상태표 계정" accounts={balance} source={source}/>
+        {income.length > 0 && <><h5>손익 · 최근 3개월</h5><AccountTable label="최근 3개월 손익" accounts={income} source={source}/></>}
+        {loans.length > 0 && <>
+          <h5>차입처별 금융조건</h5>
+          <div className="table-wrap"><table aria-label="차입처별 금융조건">
+            <thead><tr><th scope="col">차입처</th><th scope="col">보고액 (백만원)</th><th scope="col">금리</th>
+              <th scope="col">만기</th><th scope="col">담보제공자산</th><th scope="col">출처</th></tr></thead>
+            <tbody>{loans.map(loan => (
+              <tr key={`${loan.page}-${loan.table_index}-${loan.row_index}`}>
+                <th scope="row">{loan.lender}</th>
+                <td>{loan.reported_unit === 'KRW_million' ? formatAmount(loan.reported_balance) : '미확인'}</td>
+                <td>{loan.rate_percent == null ? '미확인' : `${loan.rate_percent}%`}</td>
+                <td>{loan.matures_at || '미확인'}</td><td className="public-content">{loan.collateral_raw || '미확인'}</td>
+                <td><a className="text-button" href={source(loan.page)} target="_blank" rel="noreferrer">{loan.page}쪽 <ExternalLink size={12}/></a></td>
+              </tr>
+            ))}</tbody>
+          </table></div>
+        </>}
+        <p>해당 투자보고서에서 추출한 항목입니다. 연결·별도 재무제표 구분과 실제 총 금융비용은 추가 확인이 필요합니다.</p>
+      </div>
+    </details>
   </section>;
 }
