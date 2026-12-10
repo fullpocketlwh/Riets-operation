@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 import json,threading,argparse,time,re
 from .api_sample import API_SAMPLE_PATH
-from .market_detail import market_detail
+from .market_detail import NOTICE_TYPES, market_detail
 from .transport import FetchError
 from .public_catalog import PUBLIC_CATALOG_PATH
 from .quarterly_financials import collect as collect_quarterly, collection_in_progress, current_quarterly_snapshot, financial_history, quarterly_detail
@@ -84,13 +84,20 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if match := re.fullmatch(r'/api/research/reits/([1-9][0-9]{0,8})/(companies|assets|disclosures|offerings|reports)', path):
             page = '1'
-            if match[2] == 'reports':
-                values = parse_qs(url.query, keep_blank_values=True).get('page', ['1'])
+            notice_type = ''
+            if match[2] in ('reports', 'disclosures'):
+                params = parse_qs(url.query, keep_blank_values=True)
+                values = params.get('page', ['1'])
                 if len(values) != 1 or not re.fullmatch(r'[1-9][0-9]{0,5}', values[0]):
-                    self.json_response(400, {'error': 'INVALID_REPORT_PAGE'});return
+                    self.json_response(400, {'error': 'INVALID_PAGE'});return
                 page = values[0]
+                if match[2] == 'disclosures' and 'type' in params:
+                    types = params['type']
+                    if len(types) != 1 or types[0] not in NOTICE_TYPES:
+                        self.json_response(400, {'error': 'INVALID_NOTICE_TYPE'});return
+                    notice_type = types[0]
             try:
-                self.json_response(200, market_detail(int(match[1]), match[2], int(page)))
+                self.json_response(200, market_detail(int(match[1]), match[2], int(page), notice_type))
             except LookupError:
                 self.json_response(404, {'error': 'REIT_NOT_IN_CATALOG'})
             except (FetchError, ValueError, OSError):

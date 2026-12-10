@@ -52,6 +52,44 @@ test('공식 투자보고서의 다음 페이지에서 이전 회기를 조회�
   await expect(tab.getByRole('row', {name: /17기/})).toHaveCount(0);
   await expect(tab.getByRole('link', {name: '리츠정보시스템 원문'})).toHaveAttribute('href', sourceUrl);
 });
+
+test('한 리츠의 이사회·주주총회·투자보고서 공시를 유형별로 볼 수 있다', async ({page}) => {
+  const catalog = JSON.parse(readFileSync(new URL('../../research/evidence/public-catalog.json', import.meta.url)));
+  await page.route('**/api/research/status', route => route.fulfill({json: {public_catalog: catalog}}));
+  const base = 'https://reits.molit.go.kr/pub/reits/pblntf';
+  const notice = (number, date, code, title) => ({pblntfDe: date, matterCode: code, matterNm: title,
+    notice_url: `${base}/cmpny/pblntfCmpnySearch?pmn=36&no=${number}`});
+  const board = notice(105655, '2026-08-26', 'RT02100010', '이사회의사록 6차');
+  const priorBoard = notice(95254, '2025-03-17', 'RT02100010', '이사회의사록 3차');
+  const shareholders = notice(105823, '2026-09-10', 'RT02100017', '주주총회 결의내용 및 의사록 정기 16기');
+  await page.route('**/api/research/reits/697/disclosures?*', route => {
+    const params = new URL(route.request().url()).searchParams;
+    const type = params.get('type');
+    const records = type === 'board' ? [params.get('page') === '2' ? priorBoard : board]
+      : type === 'shareholders' ? [shareholders] : [shareholders, board];
+    return route.fulfill({json: {records, total: type === 'board' ? 77 : 45, source_url: `${base}/cmpny/pblntfCmpnySearch?pmn=36`}});
+  });
+  await page.route('**/api/research/reits/697/reports?page=1', route => route.fulfill({json: {
+    records: [{listYear: '2026', endMt: '09', psacntNo: '17기', quNo: '1분기'}], total: 34,
+    source_url: `${base}/invtReprt/pblntfInvtReprtSearch?pmn=38&no=697`,
+  }}));
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('tab', {name: '공시사항', exact: true}).click();
+  const tab = page.getByRole('tabpanel', {name: '공시사항'});
+  await tab.getByRole('button', {name: '케이비용인아산리테일', exact: true}).click();
+  await expect(tab.getByRole('row', {name: /주주총회 결의내용/})).toBeVisible();
+  const filters = tab.getByRole('group', {name: '공시 유형'});
+  await filters.getByRole('button', {name: '이사회'}).click();
+  await expect(tab.getByRole('link', {name: /이사회의사록 6차 원문/})).toHaveAttribute('href', board.notice_url);
+  await tab.getByRole('button', {name: '다음'}).click();
+  await expect(tab.getByRole('row', {name: /2025-03-17/})).toBeVisible();
+  await filters.getByRole('button', {name: '주주총회'}).click();
+  await expect(tab.getByRole('row', {name: /2026-09-10/})).toBeVisible();
+  await expect(tab.getByRole('row', {name: /이사회의사록/})).toHaveCount(0);
+  await filters.getByRole('button', {name: '투자보고서'}).click();
+  await expect(tab.getByRole('table', {name: '리츠 투자보고서 목록'})).toContainText('17기');
+});
 test('real financial sample has source PDF links and does not appear for another REIT',async({page})=>{
  await page.goto('http://127.0.0.1:3000/');
  await page.getByRole('navigation').getByRole('button',{name:'리츠 정보'}).click();
