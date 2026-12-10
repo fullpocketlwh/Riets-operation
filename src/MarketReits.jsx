@@ -2,11 +2,13 @@ import React, {useEffect, useRef, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
 import AmcDashboard from './AmcDashboard.jsx';
-import {balanceAmount} from './amcPortfolio.js';
+import OfficialReitFinancials, {quarterBalance} from './OfficialReitFinancials.jsx';
+import {officialReitUrl} from './domain.js';
 
 const apiDoc = 'https://www.data.go.kr/data/15139797/openapi.do';
 const tabs = [
   {id: 'companies', label: '리츠 목록', operation: 'getReitsCmpnyList'},
+  {id: 'financials', label: '재무'},
   {id: 'assets', label: '투자대상', operation: 'getReitsInvtTrgtList'},
   {id: 'disclosures', label: '공시사항', operation: 'getReitsPblntfList'},
   {id: 'offerings', label: '공모현황', operation: 'getReitsPssrpList'},
@@ -61,19 +63,15 @@ function CompanyDetails({record, financials}) {
 
   const projectReport = (detail?.prjctReitsAt ?? record.prjctReitsAt) === 'Y'
     && (detail?.bsnsReprtAt ?? record.bsnsReprtAt) === 'Y';
-  const reportType = (detail?.bsnsReprtAt ?? record.bsnsReprtAt) === 'Y' ? 'Y' : 'N';
-  const source = `https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearchTab?pmn=31&no=${record.reitsNo}&type=${reportType}`;
+  const source = officialReitUrl({reitsNo: record.reitsNo, businessReport: (detail?.bsnsReprtAt ?? record.bsnsReprtAt) === 'Y'});
   function companyValue(key) {
     if (key === 'ratio' && projectReport) return null;
     if (!detail) return record[key];
     if (hasValue(detail[key])) return detail[key];
     return companyFallbackFields.has(key) ? record[key] : null;
   }
-  const quarterRecord = financials?.records[record.reitsNo];
-  const quarterBalance = quarterRecord?.asof && financials.start <= quarterRecord.asof && quarterRecord.asof <= financials.end
-    ? [quarterRecord.assetsSum, quarterRecord.debtSum, quarterRecord.caplSum] : null;
-  const hasQuarterBalance = quarterBalance?.some(value => balanceAmount(value) !== null);
-  const hasFinancial = detail && financialFields.some(([key]) => hasValue(detail[key]));
+  const hasSupplement = !quarterBalance(record, financials)
+    && detail && financialFields.some(([key]) => hasValue(detail[key]));
 
   return (
     <section className="market-company" aria-label="선택한 리츠 기본정보">
@@ -95,19 +93,15 @@ function CompanyDetails({record, financials}) {
         {companyFields.map(([key, label]) => (
           <div key={key}><dt>{label}</dt><dd>{format(companyValue(key))}</dd></div>
         ))}
-        {hasQuarterBalance && financialFields.slice(0, 3).map(([key, label], index) => (
-          <div key={key}><dt>{label}</dt><dd>{balanceAmount(quarterBalance[index])?.toLocaleString('ko-KR') ?? '—'}</dd></div>
-        ))}
-        {!hasQuarterBalance && hasFinancial && financialFields.map(([key, label]) => (
+      </dl>
+      {hasSupplement && <details className="market-financial-reference">
+        <summary>리츠 기본정보의 참고 재무</summary>
+        <p className="market-detail-note">이 수치의 정확한 재무 기준일은 확인되지 않았습니다.{detail.baseYear && ` 공시 조회 기준 연도 ${detail.baseYear}년.`}</p>
+        <dl>{financialFields.map(([key, label]) => (
           <div key={key}><dt>{label}</dt><dd>{format(detail[key]).replace(/^-?\d+$/, digits =>
             digits.replace(/\B(?=(\d{3})+(?!\d))/g, ','))}</dd></div>
-        ))}
-      </dl>
-      {hasQuarterBalance && <small>재무 기준일 {quarterRecord.asof} · 최근 종료 분기</small>}
-      {financials && !hasQuarterBalance && <p className="market-detail-note">{financials.end}에 끝난 분기의 재무 수치는 확인되지 않았습니다.{hasFinancial && ' 상세정보에 공개된 최근 수치를 표시합니다.'}</p>}
-      {detail && !hasQuarterBalance && !hasFinancial && <p className="market-detail-note">공식 상세정보에서 재무 수치를 제공하지 않았습니다.</p>}
-      {!hasQuarterBalance && hasFinancial && detail.baseYear && <small>재무 기준 {[detail.baseYear + '년',
-        detail.psacntNo && `${detail.psacntNo}기`, detail.quNo && `${detail.quNo}분기`].filter(Boolean).join(' · ')}</small>}
+        ))}</dl>
+      </details>}
     </section>
   );
 }
@@ -218,17 +212,19 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
               ))}
             </select>
           </label>
-          <a className="text-button" href={apiDoc} target="_blank" rel="noreferrer">
+          {operation && <><a className="text-button" href={apiDoc} target="_blank" rel="noreferrer">
             공식 Open API 명세 <ExternalLink size={13}/>
           </a>
-          <span className="market-endpoint">/{operation} · 명세상 일일 트래픽 1,000건</span>
+          <span className="market-endpoint">/{operation} · 명세상 일일 트래픽 1,000건</span></>}
         </div>
-        {id === 'companies'
-          ? <>{record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
-            {listing && <CatalogListing listing={listing} onSelect={row => setSelected(String(row.reitsNo))}/>}</>
-          : record
-            ? <DetailResults key={`${selected}:${id}`} reitNumber={selected} kind={id}/>
-            : <p className="market-message">위에서 리츠를 선택하세요.</p>}
+        {(id === 'companies' || id === 'financials') && record &&
+          <OfficialReitFinancials record={record} financials={financials}/>}
+        {id === 'companies' && record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
+        {(id === 'companies' || (id === 'financials' && !record)) && listing &&
+          <CatalogListing listing={listing} onSelect={row => setSelected(String(row.reitsNo))}/>}
+        {columns[id] && (record
+          ? <DetailResults key={`${selected}:${id}`} reitNumber={selected} kind={id}/>
+          : <p className="market-message">위에서 리츠를 선택하세요.</p>)}
         </>}
       </div>
     </section>

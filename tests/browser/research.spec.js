@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
 // Uses the actual backend report, not synthetic source records.
 test('official source results are served and no unsupported financial data is presented',async({page})=>{
  await page.goto('http://127.0.0.1:3000/');
@@ -36,4 +37,33 @@ test('real financial sample has source PDF links and does not appear for another
  await expect(page.locator('.live-report tbody tr')).toHaveCount(7);
  const href=await page.getByRole('link',{name:'원본 PDF',exact:true}).getAttribute('href');const response=await page.request.get('http://127.0.0.1:3000'+href);expect(response.status()).toBe(200);expect(response.headers()['content-type']).toBe('application/pdf');expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
  await page.locator('.reit-selector').getByRole('button',{name:'계룡케이비고양제7호'}).click();await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toHaveCount(0);
+});
+
+test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 이전 수치를 지운다', async ({page}) => {
+  const readEvidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
+  const catalog = readEvidence('public-catalog');
+  const financials = readEvidence('quarterly-financials');
+  // Reproduce a lookup failure using an official REIT ID, with no simulated financial amounts.
+  financials.records[1193] = {queryFailed: true};
+  await page.route('**/api/research/status', route => route.fulfill({json: {
+    public_catalog: catalog, quarterly_financials: financials,
+  }}));
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('tab', {name: '재무', exact: true}).click();
+  const picker = page.getByRole('combobox', {name: '조회할 리츠'});
+  await picker.selectOption('697');
+  const panel = page.getByRole('region', {name: '공식 분기 재무'});
+  await expect(panel).toContainText('재무 기준일 2026-09-30');
+  await expect(panel).toContainText('126,226,017,312');
+  await expect(panel).toContainText('95,205,401,720');
+  await expect(panel).toContainText('31,020,615,592');
+  await expect(panel.getByRole('link', {name: '리츠정보시스템 재무 출처'})).toHaveAttribute('href', /no=697&type=N$/);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+  await picker.selectOption('1193');
+  await expect(panel.getByRole('status')).toHaveText('공식 재무 조회에 실패했습니다.');
+  await expect(panel).not.toContainText('126,226,017,312');
+  await expect(panel.getByRole('link')).toHaveAttribute('href', /no=1193&type=N$/);
 });

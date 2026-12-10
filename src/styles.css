@@ -176,3 +176,15 @@
 .my-reit-results li div { display: grid; gap: 3px; flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
 .my-reit-results small { color: #4d6257; }
 .my-reit-source { margin-top: 7px; }
+
+.official-reit-financials { display: grid; gap: 10px; margin: 0 18px 14px; padding: clamp(12px, 2vw, 20px); border: 1px solid #dce7df; border-radius: 10px; background: #f3f8f4; }
+.official-reit-financials header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 7px 14px; }
+.official-reit-financials h4 { margin: 0 0 4px; font-size: 17px; color: #174d37; }
+.official-reit-financials p { margin: 0; color: #405b4c; font-size: 13px; overflow-wrap: anywhere; }
+.official-reit-financials time { font-weight: 700; }
+.official-reit-financials dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: 8px; margin: 0; }
+.official-reit-financials dl div { min-width: 0; padding: 10px 12px; border: 1px solid #dce7df; border-radius: 7px; background: white; }
+.official-reit-financials dt { color: #405b4c; font-size: 12px; }
+.official-reit-financials dd { margin: 4px 0 0; font-size: clamp(16px, 2vw, 22px); font-variant-numeric: tabular-nums; font-weight: 700; overflow-wrap: anywhere; }
+.market-financial-reference { padding: 10px 0; }
+.market-financial-reference summary { cursor: pointer; }
