@@ -283,7 +283,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={String(reit.reitsNo) === selected}
             onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}
         </div>}
-        {(id === 'companies' || id === 'financials') && record &&
+        {id === 'companies' && record &&
           <OfficialReitFinancials record={record} financials={financials}/>}
         {id === 'financials' && record && <>
           <ReitFinancialHistory key={record.reitsNo} record={record}/>

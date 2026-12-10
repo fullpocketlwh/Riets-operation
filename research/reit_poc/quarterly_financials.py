@@ -4,10 +4,12 @@ from datetime import date, datetime, timedelta
 from fcntl import LOCK_EX, LOCK_NB, flock
 from functools import lru_cache
 import json
+import re
 from threading import Lock
 import time
 from zoneinfo import ZoneInfo
 
+from .market_detail import market_detail
 from .probe import EVIDENCE, timestamp, write_json
 from .public_catalog import PUBLIC_CATALOG_PATH, collect as collect_public_catalog
 from .public_web import BASE, PublicWeb
@@ -17,6 +19,18 @@ SNAPSHOT_PATH = EVIDENCE / "quarterly-financials.json"
 COLLECTION_LOCK = EVIDENCE.parent / "data" / "quarterly-financials.lock"
 REPORTS_PAGE = BASE + "/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38"
 CHART = "/reits/prmpc/searchPrmpcOperTab01_02"
+INCOME_CHART = "/reits/prmpc/searchPrmpcOperTab01_03"
+BALANCE_FIELDS = ("assetsSum", "debtSum", "caplSum")
+INCOME_FIELDS = ("ernSum", "profitSum")
+FISCAL_PERIOD = re.compile(r"(?<!\d)(\d+)\s*기\s*([1-4]\s*분기|결산기)")
+REPORT_ACCOUNTS = {
+    "영업비용": "operatingCosts",
+    "영업외수익": "nonOperatingRevenue",
+    "영업외비용": "nonOperatingCosts",
+    "이자비용": "interestCosts",
+    "법인세비용차감전순이익(손실)": "pretaxIncome",
+    "당기순이익(손실)": "netIncome",
+}
 _query_lock = Lock()
 _client = PublicWeb()
 
@@ -38,6 +52,10 @@ def current_quarterly_snapshot():
 
 
 def balance_sheet_series(rows, start=date.min, end=date.max):
+    return _chart_series(rows, BALANCE_FIELDS, start, end)
+
+
+def _chart_series(rows, fields, start=date.min, end=date.max):
     if not isinstance(rows, list) or len(rows) > 6:
         raise ValueError("Unexpected financial series")
     periods = {}
@@ -49,14 +67,14 @@ def balance_sheet_series(rows, start=date.min, end=date.max):
         asof = date.fromisoformat(row["stacntRelmDe"])
         if not start <= asof <= end:
             continue
-        values = {field: row.get(field) for field in ("assetsSum", "debtSum", "caplSum")}
+        values = {field: row.get(field) for field in fields}
         if asof in periods and periods[asof] != values:
-            raise ValueError("Conflicting balance sheets for the same date")
+            raise ValueError("Conflicting financial figures for the same date")
         periods[asof] = values
     return [
         {"asof": asof.isoformat(), **{
             field: amount for field, amount in periods[asof].items()
-            if isinstance(amount, str) and amount.removeprefix("-").isascii() and amount.removeprefix("-").isdecimal()
+            if isinstance(amount, str) and re.fullmatch(r"-?[0-9]+", amount)
         }}
         for asof in sorted(periods)
     ]
@@ -68,8 +86,11 @@ def matching_balance_sheet(rows, start, end):
 
 
 @lru_cache(maxsize=512)
-def _financial_chart(reit_number, time_bucket):
-    return _client.query(CHART, {"reitsNo": str(reit_number)})["data"]
+def _financial_chart(reit_number, time_bucket, endpoint):
+    data = _client.query(endpoint, {"reitsNo": str(reit_number)}).get("data")
+    if not isinstance(data, list):
+        raise ValueError("Unexpected financial chart data")
+    return data
 
 
 def listed_reit(reit_number):
@@ -81,11 +102,116 @@ def listed_reit(reit_number):
     return record
 
 
+def _fiscal_key(text):
+    match = FISCAL_PERIOD.search(str(text).replace(r"\n", " ").replace("_", " "))
+    return (match[1], "".join(match[2].split())) if match else None
+
+
+def _issuer_name(text):
+    return re.sub(r"\s+|주식회사|㈜|\(주\)", "", str(text))
+
+
+def _link_notices(records, chart_rows, notices, issuer):
+    dates_by_period = {}
+    for row in chart_rows:
+        key = _fiscal_key(row.get("psacntQuNo"))
+        if key and row.get("stacntRelmDe") in records:
+            dates_by_period.setdefault(key, set()).add(row["stacntRelmDe"])
+
+    for notice in notices:
+        if _issuer_name(notice.get("cmpnyNm")) != issuer:
+            continue
+        title = str(notice.get("changeCn", "")).replace(r"\n", "\n").split("\n", 1)[0]
+        candidates = dates_by_period.get(_fiscal_key(title), set())
+        published = notice.get("pblntfDe")
+        try:
+            published = date.fromisoformat(str(published)).isoformat()
+        except ValueError:
+            continue
+        if len(candidates) != 1:
+            continue
+        asof = next(iter(candidates))
+        if asof <= published and notice.get("notice_url"):
+            filings = records[asof].setdefault("filings", [])
+            filings.append({"publishedAt": published, "noticeUrl": notice["notice_url"]})
+
+    for row in records.values():
+        if filings := row.get("filings"):
+            filings.sort(key=lambda filing: filing["publishedAt"], reverse=True)
+            row.update(filings[0])
+
+
+def _add_report_income(reit_number, records):
+    # Reuse the verified archived sample's two explicitly labelled three-month columns.
+    path = EVIDENCE / "retail-document.json"
+    if not path.exists():
+        return
+    sample = json.loads(path.read_text())
+    document = sample["document"]
+    if document["source_listing_company_number"] != str(reit_number):
+        return
+    statement = next((item for item in sample["structured"]["financial_statements"]
+                      if item["type"] == "income_statement"), None)
+    if not statement or statement["unit"] != "KRW":
+        return
+    dates = [value.replace(".", "-") for value in statement["date_context"]]
+    if len(dates) != 4 or dates[:2] != [document["period_start"], document["period_end"]]:
+        return
+    headers = statement["raw_headers"][-1]
+    if len(headers) != 5 or (headers[1], headers[3]) != ("최근3개월", "최근3개월"):
+        return
+    source_row = records.get(document["period_end"], {})
+    source_published = next((
+        item["publishedAt"] for item in source_row.get("filings", [])
+        if document["original_filename"].endswith(f'_{item["publishedAt"].replace("-", "")}.pdf')
+    ), None)
+    for offset, column in ((0, 1), (2, 3)):
+        start, end = dates[offset:offset + 2]
+        if end not in records:
+            continue
+        values = {}
+        for account in statement["accounts"]:
+            name = account["original_account"].split(maxsplit=1)[-1]
+            field = REPORT_ACCOUNTS.get(name)
+            if not field:
+                continue
+            cell = next((cell for cell in account["cells"] if cell["column_index"] == column), {})
+            value = cell.get("value")
+            if isinstance(value, str) and re.fullmatch(r"-?[0-9]+", value):
+                values[field] = value
+        if values:
+            records[end]["reportIncome"] = {
+                "values": values, "periodStart": start, "publishedAt": source_published,
+                "sourceUrl": document["source_page"], "page": statement["page"],
+            }
+
+
 def financial_history(reit_number):
-    listed_reit(reit_number)
-    with _query_lock:
-        rows = _financial_chart(reit_number, int(time.monotonic() // 3600))
-    return {"records": balance_sheet_series(rows)}
+    issuer = _issuer_name(listed_reit(reit_number)["reitsNm"])
+    bucket = int(time.monotonic() // 3600)
+    records, charts, failed = {}, [], []
+    for kind, endpoint, fields in (("balance", CHART, BALANCE_FIELDS), ("income", INCOME_CHART, INCOME_FIELDS)):
+        try:
+            with _query_lock:
+                rows = _financial_chart(reit_number, bucket, endpoint)
+            for row in _chart_series(rows, fields):
+                records.setdefault(row["asof"], {}).update(row)
+            charts.extend(rows)
+        except (FetchError, ValueError, TypeError):
+            failed.append(kind)
+    if len(failed) == 2:
+        raise ValueError("Official financial charts unavailable")
+    if records:
+        try:
+            notices = market_detail(reit_number, "disclosures", notice_type="investment-report")
+            _link_notices(records, charts, notices["records"], issuer)
+        except (FetchError, ValueError, TypeError):
+            failed.append("filings")
+        _add_report_income(reit_number, records)
+    return {
+        "records": [records[asof] for asof in sorted(records)],
+        "failed": failed, "unit": "KRW", "checkedAt": timestamp(),
+    }
 
 
 def quarterly_detail(reit_number):
@@ -96,7 +222,7 @@ def quarterly_detail(reit_number):
     if not record.get("queryFailed") and (record.get("asof") or record.get("chartChecked")):
         return {"end": end.isoformat(), "record": record}
     with _query_lock:
-        rows = _financial_chart(reit_number, int(time.monotonic() // 3600))
+        rows = _financial_chart(reit_number, int(time.monotonic() // 3600), CHART)
     result = matching_balance_sheet(rows, start, end)
     return {"end": end.isoformat(), "record": {**(result or {}), "chartChecked": True}}
 

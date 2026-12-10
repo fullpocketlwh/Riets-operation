@@ -112,12 +112,17 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   await page.route('**/api/research/status', route => route.fulfill({json: {
     public_catalog: catalog, quarterly_financials: financials, retail_sample: report,
   }}));
-  const previous = {asof: '2026-06-30'};
+  const previous = {asof: '2026-06-30', publishedAt: '2026-09-23'};
   for (const [account, field] of [['total_assets', 'assetsSum'], ['total_liabilities', 'debtSum'], ['total_equity', 'caplSum']]) {
     previous[field] = report.structured.financial_facts.find(fact => fact.standard_account === account).previous_value;
   }
   await page.route('**/api/research/reits/697/financial-history', route => route.fulfill({json: {
-    records: [previous, financials.records[697]],
+    records: [previous, {...financials.records[697], publishedAt: '2026-10-29',
+      noticeUrl: 'https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=106343',
+      ernSum: '2144496002', profitSum: '1424899971', reportIncome: {
+        values: {netIncome: '130347677', interestCosts: '1295908140'},
+        periodStart: '2026-07-01', publishedAt: '2026-10-29', page: 31, sourceUrl: report.document.source_page,
+      }}],
   }}));
   await page.route('**/api/research/reits/1193/financial-history', route => route.fulfill({status: 502, json: {}}));
   await page.goto('/');
@@ -125,16 +130,26 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   await page.getByRole('tab', {name: '재무', exact: true}).click();
   const picker = page.getByRole('combobox', {name: '조회할 리츠'});
   await page.getByRole('tabpanel', {name: '재무'}).getByRole('button', {name: '케이비용인아산리테일', exact: true}).click();
-  const panel = page.getByRole('region', {name: '공식 분기 재무'});
+  const panel = page.getByRole('region', {name: '월별 최근 재무'});
   await expect(panel).toContainText('재무 기준일 2026-09-30');
   await expect(panel).toContainText('126,226,017,312');
   await expect(panel).toContainText('95,205,401,720');
   await expect(panel).toContainText('31,020,615,592');
-  await expect(panel.getByRole('link', {name: '리츠정보시스템 재무 출처'})).toHaveAttribute('href', /no=697&type=N$/);
+  await expect(panel.getByRole('link', {name: '2026-10-29'})).toHaveAttribute('href', /no=106343$/);
   const history = page.getByRole('region', {name: '공시 재무 흐름'});
   await expect(history.getByRole('table').getByRole('row', {name: /2026-06-30/})).toContainText('127,757,150,472');
   await history.getByRole('button', {name: '부채총계'}).click();
   await expect(history.getByRole('listitem').first()).toContainText('964.91');
+  await history.getByLabel('조회 월').fill('2026-09');
+  await expect(panel).toContainText('재무 기준일 2026-06-30');
+  await expect(history.getByRole('table').getByRole('row', {name: /2026-09-30/})).toHaveCount(0);
+  await history.getByLabel('조회 월').fill('2026-10');
+  await history.getByRole('button', {name: '손익계산서'}).click();
+  const income = history.getByRole('table', {name: '기준일별 손익계산서 (원)'});
+  await expect(income.getByRole('row', {name: /2026-09-30/})).toContainText('130,347,677');
+  await expect(income.getByRole('row', {name: /2026-09-30/})).toContainText('1,295,908,140');
+  await history.getByRole('button', {name: '당기순이익'}).click();
+  await expect(history.getByRole('listitem').last()).toContainText('1.3');
   const structure = page.getByRole('region', {name: '투자보고서 재무구조'});
   await expect(structure.getByText('130,347,677원')).toBeVisible();
   await structure.getByText('세부 계정 보기').click();
@@ -155,9 +170,8 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
 
   await page.getByRole('searchbox', {name: '리츠명 검색'}).fill('1193');
   await picker.selectOption('1193');
-  await expect(panel.getByRole('status')).toHaveText('공식 재무 조회에 실패했습니다.');
-  await expect(panel).not.toContainText('126,226,017,312');
-  await expect(panel.getByRole('link')).toHaveAttribute('href', /no=1193&type=N$/);
+  await expect(panel).toHaveCount(0);
+  await expect(history.getByRole('link')).toHaveAttribute('href', /no=1193&type=N$/);
   await expect(history.getByRole('status')).toContainText('재무 시계열을 불러오지 못했습니다.');
   await expect(history.getByRole('table')).toHaveCount(0);
   await expect(structure.getByRole('table')).toHaveCount(0);

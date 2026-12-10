@@ -9,7 +9,7 @@ from .public_catalog import PUBLIC_CATALOG_PATH
 from .public_web import BASE, LISTS, PublicWeb
 
 COMPANY_DETAIL = "/reits/prmpc/searchPrmpcOperTab01_01"
-NOTICE_TYPES = {"board": "RT02100010", "shareholders": "RT02100017"}
+NOTICE_TYPES = {"board": "RT02100010", "shareholders": "RT02100017", "investment-report": "RT02100025"}
 COMPANY_FIELDS = (
     "reitsNm", "mberNm", "reitsTyNm", "invtTrgetNm", "cnfmAtNm", "confmDe", "fondDe",
     "lstDe", "pssrpNm", "cxfc", "telno", "addr", "ratio", "prjctReitsAt", "bsnsReprtAt",
@@ -28,7 +28,7 @@ LOOKUPS = {
     ),
     "disclosures": (
         "/reits/pblntf/cmpny/searchPblntfCmpny", "cmpnyNo",
-        ("pblntfNo", "matterCode", "matterNm", "pblntfDe", "progrsSttusNm", "changeCn", "pmUpdtAt"),
+        ("pblntfNo", "cmpnyNm", "matterCode", "matterNm", "pblntfDe", "progrsSttusNm", "changeCn", "pmUpdtAt"),
     ),
     "offerings": (
         "/invt/pssrp/searchPssrpPage01", "mberNo",

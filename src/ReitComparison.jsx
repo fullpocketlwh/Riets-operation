@@ -2,8 +2,9 @@ import React, {useEffect, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount, companySearchKey} from './amcPortfolio.js';
 import {quarterBalance} from './OfficialReitFinancials.jsx';
+import {FilingDate, HistoryMonth} from './ReitFinancialHistory.jsx';
+import {balanceFields, historyAmount, historyThroughMonth, incomeFields} from './reitHistory.js';
 
-const balanceFields = [['assetsSum', '자산총계'], ['debtSum', '부채총계'], ['caplSum', '자본총계']];
 const noticeViews = [['all', '전체 수시공시'], ['board', '이사회'], ['shareholders', '주주총회'], ['reports', '투자보고서']];
 const money = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
 const sectorName = reit => reit.invtTrgetNm?.trim() || '미분류';
@@ -22,10 +23,8 @@ function ComparisonTable({entries, rows}) {
   </div>;
 }
 
-function FinancialComparison({entries, financials, bySector, onDetails}) {
+function SectorFinancialComparison({entries, financials}) {
   const balances = entries.map(entry => {
-    if (!bySector) return {...entry, balance: quarterBalance(entry.reit, financials)};
-
     const complete = entry.reits.map(reit => quarterBalance(reit, financials)).filter(row =>
       row && balanceFields.every(([key]) => balanceAmount(row[key]) !== null));
     const balance = Object.fromEntries(balanceFields.map(([key]) => [key, complete.length
@@ -33,15 +32,56 @@ function FinancialComparison({entries, financials, bySector, onDetails}) {
     return {...entry, balance, covered: complete.length};
   });
   return <>
-    <p>{financials ? `비교 분기 ${financials.start} ~ ${financials.end}` : '분기 재무 자료 미확인'}
-      {bySector && ' · 세 총계가 모두 확인된 리츠만 합산했습니다.'}</p>
+    <p>{financials ? '비교 분기 ' + financials.start + ' ~ ' + financials.end : '분기 재무 자료 미확인'}
+      {' · 세 총계가 모두 확인된 리츠를 합산했습니다.'}</p>
     <ComparisonTable entries={balances} rows={[
-      bySector ? ['집계 리츠 / 전체 리츠', entry => `${entry.covered} / ${entry.reits.length}개`]
-        : ['재무 기준일', entry => entry.balance?.asof || '미확인'],
-      ...balanceFields.map(([key, name]) => [`${name} (억 원)`, entry => amountText(balanceAmount(entry.balance?.[key]))]),
-      ...(!bySector ? [['재무 원문·시계열', entry =>
-        <button className="text-button" type="button" onClick={() => onDetails(entry.reit, 'financials')}>재무 상세</button>]] : []),
+      ['집계 리츠 / 전체 리츠', entry => entry.covered + ' / ' + entry.reits.length + '개'],
+      ...balanceFields.map(([key, name]) => [name + ' (억 원)', entry => amountText(balanceAmount(entry.balance[key]))]),
     ]}/>
+  </>;
+}
+
+function ReitFinancialComparison({entries, onDetails}) {
+  const [month, setMonth] = useState('');
+  const [histories, setHistories] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+  const ids = entries.map(entry => entry.id).join(',');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    Promise.all(ids.split(',').map(async id => {
+      try {
+        const response = await fetch('/api/research/reits/' + id + '/financial-history', {signal: controller.signal});
+        if (!response.ok) throw new Error('Financial history unavailable');
+        const data = await response.json();
+        return [id, data.records];
+      } catch {
+        return [id, null];
+      }
+    })).then(values => {if (!controller.signal.aborted) setHistories(Object.fromEntries(values));});
+    return () => controller.abort();
+  }, [ids, attempt]);
+
+  const latest = entries.map(entry => ({...entry,
+    failed: histories?.[entry.id] === null,
+    financial: historyThroughMonth(histories?.[entry.id] ?? [], month).at(-1),
+  }));
+
+  return <>
+    <HistoryMonth month={month} onChange={setMonth}/>
+    <p>같은 월말을 기준으로 각 리츠의 최근 공시 자료를 비교합니다. 회사별 재무 기준일과 손익 대상 기간은 다를 수 있습니다.</p>
+    {histories === null ? <p role="status">선택한 리츠의 재무 자료를 불러오는 중입니다.</p> : <>
+      <ComparisonTable entries={latest} rows={[
+        ['재무 기준일', entry => entry.failed ? '조회 실패' : entry.financial?.asof ?? '확인 자료 없음'],
+        ['공시일', entry => <FilingDate row={entry.financial}/>],
+        ...[...balanceFields, ...incomeFields].map(([key, name]) => [name + ' (억 원)',
+          entry => amountText(balanceAmount(historyAmount(entry.financial, key)))]),
+        ['재무 원문·시계열', entry => <button className="text-button" type="button"
+          onClick={() => onDetails(entry.reit, 'financials')}>재무 상세</button>],
+      ]}/>
+      {latest.some(entry => entry.failed) && <button className="secondary" type="button"
+        onClick={() => {setHistories(null); setAttempt(attempt + 1);}}>다시 조회</button>}
+    </>}
   </>;
 }
 
@@ -168,6 +208,7 @@ export default function ReitComparison({records, financials, report, onDetails})
     {chosen.length < 2 ? <p>비교 대상을 2~3개 선택하세요.</p>
       : intent === 'notices' ? <NoticeComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>
         : intent === 'loans' ? <LoanComparison entries={chosen} report={report} onDetails={onDetails}/>
-          : <FinancialComparison entries={chosen} financials={financials} bySector={bySector} onDetails={onDetails}/>}
+          : bySector ? <SectorFinancialComparison entries={chosen} financials={financials}/>
+            : <ReitFinancialComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>}
   </section>;
 }

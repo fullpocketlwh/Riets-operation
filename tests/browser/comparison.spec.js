@@ -3,11 +3,18 @@ import {expect, test} from '@playwright/test';
 
 test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 수 있다', async ({page}) => {
   const evidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
+  const snapshot = evidence('quarterly-financials');
   await page.route('**/api/research/status', route => route.fulfill({json: {
     public_catalog: evidence('public-catalog'),
-    quarterly_financials: evidence('quarterly-financials'),
+    quarterly_financials: snapshot,
     retail_sample: evidence('retail-document'),
   }}));
+  await page.route('**/api/research/reits/*/financial-history', route => {
+    const retail = route.request().url().includes('/697/');
+    return route.fulfill({json: {records: [{...snapshot.records[retail ? 697 : 1193],
+      ...(retail ? {publishedAt: '2026-10-29', profitSum: '1424899971'} : {}),
+    }]}});
+  });
   await page.route('**/api/research/reits/*/disclosures?page=1&type=shareholders', route => {
     const retail = route.request().url().includes('/697/');
     return route.fulfill({json: {total: retail ? 45 : 0, records: retail
@@ -27,6 +34,12 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   await expect(second.locator('option[value="697"]')).toBeDisabled();
   await second.selectOption('1193');
   await expect(table.getByRole('row', {name: /자산총계/})).toContainText('1,262.26');
+
+  await expect(table.getByRole('row', {name: /영업이익/})).toContainText('14.25');
+  await tab.getByLabel('조회 월').fill('2026-09');
+  await expect(table.getByText('확인 자료 없음')).toHaveCount(2);
+  await tab.getByLabel('조회 월').fill('2026-10');
+  await expect(table.getByRole('row', {name: '공시일'})).toContainText('2026-10-29');
 
   const intent = tab.getByRole('combobox', {name: '비교 목적'});
   await intent.selectOption('notices');

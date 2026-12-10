@@ -32,6 +32,30 @@ class QuarterlyFinancialsTest(unittest.TestCase):
         self.assertNotIn('debtSum', series[0])
         self.assertEqual(series[2]['caplSum'], '-20')
 
+    def test_history_joins_a_filing_by_issuer_and_fiscal_period(self):
+        # Synthetic inputs isolate matching and ensure a date embedded in the title is ignored.
+        asof, missing = '2026-09-30', '2026-06-30'
+        balance = [
+            {'stacntRelmDe': missing, 'psacntQuNo': '16기 결산기', 'assetsSum': '50'},
+            {'stacntRelmDe': asof, 'psacntQuNo': r'\n17기 1분기', 'assetsSum': '40'},
+        ]
+        income = [{'stacntRelmDe': asof, 'psacntQuNo': '17기1분기', 'profitSum': '-8'}]
+        filing = {'cmpnyNm': '(주) 예시리츠', 'changeCn': '보고서_17기_1분기_20261022',
+                  'notice_url': 'https://reits.molit.go.kr/example', 'pblntfDe': '2026-10-29'}
+        notices = {'records': [
+            {**filing, 'cmpnyNm': '다른 리츠', 'pblntfDe': '2026-11-20'},
+            {**filing, 'changeCn': r'정정 사유\n16기 결산기'},
+            filing,
+        ]}
+        with (patch.object(quarterly_financials, 'listed_reit', return_value={'reitsNm': '주식회사 예시리츠'}),
+              patch.object(quarterly_financials, '_financial_chart', side_effect=[balance, income]),
+              patch.object(quarterly_financials, 'market_detail', return_value=notices)):
+            first, recent = quarterly_financials.financial_history(1)['records']
+        self.assertNotIn('publishedAt', first)
+        self.assertEqual(recent['publishedAt'], '2026-10-29')
+        self.assertEqual(recent['profitSum'], '-8')
+        self.assertEqual(recent['assetsSum'], '40')
+
     def test_full_catalog_includes_reits_without_report_listing_and_can_resume(self):
         with TemporaryDirectory() as directory:
             catalog = Path(directory) / 'catalog.json'
