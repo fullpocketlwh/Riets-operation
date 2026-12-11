@@ -44,6 +44,12 @@ test('AMC 비교에서 세 곳을 선택하고 중복 없이 분기 자산을 �
 
   await page.goto('/');
   await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  const overview = page.getByRole('region', {name: '전체 리츠 시장 대시보드'});
+  const market = page.getByRole('region', {name: '리츠 시장 조회'});
+  await expect(overview).toContainText('417 / 494');
+  expect((await overview.boundingBox()).y).toBeLessThan((await market.boundingBox()).y);
+  await overview.getByRole('button', {name: /리테일/}).click();
+  await expect(market.getByRole('combobox', {name: '대표 자산유형'})).toHaveValue('리테일');
   await page.getByRole('tab', {name: 'AMC 대시보드'}).click();
   await page.getByText('운용사 비교', {exact: true}).click();
   const comparison = page.getByRole('region', {name: '운용사 비교 결과'});
@@ -66,4 +72,12 @@ test('AMC 비교에서 세 곳을 선택하고 중복 없이 분기 자산을 �
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await third.selectOption('');
   await expect(comparison.getByRole('columnheader')).toHaveCount(3);
+  const directory = page.getByRole('region', {name: '운용사 목록 스크롤'});
+  await expect(directory.getByRole('button')).toHaveCount(91);
+  await expect(page.getByRole('navigation', {name: '운용사 목록 페이지'})).toHaveCount(0);
+  expect(await directory.evaluate(node => node.scrollHeight > node.clientHeight)).toBeTruthy();
+  const last = directory.getByRole('button').last();
+  await last.click();
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  expect(await directory.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
 });

@@ -46,3 +46,8 @@ export function buildAmcPortfolio(amcRecords, reitRecords, financials) {
   }
   return {portfolios, selfManaged, unmatched};
 }
+
+
+export function catalogAssetType(record) {
+  return record.invtTrgetNm?.trim() || '미분류';
+}

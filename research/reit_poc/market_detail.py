@@ -19,7 +19,7 @@ COMPANY_FIELDS = (
 LOOKUPS = {
     "reports": (
         LISTS["investment_reports"], "cmpnyNo",
-        ("listYear", "endMt", "psacntNo", "quNo", "updtSttusNm"),
+        ("listYear", "endMt", "psacntNo", "quNo", "updtSttusNm", "reprtNo"),
     ),
     "assets": (
         "/reits/pblntf/invtTrgt/searchInvtTrgtPage01", "estateInvtCmpnyNo",

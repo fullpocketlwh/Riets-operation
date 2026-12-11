@@ -32,25 +32,41 @@ test('official source results are served and no unsupported financial data is pr
 
 test('공식 투자보고서의 다음 페이지에서 이전 회기를 조회한다', async ({page}) => {
   const catalog = JSON.parse(readFileSync(new URL('../../research/evidence/public-catalog.json', import.meta.url)));
-  await page.route('**/api/research/status', route => route.fulfill({json: {public_catalog: catalog}}));
+  const report = JSON.parse(readFileSync(new URL('../../research/evidence/retail-document.json', import.meta.url)));
+  await page.route('**/api/research/status', route => route.fulfill({json: {
+    public_catalog: catalog, investment_reports: {697: report}, documents: [report.document],
+  }}));
   const sourceUrl = 'https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38&no=697';
   // The first record on each page was verified against the public report listing for REIT 697.
   await page.route('**/api/research/reits/697/reports?page=*', route => {
     const first = new URL(route.request().url()).searchParams.get('page') === '1';
-    const records = first ? [{listYear: '2026', endMt: '09', psacntNo: '17기', quNo: '1분기'}]
+    const records = first ? [{listYear: '2026', endMt: '09', psacntNo: '17기', quNo: '1분기', reprtNo: '25401'}]
       : [{listYear: '2024', endMt: '03', psacntNo: '12기', quNo: '1분기'}];
     return route.fulfill({json: {records, total: 34, source_url: sourceUrl}});
   });
+  await page.route('**/api/research/reits/1193/reports?page=1', route => route.fulfill({json: {
+    records: [], total: 0, source_url: sourceUrl.replace('697', '1193'),
+  }}));
   await page.goto('/');
   await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('tab', {name: '투자보고서', exact: true}).click();
   const tab = page.getByRole('tabpanel', {name: '투자보고서'});
-  await tab.getByRole('button', {name: '케이비용인아산리테일', exact: true}).click();
+  const search = tab.getByRole('searchbox', {name: '리츠명 검색'});
+  await search.fill('용인아산리테일');
+  await expect(tab.getByText('리츠 검색 결과 1개', {exact: true})).toBeVisible();
+  await expect(tab.getByRole('combobox', {name: '조회할 리츠'})).toHaveValue('697');
   await expect(tab.getByRole('row', {name: /17기/})).toBeVisible();
+  await tab.getByRole('button', {name: '보고서 요약 보기'}).click();
+  await expect(tab.getByRole('region', {name: '투자보고서 재무구조'})).toContainText('130,347,677');
+  await expect(tab.getByRole('link', {name: 'PDF 원문', exact: true})).toHaveAttribute('href', /45db713065.*\.pdf$/);
   await tab.getByRole('button', {name: '다음', exact: true}).click();
   await expect(tab.getByRole('row', {name: /12기/})).toBeVisible();
   await expect(tab.getByRole('row', {name: /17기/})).toHaveCount(0);
   await expect(tab.getByRole('link', {name: '리츠정보시스템 원문'})).toHaveAttribute('href', sourceUrl);
+  await expect(tab.getByRole('region', {name: '투자보고서 재무구조'})).toHaveCount(0);
+  await search.fill('1193');
+  await expect(tab.getByText(/투자보고서가 조회되지 않았습니다/)).toBeVisible();
+  await expect(tab.getByRole('table')).toHaveCount(0);
 });
 
 test('한 리츠의 이사회·주주총회·투자보고서 공시를 유형별로 볼 수 있다', async ({page}) => {

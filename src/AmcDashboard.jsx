@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Search} from 'lucide-react';
 import {balanceAmount, buildAmcPortfolio, companySearchKey} from './amcPortfolio.js';
 import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
@@ -14,7 +14,6 @@ const quarterInfo = financials => ({
 const numberFormat = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
 const amountLabel = amount => amount == null ? '—' : numberFormat.format(Number(amount) / 100_000_000);
 const snapshotFormat = new Intl.DateTimeFormat('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium'});
-const AMC_PAGE_SIZE = 6;
 const REIT_PAGE_SIZE = 8;
 function compareAmounts(a, b) {
   if (a === b) return 0;
@@ -96,7 +95,7 @@ function AmcComparison({portfolios, quarter, financials}) {
 export default function AmcDashboard({catalog, financials, onSelectReit, sync, onSync}) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('count');
-  const [amcPage, setAmcPage] = useState(1);
+  const directoryScroll = useRef(null);
   const [reitPage, setReitPage] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
   const amcs = catalog?.lists.find(listing => listing.kind === 'amc');
@@ -117,9 +116,6 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
   const quarter = financials && `${financials.end.slice(0, 4)}년 ${Number(financials.end.slice(5, 7)) / 3}분기`;
   const rows = portfolios.filter(row => companySearchKey(row.mberNm).includes(companySearchKey(query)))
     .sort((a, b) => amcSort[sort](a, b) || a.mberNm.localeCompare(b.mberNm, 'ko'));
-  const amcPages = Math.max(1, Math.ceil(rows.length / AMC_PAGE_SIZE));
-  const currentAmcPage = Math.min(amcPage, amcPages);
-  const visibleAmcs = rows.slice((currentAmcPage - 1) * AMC_PAGE_SIZE, currentAmcPage * AMC_PAGE_SIZE);
   const selected = rows.find(row => row.mberNo === selectedId) || rows[0];
   const portfolioRows = selected?.reits.slice().sort((a, b) =>
     compareAmounts(a.assets, b.assets) || a.reitsNm.localeCompare(b.reitsNm, 'ko'));
@@ -149,13 +145,13 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
           <div className="amc-directory-header">
             <h4 id="amc-directory-title">운용사 목록</h4>
             <label className="amc-search"><Search size={16} aria-hidden="true"/><input aria-label="AMC 검색" type="search" placeholder="운용사명 검색" value={query} onChange={event => {
-              setAmcPage(1);
+              directoryScroll.current?.scrollTo(0, 0);
               setReitPage(1);
               setQuery(event.target.value);
             }}/></label>
             <div className="amc-directory-sort">
               <span role="status">{rows.length}곳</span>
-              <select aria-label="운용사 정렬" value={sort} onChange={event => {setSort(event.target.value); setAmcPage(1);}}>
+              <select aria-label="운용사 정렬" value={sort} onChange={event => {setSort(event.target.value); directoryScroll.current?.scrollTo(0, 0);}}>
                 <option value="count">운용 리츠 많은 순</option>
                 <option value="assets">확인 자산 합계순</option>
                 <option value="name">가나다순</option>
@@ -164,21 +160,18 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
             <ExcelDownload name="AMC-운용사-목록" label="운용사 목록 엑셀 다운로드" disabled={!rows.length}
               sheets={() => [{title: '운용사 목록', headers: amcHeaders, rows: rows.map(amcValues)}, quarterInfo(financials)]}/>
           </div>
-          {selected && <label className="amc-compact-picker"><span>운용사 선택</span>
-            <select value={String(selected.mberNo)} onChange={event => selectAmc(rows.find(row => String(row.mberNo) === event.target.value))}>
-              {rows.map(row => <option key={row.mberNo} value={row.mberNo}>{row.mberNm} · {row.reits.length}개</option>)}
-            </select>
-          </label>}
-          <div className="amc-full-picker"><ul className="amc-list">{visibleAmcs.map(row => (
-            <li key={row.mberNo}>
-              <button type="button" aria-pressed={row === selected} aria-controls="amc-portfolio" onClick={() => selectAmc(row)}>
-                <strong>{row.mberNm}</strong><ChevronRight size={16} aria-hidden="true"/>
-                <span>리츠 {row.reits.length}개</span>
-                <span>{row.totalAssets === null ? '자산 미확인' : `${amountLabel(row.totalAssets)}억 원 · ${row.covered}개 확인`}</span>
-              </button>
-            </li>
-          ))}</ul>
-          <Pages label="운용사 목록 페이지" page={currentAmcPage} total={amcPages} onChange={setAmcPage}/></div>
+          {rows.length > 0 && <div className="amc-directory-scroll" ref={directoryScroll}
+            tabIndex={0} role="region" aria-label="운용사 목록 스크롤">
+            <ul className="amc-list">{rows.map(row => (
+              <li key={row.mberNo}>
+                <button type="button" aria-pressed={row === selected} aria-controls="amc-portfolio" onClick={() => selectAmc(row)}>
+                  <strong>{row.mberNm}</strong><ChevronRight size={16} aria-hidden="true"/>
+                  <span>리츠 {row.reits.length}개</span>
+                  <span>{row.totalAssets === null ? '자산 미확인' : `${amountLabel(row.totalAssets)}억 원 · ${row.covered}개 확인`}</span>
+                </button>
+              </li>
+            ))}</ul>
+          </div>}
           {!rows.length && <p className="amc-empty">검색 조건에 맞는 운용사가 없습니다.</p>}
         </section>
         {selected && <section id="amc-portfolio" aria-labelledby="amc-portfolio-title">

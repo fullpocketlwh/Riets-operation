@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
+import MarketDashboard from './MarketDashboard.jsx';
 import AmcDashboard from './AmcDashboard.jsx';
 import ReitComparison from './ReitComparison.jsx';
 import ReportFinancialStructure from './ReportFinancialStructure.jsx';
@@ -122,12 +123,13 @@ function CompanyDetails({record, financials}) {
   );
 }
 
-function DetailResults({record, kind, noticeType}) {
+function DetailResults({record, kind, noticeType, investmentReport, documents}) {
   const {reitsNo: reitNumber, reitsNm} = record;
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(false);
   const [page, setPage] = useState(1);
+  const [showReport, setShowReport] = useState(false);
   const reports = kind === 'reports';
   const paginate = reports || kind === 'disclosures';
   useEffect(() => {
@@ -158,15 +160,19 @@ function DetailResults({record, kind, noticeType}) {
 
   const fields = columns[kind];
   const detailTitle = noticeType ? disclosureViews.find(([key]) => key === noticeType)[1] : detailTitles[kind];
+  const archived = investmentReport?.document;
+  const archivedOnPage = reports && archived?.report_number && result.records.some(row => String(row.reprtNo) === archived.report_number);
+  const pdfAvailable = archivedOnPage && documents?.some(document => document.sha256 === archived.sha256);
   const totalPages = paginate ? Math.max(1, Math.ceil(result.total / 10)) : 1;
   function changePage(value) {
     setResult(null);
+    setShowReport(false);
     setPage(value);
   }
   return (
     <>
       <div className="market-result-info">
-        <span role="status">{paginate ? `${page}페이지` : '첫 페이지'} {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
+        <span role="status">{reports ? '공식 투자보고서 ' : ''}{paginate ? `${page}페이지` : '첫 페이지'} {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
         <ExcelDownload name={detailTitle + '-' + reitNumber + '-' + page + '페이지'} disabled={!result.records.length}
           label={paginate ? '이 페이지 엑셀 다운로드' : '엑셀 다운로드'} sheets={() => [{
             title: detailTitle, headers: fields.map(([, label]) => label),
@@ -181,9 +187,11 @@ function DetailResults({record, kind, noticeType}) {
         </a>
       </div>
       {result.records.length === 0
-        ? <p className="market-message">선택한 리츠의 공식 조회 결과가 0건입니다.</p>
+        ? <p className="market-message">{reports ? '리츠정보시스템에서 이 리츠의 투자보고서가 조회되지 않았습니다. (0건)'
+          : '선택한 리츠의 공식 조회 결과가 0건입니다.'}</p>
         : <div className="table-wrap"><table aria-label={kind === 'disclosures' ? '리츠 수시공시 목록' : reports ? '리츠 투자보고서 목록' : undefined}>
-          <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}</tr></thead>
+          <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}
+            {reports && <th scope="col">보고서 보기</th>}</tr></thead>
           <tbody>{result.records.map((row, index) => (
             <tr key={index}>{fields.map(([key]) => (
               <td key={key} className={['changeCn', 'bsnsPlan', 'adres'].includes(key) ? 'public-content' : undefined}>
@@ -191,9 +199,22 @@ function DetailResults({record, kind, noticeType}) {
                   aria-label={`${row.pblntfDe || ''} ${row.matterNm || '공시'} 원문`}>공시 원문 <ExternalLink size={12}/></a>
                   : key === 'matterCode' ? disclosureCategory(row[key]) : format(row[key])}
               </td>
-            ))}</tr>
+            ))}
+              {reports && <td>{archivedOnPage && String(row.reprtNo) === archived.report_number ? <div className="table-export">
+                <button type="button" className="secondary small-button" aria-expanded={showReport}
+                  onClick={() => setShowReport(value => !value)}>{showReport ? '요약 닫기' : '보고서 요약 보기'}</button>
+                {pdfAvailable && <a className="text-button" href={'/api/research/documents/' + archived.sha256 + '.pdf'}
+                  target="_blank" rel="noreferrer">PDF 원문 <ExternalLink size={12}/></a>}
+              </div> : <a className="text-button" href={result.source_url} target="_blank" rel="noreferrer">
+                공식 목록에서 원문 찾기 <ExternalLink size={12}/>
+              </a>}</td>}
+            </tr>
           ))}</tbody>
         </table></div>}
+      {reports && result.records.length > 0 && <p className="market-message">
+        확보한 PDF는 요약과 원문을 열 수 있습니다. 다른 보고서는 공식 목록에서 연도와 회기로 찾을 수 있습니다.
+      </p>}
+      {showReport && archivedOnPage && <ReportFinancialStructure record={record} sample={investmentReport} documents={documents}/>}
       {paginate && totalPages > 1 && <nav className="catalog-pagination" aria-label={reports ? '투자보고서 목록 페이지' : '수시공시 목록 페이지'}>
         <button type="button" className="secondary" disabled={page === 1} onClick={() => changePage(page - 1)}>이전</button>
         <span>{page} / {totalPages}</span>
@@ -203,7 +224,7 @@ function DetailResults({record, kind, noticeType}) {
   );
 }
 
-function ReitDisclosures({record}) {
+function ReitDisclosures({record, investmentReport, documents}) {
   const [view, setView] = useState('all');
   return <>
     <div className="market-financial-quick" role="group" aria-label="공시 유형">
@@ -212,27 +233,32 @@ function ReitDisclosures({record}) {
     </div>
     {view === 'reports' && <p className="market-message">투자보고서는 공시일 대신 공식 목록의 회기·분기를 표시합니다.</p>}
     <DetailResults key={view} record={record} kind={view === 'reports' ? 'reports' : 'disclosures'}
+      investmentReport={investmentReport} documents={documents}
       noticeType={view === 'board' || view === 'shareholders' ? view : undefined}/>
   </>;
 }
 
 export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
   const [active, setActive] = useState(0);
+  const [assetFilter, setAssetFilter] = useState('');
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
   const companyTab = useRef(null);
   const basicHeading = useRef(null);
   const listing = catalog?.lists.find(item => item.kind === 'reits');
+  const amcs = catalog?.lists.find(item => item.kind === 'amc');
   const records = listing?.records || [];
   const choices = [...new Map([...records, ...(catalog?.examples || [])]
     .map(row => [String(row.reitsNo), row])).values()];
-  const record = choices.find(row => String(row.reitsNo) === selected);
   const {id} = tabs[active];
   const searchable = ['financials', 'reports', 'disclosures'].includes(id);
   const search = companySearchKey(financialSearch);
   const filtered = searchable && search
     ? choices.filter(row => companySearchKey(row.reitsNm).includes(search) || String(row.reitsNo) === search)
     : choices;
+  const selectFrom = id === 'reports' && search ? filtered : choices;
+  const automaticReport = id === 'reports' && search && filtered.length === 1 ? filtered[0] : undefined;
+  const record = selectFrom.find(row => String(row.reitsNo) === selected) ?? automaticReport;
   const options = record && !filtered.includes(record) ? [record, ...filtered] : filtered;
   const quickReits = managed.filter(reit => choices.some(choice => choice.reitsNo === reit.reitsNo));
 
@@ -254,6 +280,9 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
   }
 
   return (
+    <>
+    <MarketDashboard listing={listing} amcs={amcs} financials={financials} assetFilter={assetFilter}
+      onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}/>
     <section className="panel actual-data-panel market-reits" aria-labelledby="market-reits-title">
       <div className="section-heading">
         <div><h2 id="market-reits-title">리츠 시장 조회</h2>
@@ -279,7 +308,8 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
               document.getElementById(`market-tab-${target}`)?.focus();
             }}/> : <>
         {id === 'companies' && listing &&
-          <CatalogListing listing={listing} financials={financials} dartAssets={dartAssets} onDartSync={onDartSync} onSelect={row => {
+          <CatalogListing listing={listing} financials={financials} dartAssets={dartAssets} onDartSync={onDartSync}
+          assetFilter={assetFilter} onAssetFilter={setAssetFilter} onSelect={row => {
             setSelected(String(row.reitsNo));
             basicHeading.current?.focus();
           }}/>}
@@ -287,10 +317,13 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         <div className="market-controls">
           {searchable && <label>리츠명 검색
             <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
-              onChange={event => setFinancialSearch(event.target.value)}/>
+              onChange={event => {
+                setFinancialSearch(event.target.value);
+                if (id === 'reports') setSelected('');
+              }}/>
           </label>}
           <label>조회할 리츠
-            <select value={selected} onChange={event => setSelected(event.target.value)}>
+            <select value={record?.reitsNo ?? ''} onChange={event => setSelected(event.target.value)}>
               <option value="">리츠 선택</option>
               {options.map(row => (
                 <option key={row.reitsNo} value={row.reitsNo}>{row.reitsNm}</option>
@@ -299,10 +332,10 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           </label>
 
         </div>
-        {searchable && search && <p className="market-message" role="status">검색 결과 {filtered.length}개</p>}
+        {searchable && search && <p className="market-message" role="status">리츠 검색 결과 {filtered.length}개</p>}
         {searchable && quickReits.length > 0 && <div className="market-financial-quick">
           <span>MY REITs</span>
-          {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={String(reit.reitsNo) === selected}
+          {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={reit.reitsNo === record?.reitsNo}
             onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}
         </div>}
         {id === 'companies' && (record ? <>
@@ -315,11 +348,14 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         </>}
         {columns[id] && (record
           ? id === 'disclosures'
-            ? <ReitDisclosures key={selected} record={record}/>
-            : <DetailResults key={`${selected}:${id}`} record={record} kind={id}/>
-          : <p className="market-message">위에서 리츠를 선택하세요.</p>)}
+            ? <ReitDisclosures key={record.reitsNo} record={record} investmentReport={investmentReports?.[record.reitsNo]} documents={documents}/>
+            : <DetailResults key={record.reitsNo + ':' + id} record={record} kind={id}
+              investmentReport={investmentReports?.[record.reitsNo]} documents={documents}/>
+          : <p className="market-message">{id === 'reports' && search && !filtered.length
+            ? '검색어와 일치하는 리츠가 없습니다.' : '위에서 리츠를 선택하세요.'}</p>)}
         </>}
       </div>
     </section>
+    </>
   );
 }

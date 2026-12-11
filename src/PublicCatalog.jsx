@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
-import {balanceAmount, companySearchKey} from './amcPortfolio.js';
+import {balanceAmount, catalogAssetType, companySearchKey} from './amcPortfolio.js';
 import {quarterBalance} from './OfficialReitFinancials.jsx';
 import {officialReitUrl} from './domain.js';
 
@@ -22,7 +22,6 @@ const assetRanges = [
   ['1,000억 ~ 5,000억 원 미만', 5_000n], ['5,000억 ~ 1조 원 미만', 10_000n],
   ['1조 원 이상', null],
 ];
-const assetType = record => record.invtTrgetNm?.trim() || '미분류';
 const approvalLabel = key => /^\d{4}$/.test(key) ? key + '년' : key;
 const sortOptions = [['', '공식 목록순'], ['desc', '자산총계 높은 순'], ['asc', '자산총계 낮은 순']];
 
@@ -42,7 +41,7 @@ function catalogReit(record, financials, dartRecord) {
   const assetsSourceUrl = hasOfficialAssets ? officialReitUrl({reitsNo: record.reitsNo, businessReport: record.bsnsReprtAt === 'Y'})
     : useDart ? dartRecord.sourceUrl : null;
   const year = /^\d{4}(?=-\d{2}-\d{2}$)/.exec(record.confmDe ?? '')?.[0];
-  return {...record, invtTrgetNm: assetType(record), mberNm: record.mberNm?.trim() || '미확인',
+  return {...record, invtTrgetNm: catalogAssetType(record), mberNm: record.mberNm?.trim() || '미확인',
     approval: record.cnfmAtNm === '인가' ? year || '인가연도 미확인' : record.cnfmAtNm || '인가 구분 미확인',
     assets, assetsAsOf, assetsSource, assetsSourceUrl, assetRange: assetRange(assets)};
 }
@@ -82,19 +81,16 @@ function DartAssetStatus({data, count, onSync}) {
   </div>;
 }
 
-export function CatalogListing({listing, financials, dartAssets, onDartSync, onSelect}) {
-  const [filters, setFilters] = useState(emptyFilters);
+export function CatalogListing({listing, financials, dartAssets, onDartSync, onSelect, assetFilter, onAssetFilter}) {
+  const [localFilters, setFilters] = useState(emptyFilters);
+  const filters = {...localFilters, invtTrgetNm: assetFilter ?? localFilters.invtTrgetNm};
   const [page, setPage] = useState(1);
   const isReit = listing.kind === 'reits';
   const fields = columns[listing.kind];
   const dartRecords = dartAssets?.start === financials?.start && dartAssets?.end === financials?.end ? dartAssets?.records : undefined;
   const reits = isReit ? listing.records.map(record => catalogReit(record, financials, dartRecords?.[record.reitsNo])) : [];
-  const counts = new Map();
-  for (const {invtTrgetNm} of reits) counts.set(invtTrgetNm, (counts.get(invtTrgetNm) || 0) + 1);
-
-  const assetTypes = [...counts.keys()].sort((a, b) => a.localeCompare(b, 'ko'));
-  const distribution = [...counts].sort(([nameA, countA], [nameB, countB]) =>
-    countB - countA || nameA.localeCompare(nameB, 'ko'));
+  useEffect(() => setPage(1), [assetFilter]);
+  const assetTypes = [...new Set(reits.map(row => row.invtTrgetNm))].sort((a, b) => a.localeCompare(b, 'ko'));
   const years = [...new Set(reits.map(row => row.approval))].sort((a, b) =>
     Number(/^\d{4}$/.test(b)) - Number(/^\d{4}$/.test(a)) || b.localeCompare(a, 'ko'));
   const amcs = [...new Set(reits.map(row => row.mberNm))].sort((a, b) => a.localeCompare(b, 'ko'));
@@ -111,7 +107,8 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
   if (isReit && filters.sort) rows.sort((a, b) => compareAssets(a.assets, b.assets, filters.sort));
 
   function changeFilter(key, value) {
-    setFilters(current => ({...current, [key]: value}));
+    if (key === 'invtTrgetNm' && onAssetFilter) onAssetFilter(value);
+    else setFilters(current => ({...current, [key]: value}));
     setPage(1);
   }
 
@@ -159,28 +156,11 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
           {dartAssets && <DartAssetStatus data={dartAssets} count={dartCoverage} onSync={onDartSync}/>}
         </div>
       )}
-      {isReit && listing.complete && (
-        <section className="market-summary" aria-label="전체 리츠 요약">
-          <h4>전체 리츠 요약 <strong>{listing.records.length.toLocaleString('ko-KR')}개</strong></h4>
-          <p>공식 개발·운영 리츠 목록 · 대표 자산유형별 집계</p>
-          <ul>{distribution.map(([name, count]) => (
-            <li key={name}>
-              <button type="button" aria-pressed={filters.invtTrgetNm === name} onClick={() => changeFilter('invtTrgetNm', filters.invtTrgetNm === name ? '' : name)}>
-                <span>{name}</span>
-                <strong>{count.toLocaleString('ko-KR')}개</strong>
-                <span className="market-summary-bar" aria-hidden="true">
-                  <span style={{width: `${count / distribution[0][1] * 100}%`}}/>
-                </span>
-              </button>
-            </li>
-          ))}</ul>
-        </section>
-      )}
       <div className="catalog-filters">
         {isReit && <>
           <span role="status">{listing.records.length.toLocaleString('ko-KR')}건 중 {rows.length.toLocaleString('ko-KR')}건</span>
           {Object.values(filters).some(Boolean) && <button type="button" className="secondary"
-            onClick={() => {setFilters(emptyFilters); setPage(1);}}>초기화</button>}
+            onClick={() => {setFilters(emptyFilters); onAssetFilter?.(''); setPage(1);}}>초기화</button>}
         </>}
         <ExcelDownload name={isReit ? '리츠-목록' : 'AMC-목록'} disabled={!rows.length}
           label={isReit ? '검색 결과 엑셀 다운로드' : '엑셀 다운로드'} sheets={() => [{
