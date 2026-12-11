@@ -1,0 +1,692 @@
+FAIL 19 src/MarketReits.jsx:107 dash "—" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on a.brand "RE:IT•" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button.nav "공시 데이터" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button.nav "운용 업무" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.73:1 against what is behind it on button.primary "업무 등록" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.73:1 against what is behind it on button.text-button "전체 정보 보기" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.73:1 against what is behind it on button.reit-card "위탁관리리츠계룡케이비고양제7호주식" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.73:1 against what is behind it on button.reit-card "위탁관리리츠힐스테이트호매실뉴스테이" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.73:1 against what is behind it on button.reit-card "위탁관리리츠케이비용인아산리테일주식" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button.text-button "전체 보기" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button.selected "미완료 업무 0" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button.text-button "업무 등록하기" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button "리츠 정보 확인" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.84:1 against what is behind it on button "반복 업무 등록" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.70:1 against what is behind it on button "알림 설정하기" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 26a http://127.0.0.1:5173/:1 [1440px] focus ring 1.73:1 against what is behind it on button "내 데이터 백업" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+FAIL 27 src/styles.css:6 motion present, no prefers-reduced-motion block | fix: Add a prefers-reduced-motion fallback
+FAIL 39a src/styles.css:6 disabled via opacity alone on button:disabled | fix: Three disabled channels: fill, ink and cursor, plus the disabled attribute
+FAIL 39a src/styles.css:240 disabled via opacity alone on .excel-action button:disabled | fix: Three disabled channels: fill, ink and cursor, plus the disabled attribute
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 3.61:1 against the pixels behind < 4.5:1 on button.nav "공시 데이터" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 2.68:1 against the pixels behind < 4.5:1 on small "이 브라우저에만 저장됩니다" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 2.84:1 against the pixels behind < 4.5:1 on span.date-label "2026년 12월 12일 토" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 3.17:1 against the pixels behind < 4.5:1 on div.eyebrow "REIT OPERATIONS PLATFORM" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 2.85:1 against the pixels behind < 4.5:1 on p "리츠의 현황부터 중요한 일정까지, 우리 팀의" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 3.49:1 against the pixels behind < 4.5:1 on span "관리 리츠" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 2.92:1 against the pixels behind < 4.5:1 on em "/ 3" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 3.64:1 against the pixels behind < 4.5:1 on button.text-button "전체 정보 보기" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 2.83:1 against the pixels behind < 4.5:1 on span.quiet-badge "위탁관리리츠" | fix: Raise the contrast to threshold
+FAIL 40 http://127.0.0.1:5173/:1 [1280px] contrast 2.50:1 against the pixels behind < 4.5:1 on p.legal-name "주식회사 계룡케이비고양제7호위탁관리부동산투자" | fix: Raise the contrast to threshold
+FAIL 48 src/styles.css:1 colour literal #9ac9b7 outside tokens (outline on button:focus-visible,a:focus-…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .sidebar) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #174c39 outside tokens (color on .brand) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e6eee9 outside tokens (background on .brand-mark) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #b9c57a outside tokens (color on .brand-dot) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #94a199 outside tokens (color on .workspace-label) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f7f9f7 outside tokens (background on .workspace-card) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9aa69f outside tokens (color on .workspace-card>svg) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #86958b outside tokens (color on .workspace-card small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .workspace-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e1e7e2 outside tokens (border on .workspace-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #3d6351 outside tokens (color on .workspace-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8d9b92 outside tokens (color on .nav-label) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7c8a82 outside tokens (color on .nav) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f4f7f5 outside tokens (background on .nav:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #eaf2ed outside tokens (background on .nav.active) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #205a41 outside tokens (color on .nav.active) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #5d7f6a outside tokens (color on .nav-count) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #d8e5db outside tokens (border on .nav-count) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #748077 outside tokens (color on .reit-nav button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #1b5944 outside tokens (color on .reit-nav button:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #639578 outside tokens (background on .dot.green) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7899b9 outside tokens (background on .dot.blue) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #c3a374 outside tokens (background on .dot.orange) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #aab4ac outside tokens (background on .dot.gray) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #587565 outside tokens (color on .pilot) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #95a197 outside tokens (color on .pilot small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #649d75 outside tokens (background on .live-dot) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #94a197 outside tokens (color on .profile small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8f9a93 outside tokens (color on .profile>svg) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e6ede6 outside tokens (background on .avatar) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #50705b outside tokens (color on .avatar) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #ffffffb8 outside tokens (background on .topbar) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8f9b93 outside tokens (color on .topbar>div:first-child) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #5b6c60 outside tokens (color on .topbar strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8f9b93 outside tokens (color on .date-label) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #849287 outside tokens (color on .icon-button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #eef3ef outside tokens (background on .icon-button:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #c98769 outside tokens (background on .icon-button i) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7b9183 outside tokens (color on .eyebrow) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #21392b outside tokens (color on h1) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8b978e outside tokens (color on .page-heading p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (color on .primary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #153c2910 outside tokens (box-shadow on .primary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #134a37 outside tokens (background on .primary:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #dde5df outside tokens (border on .secondary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #56725f outside tokens (color on .secondary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .summary-card) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7e8d82 outside tokens (color on .summary-card>div) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9bb09f outside tokens (color on .summary-card>div svg) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #284c34 outside tokens (color on .summary-card>strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8c9b8f outside tokens (color on .summary-card em) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9aa69d outside tokens (color on .summary-card small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #b4774a outside tokens (color on .summary-card.warning strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #929e94 outside tokens (color on .section-heading p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e7eee8 outside tokens (background on .count-pill) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #69816e outside tokens (color on .count-pill) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #6c8875 outside tokens (color on .text-button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #1b5944 outside tokens (color on .text-button:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .reit-card) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #233b2e0a outside tokens (box-shadow on .reit-card:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #edf3ec outside tokens (background on .building-icon.green) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #698d70 outside tokens (color on .building-icon.green) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #eef2f7 outside tokens (background on .building-icon.blue) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7898b4 outside tokens (color on .building-icon.blue) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f6f1e8 outside tokens (background on .building-icon.orange) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #b19d77 outside tokens (color on .building-icon.orange) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f7f8f6 outside tokens (background on .quiet-badge) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8b988c outside tokens (color on .quiet-badge) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a8b3a9 outside tokens (color on .reit-card-top>svg) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #3b503f outside tokens (color on .reit-card h3) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9da69f outside tokens (color on .legal-name) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #94a096 outside tokens (color on .reit-stats small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #49604e outside tokens (color on .reit-stats strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a0aaa2 outside tokens (color on .reit-stats em) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #edf0ed outside tokens (border-top on .reit-card-footer) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #91a094 outside tokens (color on .reit-card-footer) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .panel) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #789482 outside tokens (color on .tabs button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #316246 outside tokens (color on .tabs button.selected) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #427c55 outside tokens (border-bottom on .tabs button.selected) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #eff4ef outside tokens (background on .tabs b) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a7afa8 outside tokens (color on .tabs>span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f3f6f3 outside tokens (background on .empty-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #91a993 outside tokens (color on .empty-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #657b68 outside tokens (color on .empty h3) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9aa69c outside tokens (color on .empty p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e3e9e3 outside tokens (border on .tag) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #91a18e outside tokens (color on .tag) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e8ede7 outside tokens (border on .step) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8fa08d outside tokens (color on .step) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #5b705f outside tokens (color on .checklist-item strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #99a39b outside tokens (color on .checklist-item p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #6a8a71 outside tokens (color on .checklist-item button,.email…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f4f7f0 outside tokens (background on .email-note) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8a9b7b outside tokens (color on .email-note) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #738268 outside tokens (color on .email-note strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9ba692 outside tokens (color on .email-note p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e4eae4 outside tokens (border-top on footer) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a0aaa1 outside tokens (color on footer) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #86998b outside tokens (color on footer button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #edf3ed outside tokens (background on .info-banner) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #dfe9df outside tokens (border on .info-banner) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #68806b outside tokens (color on .info-banner) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #899c8b outside tokens (color on .info-banner span:not(.status…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #d0dfd0 outside tokens (border on .status-badge) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8a968a outside tokens (color on .reit-selector button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e5eee6 outside tokens (background on .reit-selector .selected) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #3f6748 outside tokens (color on .reit-selector .selected) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #95a095 outside tokens (color on .detail-title p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7e9181 outside tokens (color on .metric-card>span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a3aea5 outside tokens (color on .metric-card strong.no-data) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #98a49a outside tokens (color on .metric-card small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #5c8366 outside tokens (color on .metric-card button,.metric-c…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a0b09f outside tokens (color on .record>svg) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a3ada3 outside tokens (color on .record small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #65846b outside tokens (color on .record a) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9aa69c outside tokens (color on .task-tools>span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .search-box) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e0e7e1 outside tokens (border on .search-box) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #94a293 outside tokens (color on .search-box) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fafbf9 outside tokens (background on th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #95a092 outside tokens (color on th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f0f3ef outside tokens (border-bottom on td) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #84917f outside tokens (color on td) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #526b54 outside tokens (color on td strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a3ada0 outside tokens (color on td small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f0f4ec outside tokens (background on .pending) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #879570 outside tokens (color on .pending) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #eaf3ee outside tokens (background on .done) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #69967b outside tokens (color on .done) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fbefea outside tokens (background on .late) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #c0846c outside tokens (color on .late) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e4ebe1 outside tokens (border on .complete-button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #789773 outside tokens (color on .complete-button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #99a593 outside tokens (color on .weekday) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e8eee5 outside tokens (border-top on .calendar-day) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #edf1e9 outside tokens (border-right on .calendar-day) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #8c9a85 outside tokens (color on .calendar-day) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f2f7ee outside tokens (background on .calendar-day.today) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #48734e outside tokens (background on .calendar-day.today>span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (color on .calendar-day.today>span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #eaf1e5 outside tokens (background on .calendar-event) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #6c875d outside tokens (color on .calendar-event) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9eac98 outside tokens (color on .calendar-event.finished) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f0f2ed outside tokens (background on .calendar-event.finished) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #6a8069 outside tokens (color on .settings-panel label,.modal …) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #dfe6dc outside tokens (border on input,textarea,select) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #546c51 outside tokens (color on input,textarea,select) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on input,textarea,select) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a8b3a3 outside tokens (color on input::placeholder,textarea::…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #b7cfad outside tokens (outline on input:focus,select:focus,text…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #44764d outside tokens (accent-color on input[type=checkbox]) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9aa994 outside tokens (color on .setting-row p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e3eade outside tokens (border on .offsets label) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fcfdfb outside tokens (background on .email-preview) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e8eddf outside tokens (border on .email-preview) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #50734a outside tokens (color on .email-brand) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a4b198 outside tokens (color on .email-brand span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9ba98e outside tokens (color on .email-preview>p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a0b190 outside tokens (color on .email-empty) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #e7edde outside tokens (border-top on .email-footer) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #abb59f outside tokens (color on .email-footer) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #edf1e6 outside tokens (border-bottom on .email-item) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #7e9469 outside tokens (color on .email-day) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a3b097 outside tokens (color on .email-item small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #799070 outside tokens (color on .history) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #a9b39f outside tokens (color on .history small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9da994 outside tokens (color on .muted) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #18312565 outside tokens (background on .modal-overlay) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff outside tokens (background on .modal) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #19302030 outside tokens (box-shadow on .modal) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #98a78e outside tokens (color on .form-note) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #f6f8f3 outside tokens (background on .form-note) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #244e34 outside tokens (background on .toast) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #173a2530 outside tokens (box-shadow on .toast) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #ba7966 outside tokens (color on .danger) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #fff0e8 outside tokens (background on .error-banner) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:1 colour literal #9d5943 outside tokens (color on .error-banner) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #eaf1ec outside tokens (background on .research-intro) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #dce8df outside tokens (border on .research-intro) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #355d45 outside tokens (color on .research-intro h2) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #819685 outside tokens (color on .research-intro p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #c9dbcf outside tokens (border on .research-emblem) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #81a18a outside tokens (color on .research-emblem) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #92a08e outside tokens (color on .research-tabs button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #35684a outside tokens (color on .research-tabs .selected) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #4a7d59 outside tokens (border-bottom on .research-tabs .selected) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #f1f5ee outside tokens (background on .source-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #83a079 outside tokens (color on .source-icon) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #92a08c outside tokens (color on .source-description p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #a6b09d outside tokens (color on .source-description small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #6e8d65 outside tokens (color on .source-item>a) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #faf0e8 outside tokens (background on .research-status.failed) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #b68a61 outside tokens (color on .research-status.failed) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #e8f2e6 outside tokens (background on .research-status.verified) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #729768 outside tokens (color on .research-status.verified) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #f0f2ee outside tokens (background on .research-status.unverified) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #9ca692 outside tokens (color on .research-status.unverified) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #eff1e4 outside tokens (background on .research-status.partial) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #9ba567 outside tokens (color on .research-status.partial) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #9caa94 outside tokens (color on .source-explanation) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #fcfdfb outside tokens (background on .source-explanation) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #edf1e8 outside tokens (border-top on .capability) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #849278 outside tokens (color on .capability) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #f5f8ef outside tokens (background on .research-next) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #798967 outside tokens (color on .research-next strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:6 colour literal #9ca78c outside tokens (color on .research-next p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:7 colour literal #eef3e9 outside tokens (background on .research-tabs b) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:8 colour literal #8d9a89 outside tokens (color on .live-metrics span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:8 colour literal #416c43 outside tokens (color on .live-metrics strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:8 colour literal #96a58c outside tokens (color on .live-metrics a) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:19 colour literal #586855 outside tokens (color on .catalog-filters span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:22 colour literal #e1e8df outside tokens (border on .schedule-builder) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:27 colour literal #586855 outside tokens (color on .schedule-note, .schedule-emp…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:42 colour literal #586855 outside tokens (color on .market-message, .market-resu…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:52 colour literal #e1e8df outside tokens (border on .market-company dl div) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:53 colour literal #586855 outside tokens (color on .market-company dt) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:57 colour literal #e1e8df outside tokens (border on .market-summary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:69 colour literal #e1e8df outside tokens (border on .market-summary li button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:71 colour literal #32725e outside tokens (border-color on .market-summary li button[ari…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:71 colour literal #e8f4ef outside tokens (background on .market-summary li button[ari…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:72 colour literal #eaf0eb outside tokens (background on .market-summary-bar) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:73 colour literal #4d8a74 outside tokens (background on .market-summary-bar span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:79 colour literal #586855 outside tokens (color on .market-detail-note) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:81 colour literal #1d372a outside tokens (color on .amc-dashboard) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:86 colour literal #4d6257 outside tokens (color on .amc-heading p, .amc-detail-h…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:87 colour literal #edf4ee outside tokens (background on .amc-quarter) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:89 colour literal #4d6257 outside tokens (color on .amc-quarter span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:91 colour literal #dce7df outside tokens (border on .amc-directory, #amc-portfolio) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:92 colour literal #f7faf7 outside tokens (background on .amc-directory) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:95 colour literal #4d6257 outside tokens (color on .amc-search) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:98 colour literal #4d6257 outside tokens (color on .amc-directory-sort) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:101 colour literal #5d9472 outside tokens (outline on .amc-directory-scroll:focus-v…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:104 colour literal #1d372a outside tokens (color on .amc-list button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:106 colour literal #4d6257 outside tokens (color on .amc-list button span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:107 colour literal #edf4ee outside tokens (background on .amc-list button:hover) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:108 colour literal #e5f1e8 outside tokens (background on .amc-list button[aria-pressed…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:108 colour literal #a2c2ac outside tokens (border-color on .amc-list button[aria-pressed…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:109 colour literal #fff outside tokens (background on #amc-portfolio) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:112 colour literal #f2f6f2 outside tokens (background on .amc-metrics > div) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:113 colour literal #e5f1e8 outside tokens (background on .amc-metrics .amc-metric-prim…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:113 colour literal #174d37 outside tokens (color on .amc-metrics .amc-metric-prim…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:114 colour literal #405b4c outside tokens (color on .amc-metrics dt) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:117 colour literal #4d6257 outside tokens (color on .amc-coverage) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:119 colour literal #4d6257 outside tokens (color on .amc-reits-heading > span) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:120 colour literal #dce7df outside tokens (border-top on .amc-reits) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:121 colour literal #e3ebe5 outside tokens (border-bottom on .amc-reits > li) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:122 colour literal #15573e outside tokens (color on .amc-reit-link) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:125 colour literal #4d6257 outside tokens (color on .amc-reit-identity p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:127 colour literal #f4f7f4 outside tokens (background on .amc-reit-numbers > div) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:128 colour literal #4d6257 outside tokens (color on .amc-reit-numbers dt) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:130 colour literal #4d6257 outside tokens (color on .amc-pages) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:131 colour literal #dce7df outside tokens (border on .amc-pages button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:131 colour literal #254638 outside tokens (color on .amc-pages button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:133 colour literal #4d6257 outside tokens (color on .amc-empty) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:134 colour literal #dce7df outside tokens (border-top on .amc-method) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:134 colour literal #4d6257 outside tokens (color on .amc-method) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:138 colour literal #dce7df outside tokens (border on .amc-comparison) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:138 colour literal #f7faf7 outside tokens (background on .amc-comparison) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:139 colour literal #174d37 outside tokens (color on .amc-comparison summary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:144 colour literal #dce7df outside tokens (border on .amc-comparison-scroll) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:146 colour literal #e3ebe5 outside tokens (border-bottom on .amc-comparison table :is(th,…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:147 colour literal #edf4ee outside tokens (background on .amc-comparison thead th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:147 colour literal #1d372a outside tokens (color on .amc-comparison thead th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:149 colour literal #174d37 outside tokens (color on .amc-comparison td strong) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:150 colour literal #377b56 outside tokens (accent-color on .amc-comparison meter) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:163 colour literal #174d37 outside tokens (color on .my-reit-catalog summary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:171 colour literal #4d6257 outside tokens (color on .my-reit-results small) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:174 colour literal #dce7df outside tokens (border on .official-reit-financials) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:174 colour literal #f3f8f4 outside tokens (background on .official-reit-financials) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:176 colour literal #174d37 outside tokens (color on .official-reit-financials h4) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:177 colour literal #405b4c outside tokens (color on .official-reit-financials p) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:180 colour literal #dce7df outside tokens (border on .official-reit-financials dl …) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:181 colour literal #405b4c outside tokens (color on .official-reit-financials dt) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:187 colour literal #174d37 outside tokens (color on .report-financial-structure h5) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:188 colour literal #dce7df outside tokens (border on .report-financial-structure .…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:189 colour literal #263c30 outside tokens (color on .report-financial-structure t…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:193 colour literal #405b4c outside tokens (color on .official-reit-financials .fi…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:194 colour literal #dce7df outside tokens (border-top on .report-detail-toggle) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:195 colour literal #174d37 outside tokens (color on .report-detail-toggle summary) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:199 colour literal #dce7df outside tokens (border on .market-financial-quick button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:199 colour literal #174d37 outside tokens (color on .market-financial-quick button) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:200 colour literal #e5f1e8 outside tokens (background on .market-financial-quick butto…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:200 colour literal #a2c2ac outside tokens (border-color on .market-financial-quick butto…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:203 colour literal #405b4c outside tokens (color on .reit-history-controls) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:205 colour literal #e5f1e8 outside tokens (background on .reit-history-controls button…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:205 colour literal #a2c2ac outside tokens (border-color on .reit-history-controls button…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:214 colour literal #e5eee6 outside tokens (background on .reit-history-track) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:215 colour literal #377b56 outside tokens (background on .reit-history-track i) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:216 colour literal #74887c outside tokens (background on .reit-history-track i.reit-hi…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:217 colour literal #a05050 outside tokens (background on .reit-history-track i.reit-hi…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:218 colour literal #dce7df outside tokens (border on .reit-history .table-wrap) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:219 colour literal #263c30 outside tokens (color on .reit-history table tbody th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:222 colour literal #174d37 outside tokens (color on .research-diagnostics > summa…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:230 colour literal #dce7df outside tokens (border on .reit-compare-table) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:232 colour literal #174d37 outside tokens (color on .reit-compare-table thead th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:233 colour literal #f7faf7 outside tokens (background on .reit-compare-table tbody th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:233 colour literal #263c30 outside tokens (color on .reit-compare-table tbody th) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:238 colour literal #eaf2ed outside tokens (background on .operations-menu [aria-presse…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:238 colour literal #b8cfc0 outside tokens (border-color on .operations-menu [aria-presse…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:238 colour literal #205a41 outside tokens (color on .operations-menu [aria-presse…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:241 colour literal #945237 outside tokens (color on .excel-action [role="alert"]) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:247 colour literal #174d37 outside tokens (color on .market-basic-heading) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:248 colour literal #586855 outside tokens (color on .market-basic-hint) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:249 colour literal #e1e8df outside tokens (border on .catalog-search-panel) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:249 colour literal #f8faf8 outside tokens (background on .catalog-search-panel) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:251 colour literal #3d5848 outside tokens (color on .catalog-search-grid label) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:252 colour literal #526857 outside tokens (color on .catalog-assets-note) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:253 colour literal #526857 outside tokens (color on .catalog-dart) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:258 colour literal #e1e8df outside tokens (border on .market-overview-metrics > div) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:258 colour literal #f5f8f5 outside tokens (background on .market-overview-metrics > div) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:259 colour literal #3d5848 outside tokens (color on .market-overview-metrics dt) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:260 colour literal #507e65 outside tokens (color on .market-overview-metrics dt s…) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:261 colour literal #174d37 outside tokens (color on .market-overview-metrics dd) | fix: Lift the value into the token block
+FAIL 48 src/styles.css:263 colour literal #506858 outside tokens (color on .market-overview-metrics dd >…) | fix: Lift the value into the token block
+FAIL 54 src/main.jsx:60 eyebrow "REIT OPERATIONS PLATFORM" before <h1> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 src/main.jsx:67 eyebrow "리츠정보시스템 ·" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 src/main.jsx:101 eyebrow "RE:IT WORKSPACE" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 63 src/LiveReport.jsx:6 middle-dot meta string "~ · 제17기 1분기 · 케이비용인아산리테일" | fix: Line breaks, columns or hairlines; one dot in a byline at most
+FAIL 67 src/main.jsx:60 "REIT OPERATIONS PLATFORM" typed in capitals at 8px tracked 0.1875em (<div class="eyebrow">) | fix: Sentence case in the body face; capitals survive only as a wordmark or as the display voice
+FAIL 67 src/main.jsx:110 "WEEKLY BRIEF" typed in capitals at 11px tracked 0.09090909090909091em (<span>) | fix: Sentence case in the body face; capitals survive only as a wordmark or as the display voice
+FAIL 67 src/styles.css:1 .workspace-label: letter-spaced tracked 0.17777777777777778em at 9px in a label role | fix: Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked
+FAIL 67 src/styles.css:1 .nav-label: letter-spaced tracked 0.11000000000000001em at 10px in a label role | fix: Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked
+FAIL 67 src/styles.css:1 .eyebrow: letter-spaced tracked 0.16666666666666666em at 9px in a label role | fix: Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked
+FAIL 67 src/styles.css:1 .email-brand span: letter-spaced tracked 0.125em at 8px in a label role | fix: Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked
+REFLEX 3 http://127.0.0.1:5173/:1 [1440px] equal columns of icon-above-heading tiles (div.portfolio-grid) | fix: Vary the widths, set the icon inline with the heading, or drop the icons
+REFLEX 24b src/styles.css:1 padding: 34px 20px 18px (off the 4px scale) on .sidebar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 10px (off the 4px scale) on .brand | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding-left: 9px (off the 4px scale) on .brand | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 35px 12px 12px (off the 4px scale) on .workspace-label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 10px (off the 4px scale) on .workspace-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 12px 9px (off the 4px scale) on .workspace-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 31px 13px 13px (off the 4px scale) on .nav-label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 14px (off the 4px scale) on .nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 5px (off the 4px scale) on .nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 24px 10px 0 (off the 4px scale) on .sidebar-divider | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 9px (off the 4px scale) on .reit-nav button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 13px 11px (off the 4px scale) on .reit-nav button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding-top: 30px (off the 4px scale) on .sidebar-bottom | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 0 10px 19px (off the 4px scale) on .pilot | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 7px 0 0 12px (off the 4px scale) on .pilot small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-right: 5px (off the 4px scale) on .live-dot | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 9px (off the 4px scale) on .profile | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 18px 8px 0 (off the 4px scale) on .profile | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 3px (off the 4px scale) on .profile small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-left: 246px (off the 4px scale) on .main | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 0 38px (off the 4px scale) on .topbar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 15px (off the 4px scale) on .topbar>div,.top-actions | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 19px (off the 4px scale) on .top-actions | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 38px 38px 0 (off the 4px scale) on main | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 30px (off the 4px scale) on .page-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 10px (off the 4px scale) on .eyebrow | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 10px (off the 4px scale) on .page-heading p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding-bottom: 3px (off the 4px scale) on .heading-actions | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 37px (off the 4px scale) on .summary-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 20px 22px (off the 4px scale) on .summary-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-left: 7px (off the 4px scale) on .summary-card em | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 7px (off the 4px scale) on .summary-card small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 15px (off the 4px scale) on .section-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 7px (off the 4px scale) on .section-heading p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 2px 7px (off the 4px scale) on .count-pill | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-left: 6px (off the 4px scale) on .count-pill | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 7px (off the 4px scale) on .text-button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 17px (off the 4px scale) on .portfolio-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 20px 0 30px (off the 4px scale) on .portfolio-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 20px 21px 0 (off the 4px scale) on .reit-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 9px (off the 4px scale) on .reit-card-top | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 19px (off the 4px scale) on .reit-card-top | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 4px 7px (off the 4px scale) on .quiet-badge | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 7px (off the 4px scale) on .legal-name | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 20px 0 19px (off the 4px scale) on .reit-stats | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 35px (off the 4px scale) on .reit-stats | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 7px (off the 4px scale) on .reit-stats strong | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-left: 5px (off the 4px scale) on .reit-stats em | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 0 -21px (off the 4px scale) on .reit-card-footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 13px 20px (off the 4px scale) on .reit-card-footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-right: 5px (off the 4px scale) on .reit-card-footer .dot | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 22px 23px (off the 4px scale) on .panel>.section-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 0 23px (off the 4px scale) on .tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 9px 0 13px (off the 4px scale) on .tabs button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-left: 5px (off the 4px scale) on .tabs b | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 42px 24px 37px (off the 4px scale) on .empty | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 15px (off the 4px scale) on .empty-icon | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 9px (off the 4px scale) on .empty p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 15px (off the 4px scale) on .empty .text-button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 3px 7px (off the 4px scale) on .tag | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 8px 23px 19px (off the 4px scale) on .checklist-item | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 6px (off the 4px scale) on .checklist-item p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 7px 0 0 (off the 4px scale) on .checklist-item button,.email-note button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 15px 14px (off the 4px scale) on .email-note | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 10px (off the 4px scale) on .email-note | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 5px (off the 4px scale) on .email-note p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 30px (off the 4px scale) on footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 15px (off the 4px scale) on footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 6px (off the 4px scale) on footer>span,footer button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 17px 20px (off the 4px scale) on .info-banner | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 14px (off the 4px scale) on .info-banner | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 5px (off the 4px scale) on .info-banner span:not(.status-badge) | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 5px (off the 4px scale) on .reit-selector | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 18px (off the 4px scale) on .reit-selector | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 12px 15px (off the 4px scale) on .reit-selector button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 7px (off the 4px scale) on .reit-selector button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 25px (off the 4px scale) on .reit-detail | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 27px (off the 4px scale) on .detail-title | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 7px (off the 4px scale) on .detail-title h2 | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 7px (off the 4px scale) on .detail-title .eyebrow | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 14px (off the 4px scale) on .metric-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 21px (off the 4px scale) on .metric-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 11px (off the 4px scale) on .metric-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 5px (off the 4px scale) on .metric-card button,.metric-card a | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 22px (off the 4px scale) on .records-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 13px (off the 4px scale) on .record | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 18px 24px (off the 4px scale) on .record | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 5px (off the 4px scale) on .record a | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin: 8px 0 18px (off the 4px scale) on .task-tools | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 15px (off the 4px scale) on .task-tools | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 10px (off the 4px scale) on .filter-row | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 10px 0 (off the 4px scale) on .search-box input | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 15px 20px (off the 4px scale) on th | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 18px 20px (off the 4px scale) on td | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 5px (off the 4px scale) on td small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 4px 7px (off the 4px scale) on .task-status | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 5px 7px (off the 4px scale) on .complete-button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 23px (off the 4px scale) on .calendar-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 18px (off the 4px scale) on .calendar-controls | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 8px 0 13px (off the 4px scale) on .weekday | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 10px 7px (off the 4px scale) on .calendar-day | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: -5px (off the 4px scale) on .calendar-day.today>span | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 5px (off the 4px scale) on .calendar-event | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 22px (off the 4px scale) on .settings-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 25px (off the 4px scale) on .settings-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 25px (off the 4px scale) on .settings-panel>h2 | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 0 0 22px (off the 4px scale) on .settings-panel>.section-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 18px (off the 4px scale) on .settings-panel label,.modal label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 10px 11px (off the 4px scale) on input,textarea,select | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 19px 0 (off the 4px scale) on .setting-row | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 7px (off the 4px scale) on .setting-row p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 15px (off the 4px scale) on .form-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 7px (off the 4px scale) on .offsets | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 9px (off the 4px scale) on .offsets label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 6px (off the 4px scale) on .offsets label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 24px 21px (off the 4px scale) on .email-preview | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 23px (off the 4px scale) on .email-preview h3 | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 45px 0 (off the 4px scale) on .email-empty | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 10px (off the 4px scale) on .email-empty p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding-top: 15px (off the 4px scale) on .email-footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 15px 0 (off the 4px scale) on .email-item | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 13px (off the 4px scale) on .email-item | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 5px (off the 4px scale) on .email-item small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 18px (off the 4px scale) on .settings-panel>.text-button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-top: 22px (off the 4px scale) on .history-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 0 23px 25px (off the 4px scale) on .history-panel>p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 15px 23px (off the 4px scale) on .history | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 10px (off the 4px scale) on .history | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 margin-bottom: 26px (off the 4px scale) on .modal-header | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 14px 20px (off the 4px scale) on .toast | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 gap: 9px (off the 4px scale) on .toast | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 15px (off the 4px scale) on .error-banner | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:1 padding: 7px 10px (off the 4px scale) on .small-button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:2 padding-top: 45px (off the 4px scale) on main | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:2 gap: 23px (off the 4px scale) on .portfolio-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:2 padding-top: 53px (off the 4px scale) on .empty | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:2 padding-bottom: 50px (off the 4px scale) on .empty | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding-left: 14px (off the 4px scale) on .sidebar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding-right: 14px (off the 4px scale) on .sidebar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 margin-left: 214px (off the 4px scale) on .main | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding: 28px 25px 0 (off the 4px scale) on main | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding: 0 25px (off the 4px scale) on .topbar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding: 17px (off the 4px scale) on .summary-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding-left: 15px (off the 4px scale) on .reit-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding-right: 15px (off the 4px scale) on .reit-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 margin: 0 -15px (off the 4px scale) on .reit-card-footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding-left: 15px (off the 4px scale) on .reit-card-footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding-right: 15px (off the 4px scale) on .reit-card-footer | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:3 padding: 21px (off the 4px scale) on .settings-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:4 gap: 10px (off the 4px scale) on .summary-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:4 padding: 15px 12px (off the 4px scale) on .summary-card | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:4 margin-bottom: 10px (off the 4px scale) on .reit-card-top | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:4 margin-bottom: 14px (off the 4px scale) on .legal-name | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 25px 8px 15px (off the 4px scale) on .sidebar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-top: 30px (off the 4px scale) on .sidebar nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 14px 0 (off the 4px scale) on .nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-bottom: 10px (off the 4px scale) on .nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 0 17px (off the 4px scale) on .topbar | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 gap: 10px (off the 4px scale) on .top-actions | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 25px 16px 0 (off the 4px scale) on main | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-bottom: 23px (off the 4px scale) on .page-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-top: 15px (off the 4px scale) on .heading-actions | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 10px 13px (off the 4px scale) on .primary,.secondary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-bottom: 25px (off the 4px scale) on .summary-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 5px 0 15px (off the 4px scale) on .reit-stats | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-bottom: 10px (off the 4px scale) on .reit-card .legal-name | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 18px (off the 4px scale) on .panel>.section-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 35px 18px (off the 4px scale) on .empty | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin: 0 18px (off the 4px scale) on .tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 14px (off the 4px scale) on .info-banner | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 gap: 10px (off the 4px scale) on .info-banner | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 10px (off the 4px scale) on .reit-selector button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 19px (off the 4px scale) on .reit-detail | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 0 10px 10px (off the 4px scale) on .calendar-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 7px 2px (off the 4px scale) on .calendar-day | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 gap: 3px (off the 4px scale) on .calendar-controls | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 22px 18px (off the 4px scale) on .modal | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 margin-left: 26px (off the 4px scale) on .history small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:5 padding: 20px 15px (off the 4px scale) on .email-preview | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 26px 29px (off the 4px scale) on .research-intro | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin-bottom: 23px (off the 4px scale) on .research-intro | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin-top: 11px (off the 4px scale) on .research-intro p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 gap: 25px (off the 4px scale) on .research-tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin: 0 25px (off the 4px scale) on .research-tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 14px 0 (off the 4px scale) on .research-tabs button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 23px 25px (off the 4px scale) on .source-item | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin-top: 10px (off the 4px scale) on .source-description p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin-top: 7px (off the 4px scale) on .source-description small | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 gap: 5px (off the 4px scale) on .source-item>a | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding-top: 7px (off the 4px scale) on .source-item>a | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 gap: 10px (off the 4px scale) on .source-explanation | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 18px 25px (off the 4px scale) on .source-explanation | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin-top: 22px (off the 4px scale) on .capability-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 17px 25px (off the 4px scale) on .capability | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin: 5px 22px 22px (off the 4px scale) on .research-next | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 19px (off the 4px scale) on .research-next | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin: 0 17px (off the 4px scale) on .research-tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 gap: 19px (off the 4px scale) on .research-tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 18px 17px (off the 4px scale) on .source-item | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 gap: 10px (off the 4px scale) on .source-item | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin-left: 42px (off the 4px scale) on .source-item>a | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 padding: 15px 17px (off the 4px scale) on .capability | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:6 margin: 5px 15px 15px (off the 4px scale) on .research-next | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:7 margin-bottom: 25px (off the 4px scale) on .actual-data-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:7 padding: 1px 5px (off the 4px scale) on .research-tabs b | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:7 gap: 18px (off the 4px scale) on .actual-data-panel .research-tabs | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:7 padding: 14px (off the 4px scale) on .actual-data-panel td,.actual-data-panel th | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:8 margin-top: 22px (off the 4px scale) on .live-report | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:8 gap: 15px (off the 4px scale) on .live-metrics | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:8 padding: 0 23px 20px (off the 4px scale) on .live-metrics | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:8 padding: 0 17px 18px (off the 4px scale) on .live-metrics | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:15 padding: 0 18px 16px (off the 4px scale) on .catalog-filters | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:17 gap: 5px (off the 4px scale) on .catalog-filters label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:21 margin-top: 22px (off the 4px scale) on .reit-operations | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:22 margin: 0 18px 16px (off the 4px scale) on .schedule-builder | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:23 padding: 12px 14px (off the 4px scale) on .schedule-builder summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:24 padding: 0 14px 14px (off the 4px scale) on .schedule-builder form | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:26 gap: 5px (off the 4px scale) on .schedule-fields label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:29 padding: 0 18px 12px (off the 4px scale) on .schedule-empty | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:38 padding: 12px 18px (off the 4px scale) on .market-controls, .market-result-info | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:40 gap: 5px (off the 4px scale) on .market-controls label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:43 padding: 12px 18px (off the 4px scale) on .market-message | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:44 margin-left: 10px (off the 4px scale) on .market-message button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:46 padding: 12px 18px (off the 4px scale) on .market-company | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:50 gap: 10px (off the 4px scale) on .market-company dl | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:52 padding: 8px 10px (off the 4px scale) on .market-company dl div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:57 margin: 0 18px 16px (off the 4px scale) on .market-summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:57 padding: 14px (off the 4px scale) on .market-summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:62 gap: 6px (off the 4px scale) on .market-summary ul | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:68 gap: 5px 8px (off the 4px scale) on .market-summary li button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:69 padding: 7px (off the 4px scale) on .market-summary li button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:74 padding: 12px 18px (off the 4px scale) on .catalog-pagination | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:75 gap: 6px (off the 4px scale) on .catalog-pagination label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:77 gap: 6px 14px (off the 4px scale) on .market-company-title | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:81 gap: 18px (off the 4px scale) on .amc-dashboard | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:81 padding: clamp(13px, 2.2vw, 26px) (off the 4px scale) on .amc-dashboard | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:86 margin-top: 5px (off the 4px scale) on .amc-heading p, .amc-detail-heading p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:87 gap: 3px (off the 4px scale) on .amc-quarter | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:93 gap: 10px (off the 4px scale) on .amc-directory-header | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:93 padding: 13px (off the 4px scale) on .amc-directory-header | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:97 padding: 9px 10px 9px 34px (off the 4px scale) on .amc-search input | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:98 gap: 6px (off the 4px scale) on .amc-directory-sort | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:99 padding: 6px 8px (off the 4px scale) on .amc-directory-sort select | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:103 padding: 0 7px (off the 4px scale) on .amc-list | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:104 padding: 9px (off the 4px scale) on .amc-list button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:109 gap: 11px (off the 4px scale) on #amc-portfolio | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:109 padding: clamp(11px, 2vw, 21px) (off the 4px scale) on #amc-portfolio | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:112 gap: 5px (off the 4px scale) on .amc-metrics > div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:112 padding: clamp(7px, 1.3vw, 14px) (off the 4px scale) on .amc-metrics > div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:121 gap: 9px (off the 4px scale) on .amc-reits > li | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:125 margin-top: 3px (off the 4px scale) on .amc-reit-identity p | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:126 gap: 6px (off the 4px scale) on .amc-reit-numbers | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:127 padding: 5px 7px (off the 4px scale) on .amc-reit-numbers > div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:130 gap: 10px (off the 4px scale) on .amc-pages | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:130 padding: 9px 4px (off the 4px scale) on .amc-pages | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:137 gap: 6px 14px (off the 4px scale) on .amc-source-links | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:139 padding: 13px 16px (off the 4px scale) on .amc-comparison summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:141 gap: 10px (off the 4px scale) on .amc-comparison-pickers | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:142 gap: 5px (off the 4px scale) on .amc-comparison-pickers label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:146 padding: 10px (off the 4px scale) on .amc-comparison table :is(th, td) | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:155 gap: 14px (off the 4px scale) on .amc-reits > li | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:162 margin-bottom: 14px (off the 4px scale) on .my-reit-catalog | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:163 padding: 13px 17px (off the 4px scale) on .my-reit-catalog summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:165 gap: 10px (off the 4px scale) on .my-reit-picker | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:165 padding: 0 17px 14px (off the 4px scale) on .my-reit-picker | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:166 gap: 8px 14px (off the 4px scale) on .my-reit-search | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:169 padding: 9px 0 (off the 4px scale) on .my-reit-results li | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:170 gap: 3px (off the 4px scale) on .my-reit-results li div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:172 margin-top: 7px (off the 4px scale) on .my-reit-source | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:174 gap: 10px (off the 4px scale) on .official-reit-financials | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:174 margin: 0 18px 14px (off the 4px scale) on .official-reit-financials | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:175 gap: 7px 14px (off the 4px scale) on .official-reit-financials header | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:180 padding: 10px 12px (off the 4px scale) on .official-reit-financials dl div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:183 padding: 10px 0 (off the 4px scale) on .market-financial-reference | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:187 margin: 5px 0 0 (off the 4px scale) on .report-financial-structure h5 | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:195 padding: 10px 0 3px (off the 4px scale) on .report-detail-toggle summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:196 gap: 9px (off the 4px scale) on .report-detail-content | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:196 margin-top: 10px (off the 4px scale) on .report-detail-content | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:198 margin: 0 18px 12px (off the 4px scale) on .market-financial-quick | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:198 gap: 6px 8px (off the 4px scale) on .market-financial-quick | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:199 padding: 5px 9px (off the 4px scale) on .market-financial-quick button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:203 gap: 6px (off the 4px scale) on .reit-history-controls | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:204 padding: 6px 9px (off the 4px scale) on .reit-history-controls button | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:207 padding: 5px 8px (off the 4px scale) on .reit-history-month input | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:209 gap: 5px 12px (off the 4px scale) on .reit-history-summary > div | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:211 gap: 9px (off the 4px scale) on .reit-history-chart | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:211 padding: 7px 0 (off the 4px scale) on .reit-history-chart | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:212 gap: 7px (off the 4px scale) on .reit-history-chart li | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:222 padding: 15px 20px (off the 4px scale) on .research-diagnostics > summary | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:223 padding: 0 14px 14px (off the 4px scale) on .research-diagnostics-body | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:231 padding: 9px (off the 4px scale) on .reit-compare-table :is(th, td) | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:237 margin-bottom: 18px (off the 4px scale) on .operations-menu | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:239 gap: 5px 8px (off the 4px scale) on .excel-action | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:244 gap: 6px (off the 4px scale) on .main-menu .nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:244 padding: 11px 0 (off the 4px scale) on .main-menu .nav | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:247 margin: 17px 18px 0 (off the 4px scale) on .market-basic-heading | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:248 margin: 0 18px 14px (off the 4px scale) on .market-basic-hint | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:249 margin: 0 18px 14px (off the 4px scale) on .catalog-search-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:249 padding: 14px (off the 4px scale) on .catalog-search-panel | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:250 gap: 10px (off the 4px scale) on .catalog-search-grid | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:251 gap: 5px (off the 4px scale) on .catalog-search-grid label | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:252 margin-top: 9px (off the 4px scale) on .catalog-assets-note | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:256 margin-bottom: 18px (off the 4px scale) on .market-overview | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:257 gap: 9px (off the 4px scale) on .market-overview-metrics | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:257 margin: 0 18px 14px (off the 4px scale) on .market-overview-metrics | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:259 gap: 5px (off the 4px scale) on .market-overview-metrics dt | fix: Use the 4px spacing scale
+REFLEX 24b src/styles.css:261 margin: 5px 0 0 (off the 4px scale) on .market-overview-metrics dd | fix: Use the 4px spacing scale
+REFLEX 26b src/styles.css:1 no :active styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+REFLEX 39b http://127.0.0.1:5173/:1 [1440px] control height outside 32 to 52px: button.text-button 23px, button.reit-card 269px, button.reit-card 269px | fix: Marketing controls stand 44 to 52px; app UI 32 to 40px with a 44px hit target
+REFLEX 75 http://127.0.0.1:5173/:1 [1440px] text that strains the eye: small at 10px, span.date-label at 10px, div.eyebrow at 9px, small at 10px | fix: Running text 12px or more (16px for body), functional text 11px or more, multi-line prose leaded 1.3 or more
+WARN 3 src/styles.css:1 3 equal icon-tile columns on .portfolio-grid | fix: Vary column widths or drop the icon tiles
+WARN 40 src/styles.css:1 3.58:1 < 4.5:1 on .count-pill | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 3.30:1 < 4.5:1 on .building-icon.green | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.69:1 < 4.5:1 on .building-icon.blue | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.35:1 < 4.5:1 on .building-icon.orange | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.83:1 < 4.5:1 on .quiet-badge | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.32:1 < 4.5:1 on .empty-icon | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.75:1 < 4.5:1 on .email-note | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 3.81:1 < 4.5:1 on .info-banner | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.68:1 < 4.5:1 on .search-box | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.62:1 < 4.5:1 on th | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.87:1 < 4.5:1 on .pending | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.97:1 < 4.5:1 on .done | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.76:1 < 4.5:1 on .late | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 3.46:1 < 4.5:1 on .calendar-event | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.11:1 < 4.5:1 on .calendar-event.finished | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:1 2.38:1 < 4.5:1 on .form-note | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:6 2.62:1 < 4.5:1 on .source-icon | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:6 2.75:1 < 4.5:1 on .research-status.failed | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:6 2.88:1 < 4.5:1 on .research-status.verified | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:6 2.25:1 < 4.5:1 on .research-status.unverified | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:6 2.30:1 < 4.5:1 on .research-status.partial | fix: Raise the contrast to threshold
+WARN 40 src/styles.css:6 2.40:1 < 4.5:1 on .source-explanation | fix: Raise the contrast to threshold
+WARN 70 src/main.jsx:1 a script prints success (")}</span><small className={da…") with no request behind it | fix: No success state until the form posts somewhere; an empty data-endpoint and a handoff note
+WARN F3 src/styles.css:1 no text-wrap: balance on any display head (12 head rule(s), e.g. h1,h2,h3,p) | fix: Add text-wrap: balance to h1/h2-level heads
+WARN F5 src/styles.css:1 icon-in-coloured-circle coin: .icon-button i | fix: Drop the tinted coin; set the icon at text size in currentColor
