@@ -64,6 +64,8 @@ PYTHONPATH=research .venv-poc/bin/python -m reit_poc.server --host 0.0.0.0 --por
 
 AMC 대시보드는 한국시간 기준 최근 종료 분기의 자산·부채·자본을 전체 리츠의 공식 재무 차트에서 조회합니다. AMC를 선택하기 전에 공통 집계에 반영합니다. **집계 기준 및 공식 출처**에서 전체 분기 재무를 갱신할 수 있습니다. 터미널에서는 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.quarterly_financials`로 미조회·실패 항목부터 이어서 확인하며, `--refresh`로 이미 확인한 항목도 다시 조회합니다.
 
+리츠 목록의 **OpenDART 보완 조회**를 사용하려면 서버 환경에 `OPENDART_API_KEY`를 설정합니다. Codex Cloud에서는 HTTP 시크릿에 같은 이름으로 등록하고 `opendart.fss.or.kr`에만 허용합니다. 조회 버튼은 현재 분기에 리츠정보시스템 자산총계가 미확인인 리츠를 대상으로 합니다. 두 공식 목록에서 법인명이 유일하게 일치하고, 같은 분기에 해당하는 원화 별도 재무상태표의 자산총계가 확인되면 출처와 함께 표시합니다.
+
 기술검증 CLI:
 
 ```sh

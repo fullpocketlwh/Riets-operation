@@ -216,7 +216,7 @@ function ReitDisclosures({record}) {
   </>;
 }
 
-export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, investmentReports, documents, managed = []}) {
+export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
@@ -278,6 +278,11 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
               setActive(index);
               document.getElementById(`market-tab-${target}`)?.focus();
             }}/> : <>
+        {id === 'companies' && listing &&
+          <CatalogListing listing={listing} financials={financials} dartAssets={dartAssets} onDartSync={onDartSync} onSelect={row => {
+            setSelected(String(row.reitsNo));
+            basicHeading.current?.focus();
+          }}/>}
         {id === 'companies' && <h3 ref={basicHeading} tabIndex={-1} className="market-basic-heading">리츠 기본정보</h3>}
         <div className="market-controls">
           {searchable && <label>리츠명 검색
@@ -308,11 +313,6 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           <ReitFinancialHistory key={record.reitsNo} record={record}/>
           <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
         </>}
-        {id === 'companies' && listing &&
-          <CatalogListing listing={listing} financials={financials} onSelect={row => {
-            setSelected(String(row.reitsNo));
-            basicHeading.current?.focus();
-          }}/>}
         {columns[id] && (record
           ? id === 'disclosures'
             ? <ReitDisclosures key={selected} record={record}/>

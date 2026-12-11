@@ -249,6 +249,7 @@ test('리츠 목록에서 인가연도, AMC, 자산 규모를 함께 적용한�
   const financials = panel.getByRole('region', {name: '공식 분기 재무'});
   await expect(basic).toBeVisible();
   await expect(financials).toBeVisible();
+  expect((await table.boundingBox()).y).toBeLessThan((await basic.boundingBox()).y);
   expect((await basic.boundingBox()).y).toBeLessThan((await financials.boundingBox()).y);
   await scale.selectOption('자산 미확인');
   await expect(row).toHaveCount(0);
@@ -258,4 +259,37 @@ test('리츠 목록에서 인가연도, AMC, 자산 규모를 함께 적용한�
   await expect(panel.getByRole('combobox', {name: 'AMC', exact: true})).toHaveValue('');
   await page.setViewportSize({width: 390, height: 844});
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('OpenDART의 보완 자산은 출처를 표시하며 리츠정보시스템 값을 우선한다', async ({page}) => {
+  // Synthetic supplement: verifies behavior without a paid, keyed or live query.
+  const evidence = name => JSON.parse(readFileSync(new URL('../../research/evidence/' + name + '.json', import.meta.url)));
+  const catalog = evidence('public-catalog');
+  const quarter = evidence('quarterly-financials');
+  delete quarter.records[1193];
+  const dart = {start: quarter.start, end: quarter.end, configured: true, records: {}};
+  const source = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000001';
+  await page.route('**/api/research/status', route => route.fulfill({json: {
+    public_catalog: catalog, quarterly_financials: quarter, dart_assets: dart,
+  }}));
+  await page.route('**/api/research/dart-assets', route => {
+    expect(route.request().method()).toBe('POST');
+    const supplement = {status: 'VERIFIED', asof: '2026-09-30', assetsSum: '110000000000', sourceUrl: source};
+    dart.records = {'1193': supplement, '697': supplement};
+    dart.checked_at = '2026-12-11';
+    return route.fulfill({status: 202, json: {running: true}});
+  });
+  await page.goto('/');
+  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
+  const panel = page.getByRole('tabpanel', {name: '리츠 목록'});
+  await panel.getByRole('button', {name: 'OpenDART 보완 조회'}).click();
+  const search = panel.getByRole('searchbox', {name: '리츠명 검색'});
+  await search.fill('1193');
+  const row = panel.getByRole('table').getByRole('row', {name: /계룡케이비고양/});
+  await expect(row).toContainText('1,100');
+  await expect(row.getByRole('link', {name: /OpenDART/})).toHaveAttribute('href', source);
+  await search.fill('697');
+  const official = panel.getByRole('table').getByRole('row', {name: /케이비용인아산리테일/});
+  await expect(official).toContainText('1,262.26');
+  await expect(official.getByRole('link', {name: '리츠정보시스템'})).toBeVisible();
 });

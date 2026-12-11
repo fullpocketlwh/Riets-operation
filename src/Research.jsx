@@ -7,6 +7,7 @@ const errors={NETWORK_DENIED:'환경의 외부 접속 정책에서 차단됐습�
 export default function Research({managed}){
  const [resultTab,setResultTab]=useState('investment_reports');
  const [startingQuarterly,setStartingQuarterly]=useState(false),[quarterlyError,setQuarterlyError]=useState('');
+ const [startingDart,setStartingDart]=useState(false),[dartError,setDartError]=useState('');
  const [data,setData]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[tab,setTab]=useState('reports');
  async function refresh(){try{const r=await fetch('/api/research/status',{cache:'no-store'});if(!r.ok||!r.headers.get('content-type')?.includes('application/json'))throw Error('수집 서버가 연결되지 않았습니다.');const s=await r.json();setData(s);setError('');setBusy(s.job?.running||false);}catch(e){setError('수집 서버가 연결되지 않았습니다. 현재 화면에서는 실제 수집 결과를 불러올 수 없습니다.');}}
  useEffect(()=>{refresh();const t=setInterval(refresh,4000);return()=>clearInterval(t);},[]);
@@ -20,12 +21,25 @@ export default function Research({managed}){
    await refresh();
   }catch(e){setQuarterlyError(e.message);}finally{setStartingQuarterly(false);}
  }
+ async function syncDartAssets(){
+  setStartingDart(true);setDartError('');
+  try {
+   const response=await fetch('/api/research/dart-assets',{method:'POST',headers:{'X-REIT-Action':'dart-assets'}});
+   if(!response.ok) {
+    const result=await response.json();
+    if(result.error==='DART_KEY_MISSING') throw Error('OpenDART API 키를 환경에 설정해 주세요.');
+    throw Error(response.status===409?'진행 중인 조회가 끝난 뒤 다시 실행해 주세요.':'OpenDART 조회를 시작하지 못했습니다.');
+   }
+   await refresh();
+  } catch(e){setDartError(e.message);} finally{setStartingDart(false);}
+ }
  const sources=data?.sources||[], failed=sources.filter(s=>s.status==='FAILED').length,verified=sources.filter(s=>s.status==='VERIFIED').length;
  const groups={reports:['investment_reports','amc_reports','investment_report_dataset'],disclosures:['disclosures'],apis:['reits_api_docs','amc_api_docs','dart_home','reits_home']};
  return <div className="research-page">
  {error&&<div className="error-banner" role="alert">{error}</div>}
  <MarketReits managed={managed} investmentReports={data?.investment_reports ?? {697: data?.retail_sample}} documents={data?.documents} catalog={data?.public_catalog} financials={data?.quarterly_financials} onQuarterlySync={syncQuarterly}
-  quarterlySync={{...data?.quarterly_job,running:startingQuarterly||data?.quarterly_job?.running,requestError:quarterlyError}}/>
+  dartAssets={data?.dart_assets && {...data.dart_assets,running:startingDart||data.dart_assets.running,requestError:dartError}}
+  onDartSync={syncDartAssets} quarterlySync={{...data?.quarterly_job,running:startingQuarterly||data?.quarterly_job?.running,requestError:quarterlyError}}/>
  <details className="panel research-diagnostics">
  <summary>데이터 출처와 수집 점검</summary>
  <div className="research-diagnostics-body"><div className="summary-grid"><div className="summary-card"><div>공식 자료 확인<FileText size={18}/></div><strong>{verified}<em>/ {sources.length||'—'}</em></strong><small>웹페이지 접속 성공 · 데이터 수집 성공과 구분</small></div><div className="summary-card"><div>확보한 원본 보고서<ArrowDownToLine size={18}/></div><strong>{data?.real_documents_downloaded??'—'}<em>개</em></strong><small>실제 다운로드 결과</small></div><div className="summary-card"><div>분석한 실제 문서<CheckCircle2 size={18}/></div><strong>{data?.real_documents_parsed??'—'}<em>개</em></strong><small>테스트용 문서는 집계하지 않습니다</small></div><div className="summary-card"><div>확인이 필요한 출처<AlertCircle size={18}/></div><strong>{data?failed:'—'}<em>곳</em></strong><small>{failed?'접속 실패 사유를 아래에서 확인하세요':'출처별 수집 상태'}</small></div></div>

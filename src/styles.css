@@ -255,3 +255,4 @@
 .catalog-search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr)); gap: 10px; }
 .catalog-search-grid label { display: grid; gap: 5px; min-width: 0; font-size: 12px; color: #3d5848; }
 .catalog-assets-note { margin-top: 9px; color: #526857; font-size: 12px; line-height: 1.6; }
+.catalog-dart { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; color: #526857; font-size: 12px; }

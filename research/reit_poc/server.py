@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 import json,threading,argparse,time,re
 from .api_sample import API_SAMPLE_PATH
+from . import dart_assets
 from .market_detail import NOTICE_TYPES, market_detail
 from .transport import FetchError
 from .public_catalog import PUBLIC_CATALOG_PATH
@@ -16,6 +17,7 @@ from .sources import SOURCES,CAPABILITIES
 lock=threading.Lock()
 job={'running':False,'last_error':None}
 quarterly_job={'running':False,'last_error':None}
+dart_job={'running':False,'last_error':None,'http_status':None}
 last_start=0.0
 
 def status():
@@ -55,6 +57,7 @@ def status():
         'real_documents_parsed':sum(x.get('parsing_status')=='PARTIAL' for x in receipts),
         'official_api_sample':api_sample,'public_catalog':public_catalog,'quarterly_financials':quarterly_financials,
         'quarterly_job':{**quarterly_job,'running':quarterly_job['running'] or collection_in_progress()},
+        'dart_assets':{**dart_assets.snapshot(quarterly_financials),'configured':dart_assets.configured(),**dart_job},
         'public_snapshot':snapshot,'retail_sample':retail,'investment_reports':samples,
         'documents':receipts,'job':dict(job),'deployment':'single_owner_poc'}
 
@@ -127,6 +130,7 @@ class Handler(SimpleHTTPRequestHandler):
             '/api/research/probe': 'probe',
             '/api/research/quarterly-sync': 'quarterly-sync',
             '/api/research/quarterly-refresh': 'quarterly-refresh',
+            '/api/research/dart-assets': 'dart-assets',
         }.get(self.path)
         if not action_header:self.json_response(404,{'error':'NOT_FOUND'});return
         origin=self.headers.get('Origin','')
@@ -134,6 +138,24 @@ class Handler(SimpleHTTPRequestHandler):
         if urlsplit(origin).netloc!=host or urlsplit(origin).scheme not in ('http','https') or self.headers.get('X-REIT-Action')!=action_header:
             self.json_response(403,{'error':'SAME_ORIGIN_REQUIRED'});return
         if not lock.acquire(blocking=False):self.json_response(409,{'error':'JOB_RUNNING'});return
+        if action_header == 'dart-assets':
+            if not dart_assets.configured():
+                lock.release();self.json_response(503,{'error':'DART_KEY_MISSING'});return
+            dart_job.update(running=True,last_error=None,http_status=None)
+            def update_dart():
+                try:
+                    catalog=json.loads(PUBLIC_CATALOG_PATH.read_text())
+                    reits=next(entry['records'] for entry in catalog['lists'] if entry['kind']=='reits')
+                    dart_assets.collect(reits,current_quarterly_snapshot())
+                except FetchError as exc:
+                    dart_job.update(last_error=exc.code,http_status=exc.status)
+                except (KeyError, OSError, ValueError, StopIteration):
+                    dart_job['last_error']='DART_SYNC_FAILED'
+                finally:
+                    dart_job['running']=False
+                    lock.release()
+            threading.Thread(target=update_dart,daemon=True).start()
+            self.json_response(202,{'running':True});return
         if action_header != 'probe':
             if collection_in_progress():
                 lock.release();self.json_response(409,{'error':'JOB_RUNNING'});return
