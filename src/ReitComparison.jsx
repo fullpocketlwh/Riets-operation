@@ -3,24 +3,39 @@ import {ExternalLink} from 'lucide-react';
 import {balanceAmount, companySearchKey} from './amcPortfolio.js';
 import {quarterBalance} from './OfficialReitFinancials.jsx';
 import {FilingDate, HistoryMonth} from './ReitFinancialHistory.jsx';
+import ExcelDownload from './ExcelDownload.jsx';
 import {balanceFields, historyAmount, historyThroughMonth, incomeFields} from './reitHistory.js';
 
 const noticeViews = [['all', '전체 수시공시'], ['board', '이사회'], ['shareholders', '주주총회'], ['reports', '투자보고서']];
 const money = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
 const sectorName = reit => reit.invtTrgetNm?.trim() || '미분류';
 const amountText = value => value === null ? '미확인' : money.format(Number(value) / 100_000_000);
+const exportAmount = value => value === null ? '미확인' : Number(amountText(value).replaceAll(',', ''));
 const eachValue = (records, field) => [...new Set(records.map(record => record[field]).filter(Boolean))];
 
-function ComparisonTable({entries, rows}) {
-  return <div className="table-wrap reit-compare-table" tabIndex={0} role="region" aria-label="비교 결과">
-    <table>
-      <thead><tr><th scope="col">비교 항목</th>{entries.map(entry =>
-        <th scope="col" key={entry.id}>{entry.name}</th>)}</tr></thead>
-      <tbody>{rows.map(([label, cell]) => <tr key={label}>
-        <th scope="row">{label}</th>{entries.map(entry => <td key={entry.id}>{cell(entry)}</td>)}
-      </tr>)}</tbody>
-    </table>
-  </div>;
+function ComparisonTable({entries, rows, title, context}) {
+  const headers = ['비교 항목', ...entries.map(entry => entry.name)];
+  return <>
+    <ExcelDownload name={title} sheets={() => [{
+      title, headers,
+      rows: rows.flatMap(([label, render, exportValue = render]) => {
+        const values = entries.map(entry => {
+          const value = exportValue(entry);
+          if (typeof value === 'string' || typeof value === 'number') return value;
+          return null;
+        });
+        return values.some(value => value !== null) ? [[label, ...values]] : [];
+      }),
+    }, {title: '조회 정보', headers: ['항목', '값'], rows: context}]}/>
+    <div className="table-wrap reit-compare-table" tabIndex={0} role="region" aria-label="비교 결과">
+      <table>
+        <thead><tr>{headers.map((header, index) => <th scope="col" key={index}>{header}</th>)}</tr></thead>
+        <tbody>{rows.map(([label, cell]) => <tr key={label}>
+          <th scope="row">{label}</th>{entries.map(entry => <td key={entry.id}>{cell(entry)}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </>;
 }
 
 function SectorFinancialComparison({entries, financials}) {
@@ -34,9 +49,12 @@ function SectorFinancialComparison({entries, financials}) {
   return <>
     <p>{financials ? '비교 분기 ' + financials.start + ' ~ ' + financials.end : '분기 재무 자료 미확인'}
       {' · 세 총계가 모두 확인된 리츠를 합산했습니다.'}</p>
-    <ComparisonTable entries={balances} rows={[
+    <ComparisonTable entries={balances} title="섹터 재무 비교"
+      context={[['기준 분기 시작일', financials?.start], ['기준 분기 종료일', financials?.end],
+        ['집계 범위', '자산·부채·자본이 모두 확인된 리츠'], ['공식 출처', financials?.source_url]]} rows={[
       ['집계 리츠 / 전체 리츠', entry => entry.covered + ' / ' + entry.reits.length + '개'],
-      ...balanceFields.map(([key, name]) => [name + ' (억 원)', entry => amountText(balanceAmount(entry.balance[key]))]),
+      ...balanceFields.map(([key, name]) => [name + ' (억 원)',
+        entry => amountText(balanceAmount(entry.balance[key])), entry => exportAmount(balanceAmount(entry.balance[key]))]),
     ]}/>
   </>;
 }
@@ -71,13 +89,14 @@ function ReitFinancialComparison({entries, onDetails}) {
     <HistoryMonth month={month} onChange={setMonth}/>
     <p>같은 월말을 기준으로 각 리츠의 최근 공시 자료를 비교합니다. 회사별 재무 기준일과 손익 대상 기간은 다를 수 있습니다.</p>
     {histories === null ? <p role="status">선택한 리츠의 재무 자료를 불러오는 중입니다.</p> : <>
-      <ComparisonTable entries={latest} rows={[
+      <ComparisonTable entries={latest} title="리츠 재무 비교" context={[['조회 월', month || '최신']]} rows={[
         ['재무 기준일', entry => entry.failed ? '조회 실패' : entry.financial?.asof ?? '확인 자료 없음'],
-        ['공시일', entry => <FilingDate row={entry.financial}/>],
+        ['공시일', entry => <FilingDate row={entry.financial}/>, entry => entry.financial?.publishedAt],
         ...[...balanceFields, ...incomeFields].map(([key, name]) => [name + ' (억 원)',
-          entry => amountText(balanceAmount(historyAmount(entry.financial, key)))]),
+          entry => amountText(balanceAmount(historyAmount(entry.financial, key))),
+          entry => exportAmount(balanceAmount(historyAmount(entry.financial, key)))]),
         ['재무 원문·시계열', entry => <button className="text-button" type="button"
-          onClick={() => onDetails(entry.reit, 'financials')}>재무 상세</button>],
+          onClick={() => onDetails(entry.reit, 'financials')}>재무 상세</button>, entry => entry.financial?.noticeUrl],
       ]}/>
       {latest.some(entry => entry.failed) && <button className="secondary" type="button"
         onClick={() => {setHistories(null); setAttempt(attempt + 1);}}>다시 조회</button>}
@@ -117,7 +136,8 @@ function NoticeComparison({entries, onDetails}) {
         onClick={() => {setResult(null); setAttempt(attempt + 1);}}>공시 목록 조회</button>
     </div>
     {attempt > 0 && result === null && <p role="status">선택한 리츠의 공식 공시 목록을 조회하고 있습니다.</p>}
-    {result && <ComparisonTable entries={entries} rows={[
+    {result && <ComparisonTable entries={entries} title="리츠 공시 비교"
+      context={[['공시 종류', noticeViews.find(([id]) => id === type)[1]]]} rows={[
       ['공식 조회 건수', entry => result[entry.id]?.total != null ? `${result[entry.id].total}건` : '조회 실패'],
       ['공식 목록 첫 항목', entry => {
         const row = result[entry.id]?.records[0];
@@ -126,7 +146,7 @@ function NoticeComparison({entries, onDetails}) {
           : [row.pblntfDe, row.matterNm].filter(Boolean).join(' · ');
       }],
       ['목록·원문', entry => <button className="text-button" type="button"
-        onClick={() => onDetails(entry.reit, reported ? 'reports' : 'disclosures')}>목록 보기</button>],
+        onClick={() => onDetails(entry.reit, reported ? 'reports' : 'disclosures')}>목록 보기</button>, entry => result[entry.id]?.source_url],
     ]}/>}
   </>;
 }
@@ -135,12 +155,13 @@ function LoanComparison({entries, reports, onDetails}) {
   const compared = entries.map(entry => ({...entry, report: reports?.[entry.id]}));
   return <>
     <p>금리와 만기는 표시된 각 투자보고서의 조건입니다.</p>
-    <ComparisonTable entries={compared} rows={[
+    <ComparisonTable entries={compared} title="리츠 차입 조건 비교"
+      context={[['비교 기준', '리츠별 연결된 투자보고서의 보고기간']]} rows={[
       ['보고기간', ({report}) => report
         ? report.document.period_start + ' ~ ' + report.document.period_end : '차입 자료 미확보'],
       ['공시일', ({report}) => <FilingDate row={{
         publishedAt: report?.document.disclosure_date, noticeUrl: report?.document.disclosure_url,
-      }}/>],
+      }}/>, ({report}) => report?.document.disclosure_date],
       ['확인한 차입', ({report}) => report ? report.structured.loans.length + '건' : '미확인'],
       ['공시 대출금리', ({report}) => report
         ? eachValue(report.structured.loans, 'rate_percent').map(rate => rate + '%').join(' · ') || '미확인' : '미확인'],
@@ -148,7 +169,7 @@ function LoanComparison({entries, reports, onDetails}) {
         ? [...new Set(report.structured.loans.map(loan => loan.matures_at || loan.maturity_window).filter(Boolean))]
           .sort().join(' · ') || '미확인' : '미확인'],
       ['차입처·담보·원문', entry => <button className="text-button" type="button"
-        onClick={() => onDetails(entry.reit, 'financials')}>{entry.report ? '차입 조건 보기' : '재무 상세'}</button>],
+        onClick={() => onDetails(entry.reit, 'financials')}>{entry.report ? '차입 조건 보기' : '재무 상세'}</button>, ({report}) => report?.document.source_page],
     ]}/>
   </>;
 }

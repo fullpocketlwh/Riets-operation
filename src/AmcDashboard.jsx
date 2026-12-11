@@ -1,6 +1,15 @@
 import React, {useState} from 'react';
 import {ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Search} from 'lucide-react';
 import {balanceAmount, buildAmcPortfolio, companySearchKey} from './amcPortfolio.js';
+import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
+
+const amcHeaders = ['운용사', '확인 자산 합계 (원)', '운용 리츠 수', '자산 확인 리츠 수'];
+const amcValues = amc => [amc.mberNm, excelNumber(amc.totalAssets), amc.reits.length, amc.covered];
+const quarterInfo = financials => ({
+  title: '조회 정보', headers: ['항목', '값'],
+  rows: [['분기 시작일', financials?.start], ['분기 종료일', financials?.end],
+    ['집계 범위', '해당 분기 자산총계가 확인된 리츠'], ['공식 출처', financials?.source_url]],
+});
 
 const numberFormat = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
 const amountLabel = amount => amount == null ? '—' : numberFormat.format(Number(amount) / 100_000_000);
@@ -40,7 +49,7 @@ function Pages({label, page, total, onChange}) {
   </nav>;
 }
 
-function AmcComparison({portfolios, quarter}) {
+function AmcComparison({portfolios, quarter, financials}) {
   const [selection, setSelection] = useState(['', '', '']);
   const options = [...portfolios].sort((a, b) => a.mberNm.localeCompare(b.mberNm, 'ko'));
   const chosen = selection.map(id => options.find(amc => String(amc.mberNo) === id)).filter(Boolean);
@@ -63,6 +72,8 @@ function AmcComparison({portfolios, quarter}) {
       </div>
       {chosen.length < 2 ? <p className="amc-coverage" role="status">비교할 운용사를 2곳 이상 선택하세요.</p> : <>
         <p className="amc-coverage">{quarter ? `${quarter} · 자산총계가 확인된 리츠만 합산했습니다.` : '해당 분기의 재무 자료가 아직 없습니다.'}</p>
+        <ExcelDownload name="AMC-비교" sheets={() => [{title: '운용사 비교', headers: amcHeaders,
+          rows: chosen.map(amcValues)}, quarterInfo(financials)]}/>
         <div className="amc-comparison-scroll" tabIndex={0} role="region" aria-label="운용사 비교 결과">
           <table>
             <thead><tr><th scope="col">비교 항목</th>{chosen.map(amc => <th scope="col" key={amc.mberNo}>{amc.mberNm}</th>)}</tr></thead>
@@ -132,7 +143,7 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
         </div>
         {quarter && <div className="amc-quarter"><strong>{quarter}</strong><span>{financials.start} ~ {financials.end}</span></div>}
       </header>
-      <AmcComparison portfolios={portfolios} quarter={quarter}/>
+      <AmcComparison portfolios={portfolios} quarter={quarter} financials={financials}/>
       <div className="amc-workspace">
         <section className="amc-directory" aria-labelledby="amc-directory-title">
           <div className="amc-directory-header">
@@ -150,6 +161,8 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
                 <option value="name">가나다순</option>
               </select>
             </div>
+            <ExcelDownload name="AMC-운용사-목록" label="운용사 목록 엑셀 다운로드" disabled={!rows.length}
+              sheets={() => [{title: '운용사 목록', headers: amcHeaders, rows: rows.map(amcValues)}, quarterInfo(financials)]}/>
           </div>
           {selected && <label className="amc-compact-picker"><span>운용사 선택</span>
             <select value={String(selected.mberNo)} onChange={event => selectAmc(rows.find(row => String(row.mberNo) === event.target.value))}>
@@ -183,6 +196,14 @@ export default function AmcDashboard({catalog, financials, onSelectReit, sync, o
           </dl>
           <p className="amc-coverage">{quarter ? '이번 분기 자산총계가 확인된 리츠만 합계에 포함됩니다.' : '최신 분기 재무 자료를 불러오는 중입니다.'}</p>
           <div className="amc-reits-heading"><h5>운용 리츠별 재무</h5><span>단위 억 원</span></div>
+          <ExcelDownload name={'AMC-' + selected.mberNo + '-운용리츠'} label="운용 리츠 엑셀 다운로드" disabled={!portfolioRows.length}
+            sheets={() => [{
+              title: '운용 리츠별 재무',
+              headers: ['운용사', '리츠 번호', '리츠명', '자산유형', '재무 기준·조회 상태', '자산 (원)', '부채 (원)', '자본 (원)'],
+              rows: portfolioRows.map(reit => [selected.mberNm, reit.reitsNo, reit.reitsNm, reit.invtTrgetNm,
+                periodLabel(reit, financials), excelNumber(reit.assets), excelNumber(reit.inQuarter ? reit.quarterReport.debtSum : null),
+                excelNumber(reit.inQuarter ? reit.quarterReport.caplSum : null)]),
+            }, quarterInfo(financials)]}/>
           {visibleReits.length ? <ul className="amc-reits" aria-label="선택한 AMC의 운용 리츠">{visibleReits.map(reit => (
             <li key={reit.reitsNo}>
               <div className="amc-reit-identity">

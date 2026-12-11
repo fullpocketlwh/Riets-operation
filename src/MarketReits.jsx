@@ -8,6 +8,7 @@ import ReitFinancialHistory from './ReitFinancialHistory.jsx';
 import {companySearchKey} from './amcPortfolio.js';
 import OfficialReitFinancials, {quarterBalance} from './OfficialReitFinancials.jsx';
 import {officialReitUrl} from './domain.js';
+import ExcelDownload from './ExcelDownload.jsx';
 
 const tabs = [
   {id: 'companies', label: '리츠 목록'},
@@ -44,6 +45,9 @@ const companyFields = [['mberNm', '운용사'], ['reitsTyNm', '리츠 유형'], 
   ['cnfmAtNm', '인가 구분'], ['confmDe', '인가일'], ['fondDe', '설립일'],
   ['lstDe', '상장일'], ['pssrpNm', '공모여부'], ['cxfc', '대표이사'],
   ['telno', '회사 전화번호'], ['addr', '회사 주소'], ['ratio', '연환산배당률 (%)']];
+
+const detailTitles = {reports: '투자보고서', assets: '투자대상', disclosures: '수시공시', offerings: '공모현황'};
+const disclosureCategory = code => disclosureCategories[code] ?? '기타 수시공시';
 
 const format = value => {
   if (value == null || String(value).trim() === '') return '—';
@@ -118,7 +122,8 @@ function CompanyDetails({record, financials}) {
   );
 }
 
-function DetailResults({reitNumber, kind, noticeType}) {
+function DetailResults({record, kind, noticeType}) {
+  const {reitsNo: reitNumber, reitsNm} = record;
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(false);
@@ -152,6 +157,7 @@ function DetailResults({reitNumber, kind, noticeType}) {
   if (!result) return <p className="market-message" role="status">공식 자료를 조회하는 중입니다.</p>;
 
   const fields = columns[kind];
+  const detailTitle = noticeType ? disclosureViews.find(([key]) => key === noticeType)[1] : detailTitles[kind];
   const totalPages = paginate ? Math.max(1, Math.ceil(result.total / 10)) : 1;
   function changePage(value) {
     setResult(null);
@@ -161,6 +167,15 @@ function DetailResults({reitNumber, kind, noticeType}) {
     <>
       <div className="market-result-info">
         <span role="status">{paginate ? `${page}페이지` : '첫 페이지'} {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
+        <ExcelDownload name={detailTitle + '-' + reitNumber + '-' + page + '페이지'} disabled={!result.records.length}
+          label={paginate ? '이 페이지 엑셀 다운로드' : '엑셀 다운로드'} sheets={() => [{
+            title: detailTitle, headers: fields.map(([, label]) => label),
+            rows: result.records.map(row => fields.map(([key]) => key === 'matterCode' ? disclosureCategory(row[key]) : row[key])),
+          }, {
+            title: '조회 정보', headers: ['항목', '값'],
+            rows: [['리츠명', reitsNm], ['리츠 번호', reitNumber], ['공시 유형', detailTitle],
+              ['페이지', page], ['원천 목록 건수', result.total], ['조회 시각', result.checked_at], ['공식 출처', result.source_url]],
+          }]}/>
         <a className="text-button" href={result.source_url} target="_blank" rel="noreferrer">
           리츠정보시스템 원문 <ExternalLink size={13}/>
         </a>
@@ -174,7 +189,7 @@ function DetailResults({reitNumber, kind, noticeType}) {
               <td key={key} className={['changeCn', 'bsnsPlan', 'adres'].includes(key) ? 'public-content' : undefined}>
                 {key === 'notice_url' && row[key] ? <a className="text-button" href={row[key]} target="_blank" rel="noreferrer"
                   aria-label={`${row.pblntfDe || ''} ${row.matterNm || '공시'} 원문`}>공시 원문 <ExternalLink size={12}/></a>
-                  : key === 'matterCode' ? disclosureCategories[row[key]] ?? '기타 수시공시' : format(row[key])}
+                  : key === 'matterCode' ? disclosureCategory(row[key]) : format(row[key])}
               </td>
             ))}</tr>
           ))}</tbody>
@@ -196,7 +211,7 @@ function ReitDisclosures({record}) {
         onClick={() => setView(key)}>{label}</button>)}
     </div>
     {view === 'reports' && <p className="market-message">투자보고서는 공시일 대신 공식 목록의 회기·분기를 표시합니다.</p>}
-    <DetailResults key={view} reitNumber={record.reitsNo} kind={view === 'reports' ? 'reports' : 'disclosures'}
+    <DetailResults key={view} record={record} kind={view === 'reports' ? 'reports' : 'disclosures'}
       noticeType={view === 'board' || view === 'shareholders' ? view : undefined}/>
   </>;
 }
@@ -295,7 +310,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         {columns[id] && (record
           ? id === 'disclosures'
             ? <ReitDisclosures key={selected} record={record}/>
-            : <DetailResults key={`${selected}:${id}`} reitNumber={selected} kind={id}/>
+            : <DetailResults key={`${selected}:${id}`} record={record} kind={id}/>
           : <p className="market-message">위에서 리츠를 선택하세요.</p>)}
         </>}
       </div>

@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {ExternalLink} from 'lucide-react';
+import ExcelDownload from './ExcelDownload.jsx';
 
 const columns = {
   reits: [['reitsNo', '번호'], ['reitsNm', '리츠명'], ['mberNm', '운용사'],
@@ -82,6 +83,19 @@ export function CatalogListing({listing, onSelect}) {
           <span role="status">{listing.complete ? '전체' : '첫 페이지'} {listing.records.length}건 중 {rows.length}건</span>
         </div>
       )}
+      <div className="catalog-filters">
+        <ExcelDownload name={isReit ? '리츠-목록' : 'AMC-목록'} disabled={!rows.length}
+          label={isReit ? '검색 결과 엑셀 다운로드' : '엑셀 다운로드'} sheets={() => [{
+            title: isReit ? '리츠 목록' : 'AMC 목록',
+            headers: fields.map(([, label]) => label),
+            rows: rows.map(row => fields.map(([key]) => key === 'invtTrgetNm' ? assetType(row) : row[key])),
+          }, {
+            title: '조회 정보', headers: ['항목', '값'],
+            rows: [['목록 범위', listing.complete ? '공식 전체 목록' : '공식 첫 페이지'],
+              ['검색어', query || '전체'], ['대표 자산유형', type || '전체'], ['엑셀 행 수', rows.length],
+              ['공식 출처', listing.source_url]],
+          }]}/>
+      </div>
       <div className="table-wrap">
         <table>
           <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}</tr></thead>

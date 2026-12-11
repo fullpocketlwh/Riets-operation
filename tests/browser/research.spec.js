@@ -92,7 +92,7 @@ test('한 리츠의 이사회·주주총회·투자보고서 공시를 유형별
 });
 test('real financial sample has source PDF links and does not appear for another REIT',async({page})=>{
  await page.goto('http://127.0.0.1:3000/');
- await page.getByRole('navigation').getByRole('button',{name:'리츠 정보'}).click();
+ await page.getByRole('button',{name:'전체 정보 보기'}).click();
  await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toHaveCount(0);
  await page.locator('.reit-selector').getByRole('button',{name:'케이비용인아산리테일'}).click();
  await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toBeVisible();
@@ -197,4 +197,28 @@ test('호매실 투자보고서에서 분기 손익과 공시된 상환 구간�
   await expect(senior).toContainText('1년 초과~3년 이하');
   await expect(senior).toContainText('PF 보증서');
   await expect(loans.getByRole('row', {name: /주택도시기금/})).toHaveCount(2);
+});
+
+test('공시 필터와 현재 페이지를 엑셀로 내려받는다', async ({page}) => {
+  const catalog = JSON.parse(readFileSync(new URL('../../research/evidence/public-catalog.json', import.meta.url)));
+  await page.route('**/api/research/status', route => route.fulfill({json: {public_catalog: catalog}}));
+  await page.route('**/api/research/reits/697/disclosures?*', route => route.fulfill({json: {
+    records: [{matterCode: 'RT02100010', matterNm: '이사회 결의', pblntfDe: '2026-09-10',
+      notice_url: 'https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=106343'}],
+    total: 12,
+  }}));
+  await page.goto('/');
+  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('combobox', {name: '대표 자산유형'}).selectOption('리테일');
+  const catalogDownload = page.waitForEvent('download');
+  await page.getByRole('button', {name: '검색 결과 엑셀 다운로드'}).click();
+  expect((await catalogDownload).suggestedFilename()).toMatch(/^리츠-목록-.*\.xlsx$/);
+
+  await page.getByRole('tab', {name: '공시사항', exact: true}).click();
+  await page.getByRole('combobox', {name: '조회할 리츠'}).selectOption('697');
+  await page.getByRole('button', {name: '이사회', exact: true}).click();
+  await page.getByRole('navigation', {name: '수시공시 목록 페이지'}).getByRole('button', {name: '다음'}).click();
+  const noticesDownload = page.waitForEvent('download');
+  await page.getByRole('button', {name: '이 페이지 엑셀 다운로드'}).click();
+  expect((await noticesDownload).suggestedFilename()).toMatch(/^이사회-697-2페이지-.*\.xlsx$/);
 });

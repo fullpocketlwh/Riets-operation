@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount} from './amcPortfolio.js';
 import {officialReitUrl} from './domain.js';
+import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
 import {balanceFields, extraIncomeFields, historyAmount, historyThroughMonth, incomeFields} from './reitHistory.js';
 
 const hundredMillion = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
@@ -79,12 +80,14 @@ export default function ReitFinancialHistory({record}) {
     rows.some(row => balanceAmount(historyAmount(row, key)) !== null))] : fields;
   const activeMetric = chartFields.some(([key]) => key === metric) ? metric : fields[0][0];
   const reportFields = income && rows.some(row => row.reportIncome);
+  const statementTitle = income ? '손익계산서' : '재무상태표';
+  const source = officialReitUrl({reitsNo: record.reitsNo, businessReport: record.bsnsReprtAt === 'Y'});
   const failures = (data?.failed ?? []).map(key => ({balance: '재무상태표', income: '손익 차트', filings: '공시일'}[key]));
   const missingDates = data?.records.some(row => !row.publishedAt);
 
   return <section className="official-reit-financials reit-history" aria-label="공시 재무 흐름">
     <header><div><h4>월별 재무 조회</h4><p>선택 월 말까지 공시된 자료 중 가장 최근 재무 기준일을 보여줍니다.</p></div>
-      <a className="text-button" href={officialReitUrl({reitsNo: record.reitsNo, businessReport: record.bsnsReprtAt === 'Y'})}
+      <a className="text-button" href={source}
         target="_blank" rel="noreferrer">공식 재무 차트 <ExternalLink size={13}/></a>
     </header>
     <HistoryMonth month={month} onChange={setMonth}/>
@@ -105,6 +108,18 @@ export default function ReitFinancialHistory({record}) {
         </section>
         {income && <p>영업수익·영업이익은 공식 차트 기준입니다. 당기순이익과 세부 항목은 확인된 투자보고서에서 표시합니다. 회기별 손익 대상 기간이 다를 수 있습니다.</p>}
         <FinancialChart rows={rows} fields={chartFields} metric={activeMetric} onMetricChange={setMetric}/>
+        <ExcelDownload name={statementTitle + '-' + record.reitsNo + '-' + (month || '최신')} sheets={() => [{
+          title: statementTitle,
+          headers: ['재무 기준일', '공시일', ...chartFields.map(([, label]) => label + ' (원)'), '공시 원문',
+            ...(reportFields ? ['보고서 손익 시작일', '보고서 공시일', '투자보고서 출처', '원문 쪽'] : [])],
+          rows: [...rows].reverse().map(row => [row.asof, row.publishedAt, ...chartFields.map(([key]) => excelNumber(historyAmount(row, key))),
+            row.noticeUrl, ...(reportFields ? [row.reportIncome?.periodStart, row.reportIncome?.publishedAt,
+              row.reportIncome?.sourceUrl, row.reportIncome?.page] : [])]),
+        }, {
+          title: '조회 정보', headers: ['항목', '값'],
+          rows: [['리츠명', record.reitsNm], ['리츠 번호', record.reitsNo], ['조회 월', month || '최신'],
+            ['공식 차트', source], ['조회 시각', data.checkedAt], ['조회 실패 항목', failures.join('·') || null]],
+        }]}/>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="재무 시계열 표">
           <table aria-label={income ? '기준일별 손익계산서 (원)' : '기준일별 자산·부채·자본 (원)'}>
             <thead><tr><th scope="col">재무 기준일</th><th scope="col">공시일</th>

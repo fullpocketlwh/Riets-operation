@@ -237,3 +237,14 @@
 .reit-compare-table thead th { color: #174d37; }
 .reit-compare-table tbody th { background: #f7faf7; color: #263c30; }
 .reit-compare-table td { font-variant-numeric: tabular-nums; }
+
+.main-menu { margin-top: 32px; }
+.operations-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.operations-menu [aria-pressed="true"] { background: #eaf2ed; border-color: #b8cfc0; color: #205a41; }
+.excel-action { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: 11px; }
+.excel-action button:disabled { opacity: .6; cursor: default; }
+.excel-action [role="alert"] { color: #945237; }
+.table-export { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+@media (max-width: 700px) {
+  .main-menu .nav { flex-direction: column; gap: 6px; padding: 11px 0; font-size: 9px; white-space: nowrap; }
+}

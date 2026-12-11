@@ -3,6 +3,7 @@ import {ExternalLink} from 'lucide-react';
 import {balanceAmount} from './amcPortfolio.js';
 import FinancialMetrics from './FinancialMetrics.jsx';
 import {FilingDate} from './ReitFinancialHistory.jsx';
+import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
 
 const cleanAccount = value => value.replace(/^(?:[0-9]+[.)]|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.)\s*/, '').replace(/\s/g, '');
 const formatAmount = value => balanceAmount(value)?.toLocaleString('ko-KR') ?? '미확인';
@@ -56,13 +57,41 @@ export default function ReportFinancialStructure({record, sample, documents}) {
     return value === undefined ? [] : [{name, value, page: statement.page}];
   });
 
+  function exportReport() {
+    return [
+      {title: '투자보고서', headers: ['항목', '값'],
+        rows: [['리츠명', record.reitsNm], ['보고 시작일', doc.period_start], ['보고 종료일', doc.period_end],
+          ['공시일', doc.disclosure_date], ['공식 공시 원문', doc.disclosure_url], ['공식 투자보고서 목록', reportLink]]},
+      ...[
+        ['재무상태표', balance, doc.period_end],
+        ['손익 최근 3개월', income, incomeStart + ' ~ ' + doc.period_end],
+      ].filter(([, accounts]) => accounts.length).map(([title, accounts, period]) => ({
+        title, headers: ['계정', '금액 (원)', '보고 기간·기준일', '원문 쪽'],
+        rows: accounts.map(({name, value, page}) => [name, excelNumber(value), period, page]),
+      })),
+      ...(loans.length ? [{
+        title: '차입 조건',
+        headers: ['차입처', '보고액 (백만원)', '공시 금리 (%)', '공시 All-in 금리 (%)', '금리 조건', '대출 기간 (년)',
+          '차입일', '만기일', '상환 구간', '담보제공자산', '담보 주석', '원문 쪽', '차입 주석 쪽', '담보 주석 쪽'],
+        rows: loans.map(loan => [loan.lender, excelNumber(loan.reported_balance), excelNumber(loan.rate_percent),
+          excelNumber(loan.all_in_rate_percent), [loan.rate_condition_raw, loan.rate_note].filter(Boolean).join(' · '),
+          excelNumber(loan.term_years), loan.borrowed_at, loan.matures_at, loan.maturity_window,
+          loan.collateral_raw, loan.collateral_note, loan.page, loan.notes_page, loan.collateral_note_page]),
+      }] : []),
+    ];
+  }
+
   return <section className="official-reit-financials report-financial-structure" aria-label="투자보고서 재무구조">
     <header><div><h4>투자보고서 재무구조</h4><p>보고기간 {doc.period_start} ~ {doc.period_end}</p>
       {doc.disclosure_date && <p>공시일 <FilingDate row={{publishedAt: doc.disclosure_date, noticeUrl: doc.disclosure_url}}/></p>}
     </div>
-      <a className="text-button" href={pdfAvailable ? pdf : reportLink} target="_blank" rel="noreferrer">
+      <div className="table-export">
+        <ExcelDownload name={'투자보고서-재무차입-' + record.reitsNo + '-' + doc.period_end}
+          label="보고서 수치 엑셀 다운로드" sheets={exportReport}/>
+        <a className="text-button" href={pdfAvailable ? pdf : reportLink} target="_blank" rel="noreferrer">
         {pdfAvailable ? '원본 투자보고서 PDF' : '공식 투자보고서 목록'} <ExternalLink size={13}/>
-      </a>
+        </a>
+      </div>
     </header>
     {income.length > 0 && <><h5>손익 · 최근 3개월</h5><p>{incomeStart} ~ {doc.period_end}</p>
       <FinancialMetrics items={income.map(({name, value}) => [name, value])}/>
