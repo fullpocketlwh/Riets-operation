@@ -2,6 +2,22 @@
 
 새 항목은 **맨 위**에 추가. 각 세션 종료 시 필수 작성.
 
+## 2026-12-11 — Claude — T0-14
+
+- 한 일: Codex의 T0-00 커밋을 리뷰했다. 다른 환경에서 실패하던 테스트 설정을 고쳤고, 초보 Owner 기준으로 공동 작업 지침을 정리했다.
+- 변경 파일:
+  - `playwright.config.js`: Chromium 경로를 `/usr/bin/chromium`으로 고정하던 설정을 `CHROMIUM_PATH` 환경 변수로 바꿨다. 지정하지 않으면 Playwright 기본 Chromium을 쓴다.
+  - `tests/browser/research.spec.js`: 원본 PDF가 없는 새 클론에서는 PDF 다운로드 검사를 건너뛰고 그 사실을 기록한다. PDF는 Git에 올리지 않는 `research/data/`에 있어서 새 클론에서 항상 실패했다.
+  - `README.md`: `/workspace/...` 경로와 캐시 옵션을 일반 명령으로 바꿨다. 인증이 없는 서버의 실행 예시를 `127.0.0.1`로 바꾸고 이유를 적었다.
+  - `AGENTS.md`, `CLAUDE.md`, `docs/09_역할분담.md`, `TASKS.md`: 작업 흐름을 단계별로 정리했다. "묻지 않고 진행 / Owner 승인 필요" 표를 추가하고, 현재 디렉터리 기준으로 담당을 정했다. Owner 진행 순서도 추가했다.
+- 테스트 결과: `npm test` 11개 통과, `npm run build` 성공, Python 24개 통과(실제 PDF가 없어 3개 생략), `npx playwright test` 4개 통과(새 클론이라 PDF 검사 생략).
+- 남은 일 / 다음 담당 추천:
+  - `package.json`의 `dev`·`preview` 스크립트가 `--host 0.0.0.0`으로 열린다. Vite가 `/api`를 3000번 서버로 넘기므로, 같은 네트워크의 누구나 대량 조회 버튼을 누를 수 있다. Codex 작업 환경에서 필요한 설정일 수 있어 그대로 두었다. Codex 확인 필요.
+  - `research/evidence/latest.json`은 같은 날짜 실행 파일과 내용이 같다. 실행할 때마다 커밋 대상 파일이 늘어나므로 보관 방식을 정해야 한다.
+  - `server.py`, `transport.py`, `src/*.jsx`는 한 줄에 여러 문장을 압축해 써서 리뷰하기 어렵다. 다음에 해당 파일을 수정할 때 함께 정리하면 좋다.
+  - `src/LiveReport.jsx`는 원본 PDF가 없어도 "원본 PDF" 링크를 보여주고, 누르면 404가 뜬다.
+- 결정 필요 (사람 승인): `0.0.0.0` 개발 서버 설정 유지 여부, evidence 파일 커밋 방식.
+
 ## 2026-12-10 — Codex — T0-00
 
 - 현재 PoC, 공개 공시 검증 결과, Claude Code와 Codex 공통 지침을 초기 커밋 대상으로 정리했다. 사용자가 GitHub `main`에 게시를 승인했다.

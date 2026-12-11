@@ -34,6 +34,9 @@ test('real financial sample has source PDF links and does not appear for another
  await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toBeVisible();
  await expect(page.getByText('126,226,017,312',{exact:false})).toBeVisible();
  await expect(page.locator('.live-report tbody tr')).toHaveCount(7);
- const href=await page.getByRole('link',{name:'원본 PDF',exact:true}).getAttribute('href');const response=await page.request.get('http://127.0.0.1:3000'+href);expect(response.status()).toBe(200);expect(response.headers()['content-type']).toBe('application/pdf');expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
+ // The PDF lives in git-ignored research/data/, so a fresh clone has no copy to serve.
+ const {documents}=await (await page.request.get('http://127.0.0.1:3000/api/research/status')).json();
+ if(documents.length){const href=await page.getByRole('link',{name:'원본 PDF',exact:true}).getAttribute('href');const response=await page.request.get('http://127.0.0.1:3000'+href);expect(response.status()).toBe(200);expect(response.headers()['content-type']).toBe('application/pdf');expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');}
+ else test.info().annotations.push({type:'skipped-check',description:'원본 PDF 없음(research/data/ 미보유): PDF 다운로드 검사 생략'});
  await page.locator('.reit-selector').getByRole('button',{name:'계룡케이비고양제7호'}).click();await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toHaveCount(0);
 });
