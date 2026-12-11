@@ -15,7 +15,7 @@ npm run dev -- --port 3000 --strictPort
 
 프로덕션 번들: `npm run build`, 번들 확인: `npm run preview -- --port 3000 --strictPort`.
 
-검증: `npm test`, `npx playwright test`. 브라우저 테스트는 Playwright 기본 Chromium을 사용하며, 다른 Chromium을 쓰려면 `CHROMIUM_PATH=/usr/bin/chromium npx playwright test`처럼 경로를 지정합니다.
+검증: `npm test`, `npx playwright test`. 브라우저 테스트는 Playwright 기본 Chromium을 사용합니다. 처음 한 번 `npx playwright install chromium`으로 설치하세요. 이미 설치된 다른 Chromium을 쓰려면 `CHROMIUM_PATH=/usr/bin/chromium npx playwright test`처럼 경로를 지정합니다.
 
 ## 현재 구현
 

@@ -17,7 +17,7 @@
 
 1. **시작**: `git status --short --branch`로 상태를 보고, `main`을 최신으로 받는다. HANDOFF.md 맨 위 항목을 읽는다.
 2. **브랜치**: `<agent>/<task-id>-<slug>` 형식으로 만든다. `agent`는 `claude` 또는 `codex`다. 예: `claude/T0-11-law-list`.
-3. **담당 표시**: TASKS.md의 상태를 `IN_PROGRESS(<agent>)`로 바꾸고, 첫 커밋을 푸시한 뒤 **초안(Draft) PR**을 연다. 브랜치의 TASKS.md는 병합 전까지 상대 에이전트에게 보이지 않으므로, 초안 PR이 "작업 중"을 알리는 신호다. 작업 전에 열린 PR 목록을 보고, 상대가 같은 디렉터리를 작업 중이면 Owner에게 순서를 묻는다.
+3. **담당 표시**: TASKS.md의 상태를 `IN_PROGRESS(<agent>)`로 바꾼다. Owner가 이 태스크의 GitHub 공유를 허락했으면 첫 커밋을 푸시하고 **초안(Draft) PR**을 연다. 허락이 없으면 로컬 브랜치에서만 작업하고, 끝난 뒤 푸시해도 되는지 Owner에게 묻는다. 브랜치의 TASKS.md는 병합 전까지 상대 에이전트에게 보이지 않으므로, 초안 PR이 "작업 중"을 알리는 신호다. 작업 전에 열린 PR 목록을 보고, 상대가 같은 디렉터리를 작업 중이면 Owner에게 순서를 묻는다.
 4. **커밋**: 메시지는 `[T1-03] 변경 요약` 형식으로 쓴다.
 5. **완료**: 아래 6절 검증을 실행하고, HANDOFF.md 맨 위에 템플릿대로 기록한다. TASKS.md 상태를 `REVIEW`로 바꾸고, PR을 리뷰 요청 상태로 전환한다.
 6. **리뷰**: 상대 에이전트가 PR을 리뷰한다. 담당 분리와 교차 리뷰는 [역할 분담](docs/09_역할분담.md)을 따른다.
@@ -25,11 +25,12 @@
 
 ## 3. 묻지 않고 해도 되는 일 / Owner 승인이 필요한 일
 
-Owner가 태스크를 맡기면 아래 왼쪽 항목은 따로 묻지 않고 진행한다. 오른쪽 항목은 HANDOFF.md 또는 PR에 이유·영향·대안을 적고, Owner의 답을 받은 뒤 진행한다.
+Owner가 태스크를 맡기면 아래 왼쪽 항목은 따로 묻지 않고 진행한다. 태스크를 맡기는 것과 GitHub 공유를 허락하는 것은 별개다. Owner가 "GitHub에 올려줘"처럼 공유를 함께 말했을 때만 그 태스크를 푸시한다. 오른쪽 항목은 HANDOFF.md 또는 PR에 이유·영향·대안을 적고, Owner의 답을 받은 뒤 진행한다.
 
 | 묻지 않고 진행 | Owner 승인 필요 |
 |---|---|
-| 자기 브랜치 생성·커밋·푸시, 초안 PR 작성 | `main` 병합 (Owner가 직접) |
+| 자기 브랜치 생성·커밋 (로컬) | GitHub 푸시·PR 작성 (저장소가 공개라면 올린 내용을 누구나 볼 수 있다) |
+| Owner가 공유를 허락한 태스크의 푸시·초안 PR, PR 수정 반영 | `main` 병합 (Owner가 직접) |
 | 테스트·빌드 실행 | 공용 데이터 모델, DB 스키마, 검증 기준, 운용규모 산식 변경 |
 | TASKS.md·HANDOFF.md 기록 | 새 패키지(의존성) 추가, 기술 스택 결정 |
 | 상대 에이전트 PR 리뷰 | 대량 수집, 유료 호출, 리츠정보시스템 웹·PDF 자동수집 확대 |
@@ -56,7 +57,7 @@ Owner가 태스크를 맡기면 아래 왼쪽 항목은 따로 묻지 않고 진
 | 변경 대상 | 실행할 검증 |
 |---|---|
 | 웹 (`src/`, `tests/`) | `npm test`, `npm run build` |
-| 화면 흐름 변경 | 위 검증과 `npx playwright test` (다른 Chromium을 쓰려면 `CHROMIUM_PATH`를 지정) |
+| 화면 흐름 변경 | 위 검증과 `npx playwright test` (처음 한 번 `npx playwright install chromium`, 다른 Chromium을 쓰려면 `CHROMIUM_PATH`를 지정) |
 | Python (`research/`) | `PYTHONPATH=research .venv-poc/bin/python -m unittest discover -s research/tests` |
 | 문서 | 링크와 경로가 실제로 있는지 확인 |
 
