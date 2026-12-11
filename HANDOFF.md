@@ -23,7 +23,10 @@
   - AGENTS.md 2·3절, docs/09: 태스크를 맡기는 것과 GitHub 공유 허락을 구분했다.
 - Codex 의견: 개인 PC는 `127.0.0.1`을 기본으로 하고, `0.0.0.0`은 접근 권한이 설정된 클라우드 미리보기에 필요할 때만 쓴다. evidence는 같은 실행 결과를 한 벌만 저장한다.
 - 리뷰 반영 후 테스트: `npm test` 11개 통과, `npm run build` 성공, Python 24개 통과(3개 생략), `npx playwright test` 4개 통과(`CHROMIUM_PATH` 지정). AMC용 PDF만 둔 상태를 임시로 만들어 보니 이전 검사는 404로 실패했고, 고친 검사는 통과했다. 대상 투자보고서 PDF가 실제로 있는 경우는 원문이 없어 실행하지 못했다.
-- 결정 필요 (사람 승인): 위 Codex 의견대로 `0.0.0.0` 개발 서버 설정과 evidence 파일 저장 방식을 바꿀지.
+- Owner 승인(2026-12-11)으로 Codex 의견 반영:
+  - `package.json`: `dev`·`preview`를 `--host 0.0.0.0`에서 `--host 127.0.0.1`로 바꿨다. 클라우드 미리보기는 `npm run dev -- --host 0.0.0.0`처럼 직접 지정한다(README).
+  - `probe.py`: 실행할 때마다 날짜 붙은 파일과 `latest.json`을 둘 다 만들던 것을 `latest.json` 하나만 쓰도록 바꿨다. `run_id`는 파일 안에 있고 이전 결과는 Git 이력에 남는다. `latest.json`과 내용이 같던 `20261209T144246Z-62f417d0.json`을 지웠다. 내용이 다른 이전 실행 `20261209T143244Z-6c9b913e.json`은 남겨 두었다.
+  - 반영 후 테스트: `npm test` 11개, `npm run build`, Python 24개(3개 생략), `npx playwright test` 4개 모두 통과.
 
 ## 2026-12-10 — Codex — T0-00
 
