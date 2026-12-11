@@ -222,3 +222,40 @@ test('공시 필터와 현재 페이지를 엑셀로 내려받는다', async ({p
   await page.getByRole('button', {name: '이 페이지 엑셀 다운로드'}).click();
   expect((await noticesDownload).suggestedFilename()).toMatch(/^이사회-697-2페이지-.*\.xlsx$/);
 });
+
+test('리츠 목록에서 인가연도, AMC, 자산 규모를 함께 적용한다', async ({page}) => {
+  const evidence = name => JSON.parse(readFileSync(new URL('../../research/evidence/' + name + '.json', import.meta.url)));
+  await page.route('**/api/research/status', route => route.fulfill({json: {
+    public_catalog: evidence('public-catalog'),
+    quarterly_financials: evidence('quarterly-financials'),
+  }}));
+  await page.route('**/api/research/reits/697/companies', route => route.fulfill({json: {}}));
+  await page.goto('/');
+  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
+  const panel = page.getByRole('tabpanel', {name: '리츠 목록'});
+  await expect(panel.getByRole('heading', {name: '리츠 기본정보', exact: true})).toBeVisible();
+  await panel.getByRole('combobox', {name: '대표 자산유형'}).selectOption('리테일');
+  await panel.getByRole('combobox', {name: '인가연도'}).selectOption('2018');
+  await panel.getByRole('combobox', {name: 'AMC', exact: true}).selectOption('KB부동산신탁(주)');
+  const scale = panel.getByRole('combobox', {name: '운용자산 규모'});
+  await scale.selectOption('1,000억 ~ 5,000억 원 미만');
+  const table = panel.getByRole('table');
+  const row = table.getByRole('row', {name: /케이비용인아산리테일/});
+  await expect(row).toContainText('1,262.26');
+  await expect(row).toContainText('2026-09-30');
+  await expect(table.locator('tbody tr')).toHaveCount(1);
+  await row.getByRole('button').click();
+  const basic = panel.getByRole('region', {name: '선택한 리츠 기본정보'});
+  const financials = panel.getByRole('region', {name: '공식 분기 재무'});
+  await expect(basic).toBeVisible();
+  await expect(financials).toBeVisible();
+  expect((await basic.boundingBox()).y).toBeLessThan((await financials.boundingBox()).y);
+  await scale.selectOption('자산 미확인');
+  await expect(row).toHaveCount(0);
+  await expect(panel.getByRole('button', {name: '검색 결과 엑셀 다운로드'})).toBeDisabled();
+  await panel.getByRole('button', {name: '초기화', exact: true}).click();
+  await expect(panel.getByRole('combobox', {name: '인가연도'})).toHaveValue('');
+  await expect(panel.getByRole('combobox', {name: 'AMC', exact: true})).toHaveValue('');
+  await page.setViewportSize({width: 390, height: 844});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

@@ -221,6 +221,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
   const companyTab = useRef(null);
+  const basicHeading = useRef(null);
   const listing = catalog?.lists.find(item => item.kind === 'reits');
   const records = listing?.records || [];
   const choices = [...new Map([...records, ...(catalog?.examples || [])]
@@ -277,6 +278,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
               setActive(index);
               document.getElementById(`market-tab-${target}`)?.focus();
             }}/> : <>
+        {id === 'companies' && <h3 ref={basicHeading} tabIndex={-1} className="market-basic-heading">리츠 기본정보</h3>}
         <div className="market-controls">
           {searchable && <label>리츠명 검색
             <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
@@ -298,15 +300,19 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={String(reit.reitsNo) === selected}
             onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}
         </div>}
-        {id === 'companies' && record &&
-          <OfficialReitFinancials record={record} financials={financials}/>}
+        {id === 'companies' && (record ? <>
+          <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>
+          <OfficialReitFinancials record={record} financials={financials}/>
+        </> : <p className="market-basic-hint">리츠를 선택하면 운용사, 인가 현황, 회사 정보를 볼 수 있습니다.</p>)}
         {id === 'financials' && record && <>
           <ReitFinancialHistory key={record.reitsNo} record={record}/>
           <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
         </>}
-        {id === 'companies' && record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
         {id === 'companies' && listing &&
-          <CatalogListing listing={listing} onSelect={row => setSelected(String(row.reitsNo))}/>}
+          <CatalogListing listing={listing} financials={financials} onSelect={row => {
+            setSelected(String(row.reitsNo));
+            basicHeading.current?.focus();
+          }}/>}
         {columns[id] && (record
           ? id === 'disclosures'
             ? <ReitDisclosures key={selected} record={record}/>
