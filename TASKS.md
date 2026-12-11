@@ -1,7 +1,7 @@
 # TASKS.md
 
 상태: TODO / IN_PROGRESS(agent) / REVIEW / DONE / BLOCKED(사유)
-담당 제안은 docs/09 기준. 사람(Owner) 태스크는 에이전트가 수행할 수 없음.
+담당 제안은 docs/09 기준. Owner는 저장소 주인(사용자)이며, Owner 태스크는 에이전트가 수행할 수 없음.
 
 아래 일정은 설계 패키지의 제안입니다. 현재 PoC 실측과 완료 범위는 [HANDOFF.md](HANDOFF.md)를 확인하세요.
 
@@ -10,6 +10,7 @@
 | ID | 태스크 | 담당 | 상태 |
 |---|---|---|---|
 | T0-00 | 현재 PoC와 협업 지침을 GitHub에 공유할 기준 커밋으로 정리 | codex | DONE |
+| T0-30 | Codex 초기 작업 리뷰, 실행 환경 의존 수정, 공동 작업 지침 정리 | claude | REVIEW |
 | T0-32 | PRD 사용 범위·우선순위를 Owner 결정에 맞게 수정 | claude | REVIEW |
 
 ## Phase 0 — 검증 (게이트: P0 미확인 해소)

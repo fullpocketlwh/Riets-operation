@@ -9,14 +9,13 @@
 ## 실행
 
 ```sh
-cd /workspace/Riets-operation
-npm ci --cache /workspace/.npm-cache
+npm ci
 npm run dev -- --port 3000 --strictPort
 ```
 
 프로덕션 번들: `npm run build`, 번들 확인: `npm run preview -- --port 3000 --strictPort`.
 
-검증: `npm test`, `npx playwright test`. 브라우저 테스트는 `/usr/bin/chromium`을 사용합니다. 다른 환경에서는 `playwright.config.js`의 실행 경로를 설치된 Chromium에 맞추세요.
+검증: `npm test`, `npx playwright test`. 브라우저 테스트는 Playwright 기본 Chromium을 사용합니다. 처음 한 번 `npx playwright install chromium`으로 설치하세요. 이미 설치된 다른 Chromium을 쓰려면 `CHROMIUM_PATH=/usr/bin/chromium npx playwright test`처럼 경로를 지정합니다.
 
 ## 현재 구현
 
@@ -50,17 +49,16 @@ API와 이메일 공급자는 아직 선정·연결하지 않았으며, 특정 A
 통합 웹앱(리츠·운용 업무 + 공시 데이터)의 현재 실행 방법:
 
 ```sh
-cd /workspace/Riets-operation
-npm ci --cache /workspace/.npm-cache
+npm ci
 npm run build
 python3 -m venv .venv-poc
-.venv-poc/bin/python -m pip install --cache-dir /workspace/.pip-cache -r requirements-poc.txt
-PYTHONPATH=research .venv-poc/bin/python -m reit_poc.server --host 0.0.0.0 --port 3000
+.venv-poc/bin/python -m pip install -r requirements-poc.txt
+PYTHONPATH=research .venv-poc/bin/python -m reit_poc.server --host 127.0.0.1 --port 3000
 ```
 
 `npm run preview`만 사용하면 기존 정적 화면은 표시되지만 새 수집 API는 동작하지 않습니다. 위 Python 서버를 사용하세요. 포트가 이미 사용 중이면 실행 중인 동일 앱인지 확인하고 재사용하며 다른 시스템 서비스를 종료하지 마세요. 개발 시 Python 서버를 3000에 두고 Vite를 `npm run dev -- --port 5173 --strictPort`로 실행하면 `/api`가 프록시됩니다.
 
-웹의 **공시 데이터 → 공식 출처 접속 확인**은 사용자 요청서의 공개 URL 8곳만 확인합니다. 보고서 전체 다운로드/유료 API/LLM/대량 수집은 실행하지 않습니다. 실제 결과는 `research/evidence/latest.json`, 원문은 필요시 `research/data/`에 보관합니다. 실패는 UI에 그대로 표시하며 웹페이지 접속 성공을 API·재무 파싱 검증 성공으로 취급하지 않습니다. 이 서버는 단일 소유자용 PoC이며 외부 팀에 공개하기 위한 애플리케이션 인증·사용자 권한은 없습니다.
+웹의 **공시 데이터 → 공식 출처 접속 확인**은 사용자 요청서의 공개 URL 8곳만 확인합니다. 보고서 전체 다운로드/유료 API/LLM/대량 수집은 실행하지 않습니다. 실제 결과는 `research/evidence/latest.json`, 원문은 필요시 `research/data/`에 보관합니다. 실패는 UI에 그대로 표시하며 웹페이지 접속 성공을 API·재무 파싱 검증 성공으로 취급하지 않습니다. 이 서버는 단일 소유자용 PoC이며 외부 팀에 공개하기 위한 애플리케이션 인증·사용자 권한은 없습니다. 그래서 기본 예시는 내 컴퓨터에서만 접속되는 `127.0.0.1`입니다. `0.0.0.0`으로 열면 같은 네트워크의 누구나 공식 사이트 대량 조회(약 500건)를 실행시킬 수 있습니다. 개발 서버(`npm run dev`, `npm run preview`)도 같은 이유로 `127.0.0.1`에서 열립니다. 접근 권한이 설정된 클라우드 미리보기에서만 `npm run dev -- --host 0.0.0.0`처럼 직접 지정하세요. 접속 확인 결과는 `latest.json` 한 벌만 저장하고(안에 `run_id`가 있음), 이전 실행 결과는 Git 이력에서 확인합니다.
 
 AMC 대시보드는 한국시간 기준 최근 종료 분기의 자산·부채·자본을 전체 리츠의 공식 재무 차트에서 조회합니다. AMC를 선택하기 전에 공통 집계에 반영합니다. **집계 기준 및 공식 출처**에서 전체 분기 재무를 갱신할 수 있습니다. 터미널에서는 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.quarterly_financials`로 미조회·실패 항목부터 이어서 확인하며, `--refresh`로 이미 확인한 항목도 다시 조회합니다.
 
