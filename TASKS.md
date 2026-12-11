@@ -43,6 +43,7 @@
 | T0-27 | 리츠 기본정보 우선 배치와 인가연도·AMC·자산 규모 조회 | codex | DONE | T0-26 |
 | T0-28 | 리츠 목록 우선 배치와 OpenDART 자산총계 보완 | codex | BLOCKED(OpenDART 실응답 검증) | T0-27 |
 | T0-29 | 전체 시장 대시보드·투자보고서 검색·AMC 목록 스크롤 | codex | DONE | T0-28 |
+| T0-31 | Hallmark로 화면 디자인 전면 개편 (Codex T0-29 화면 기준) | claude | REVIEW | T0-29 |
 
 ## Phase 1 — 기반
 | ID | 태스크 | 담당 | 상태 | 의존 |

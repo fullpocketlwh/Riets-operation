@@ -1,0 +1,28 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "almanac",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "nav": "top bar",
+  "footer": "kept",
+  "imagery": "none",
+  "photos": [],
+  "signature": "the market table on the printed sheet, figures in mono",
+  "sections": [
+   "dashboard",
+   "research",
+   "market list",
+   "AMC dashboard",
+   "tasks",
+   "alerts"
+  ],
+  "waived": [
+   "39b"
+  ],
+  "prompt": "Korean REIT market analysis workspace",
+  "date": "2026-12-11"
+ }
+]
