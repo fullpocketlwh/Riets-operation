@@ -323,6 +323,21 @@ test('OpenDART의 보완 자산은 출처를 표시하며 리츠정보시스템 
   await expect(official.getByRole('link', {name: '리츠정보시스템'})).toBeVisible();
 });
 
+test('안건별 기록에 이벤트 유형과 결의 단계를 표시하고 실행으로 처리하지 않는다', async ({page}) => {
+ const evidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
+ const snapshot = evidence('public-snapshot');
+ const events = evidence('disclosure-events').events;
+ await page.route('**/api/research/status', route => route.fulfill({json: {public_snapshot: snapshot, disclosure_events: events.slice(0, 3)}}));
+ await page.goto('/');
+ await page.getByText('데이터 출처와 수집 점검', {exact: true}).click();
+ await page.getByRole('button', {name: /안건별 기록/}).click();
+ const row = title => page.getByRole('row').filter({hasText: title});
+ await expect(row(snapshot.events[1].agenda_title)).toContainText('배당 · 결의됨 · 실행 여부 미확인 · 공식 상세 응답 기준 · 의사록 원문 미대조');
+ await expect(row(snapshot.events[0].agenda_title)).toContainText('기타 · 결의됨 · 실행 여부 미확인');
+ // An agenda item without a structured event keeps the unconfirmed label.
+ await expect(row(snapshot.events[3].agenda_title)).toContainText('이벤트 구조화 전 · 거래 실행 여부 미확인');
+});
+
 test('시장 전체 목록에서 공시된 리츠 세부정보를 연다', async ({page}) => {
   const evidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
   const catalog = evidence('public-catalog');

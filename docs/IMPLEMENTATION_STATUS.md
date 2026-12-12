@@ -8,7 +8,7 @@
 | 리츠·AMC 목록, 검색, 비교, Excel | 공개 웹 JSON 엔드포인트 5개를 확인했고 조회 화면을 연결 | [보관 목록](../research/evidence/public-catalog.json)은 리츠 494개·AMC 91곳 전체를 포함하는 수집 시점 자료다. |
 | 2026년 3분기 시장·AMC 집계 | `main`에서 사용 가능 | [재무 차트 자료](../research/evidence/quarterly-financials.json) 417/494개와 [AMC 91곳 재합산 검산](research/AMC-2026-Q3-VALIDATION.md). 공식 시장 운용규모와 대조 미완료 |
 | 재무 시계열·공시·투자보고서·차입조건 | `main`에 조회 화면과 원문 연결 | 문서 3건을 다운로드했다. PDF 1건의 재무상태표 40행·손익계산서 25행·대출 7행을 추출했고 자산 등식(A-01)을 통과했다. 전체 원문·회기별 재무 미확보. [표본 기록](research/FOLLOWUP.md) |
-| 공시 이벤트 | 기존 이사회 안건 표본의 결의일·지급일 구분 | [안건 표본](../research/evidence/public-snapshot.json) 4건. 정정 이력·집행까지 전수 연결되지 않음 |
+| 공시 이벤트 | 기존 이사회 안건 표본을 안건별 이벤트(유형·결의 단계)로 구조화 (`disclosure_events.py`), "안건별 기록" 화면에 유형·결의 단계 표시 | [이벤트 결과](../research/evidence/disclosure-events.json) 4건, 모두 원본 그대로(RAW). 결의일·실행일은 원문에서 미확인이라 결측 사유로 기록. 원문 대조·정정 이력·집행 연결 미완료 |
 | OpenDART 자산 보완 | `main`에 보완 기능 있음 | Claude 환경에서 롯데리츠 별도 계정 1건 실응답. Codex는 502, 앱 반영 미검증 |
 | MY REITs·운용 업무·알림 | `main`에 리츠 선택·브라우저 저장 일정·메일 미리보기 | 공유 DB·권한·실제 메일 발송 미연결 |
 | 정기 수집·DB·팀 공유·M3 | 계획 | 기술·권한·이용 범위 확인 필요 |

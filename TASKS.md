@@ -63,7 +63,7 @@
 | T1-09 | 수집 원천 모듈 경계 정리: Open API / 웹 JSON / PDF / 공시 첨부 / OpenDART를 기존 `research/reit_poc` 모듈에 매핑, 공통 인터페이스 문서화 | claude | DONE | | 모듈별 테스트 통과, 재개발 없음. [대응표](docs/research/SOURCE-MODULES.md) |
 | T1-10 | 필수 메타 v0.2 (`fs_scope`, `extraction_method`, `missing_reason`, `is_correction`)를 `schema.py`에 추가 | claude | DONE (PR #19) | T1-09 | 기존 증거 JSON 재생성 테스트 |
 | T1-11 | AUM 검증 AUM-01~07 구현, 공식값·자체 산출 구분 표시 | codex | TODO | T0-35 | 규칙별 테스트 + 3분기 결과 보고 |
-| T1-12 | 공시 이벤트 구조화 (1공시 N이벤트, 결의/실행) - 기존 샘플에 적용 | claude | TODO | T1-10 | 의사록 4건 원문 대조 |
+| T1-12 | 공시 이벤트 구조화 (1공시 N이벤트, 결의/실행) - 기존 샘플에 적용 | claude | IN_PROGRESS(claude) — 구조 구현·샘플 적용(PR #21), 원문 대조는 Codex(Owner 결정 2026-12-12) | T1-10 | 의사록 4건 원문 대조 |
 | T1-13 | 대출 시설·이력 구조 - 기존 샘플에 적용 | claude | TODO | T1-10 | 대출 7행 원문 대조 |
 | T1-14 | `public-catalog.json`에서 기능에 쓰지 않는 연락처 필드 제거 | claude | DONE | | 화면·테스트 영향 없음 확인 |
 | T1-16 | PRODUCT_VISION에 "팀이 쓰는 비공식 업무 도구" 성격 기록 (Owner 결정 2026-12-12) | claude | DONE | | Owner 확인 |
