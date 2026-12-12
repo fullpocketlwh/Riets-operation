@@ -9,22 +9,20 @@
 
 ## 열린 PR
 
-| PR | 내용 | 다음 행동 |
-|---|---|---|
-| [#19](https://github.com/fullpocketlwh/Riets-operation/pull/19) | T1-10 필수 메타 4개를 `schema.py`에 추가 | Codex 리뷰 |
+없음(PR #20 병합 기준). 새 PR이 생기면 `| PR | 내용 | 다음 행동 |` 표로 적는다.
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
 ## 미해결 문제
 
 - **Open API 응답 오류**(T0-03): 키 인증은 통과하지만 리츠·AMC 목록 모두 `resultCode 500 서비스 오류`가 온다. 포털 테스트 화면도 같아서 제공기관 쪽 문제로 확정했다. 근거: [FOLLOWUP](docs/research/FOLLOWUP.md).
-- **Codex 클라우드의 OpenDART HTTP 502**: 2026-12-12 Codex 확인 결과 Codex 환경은 공용 인터넷 전체 허용이고 시크릿도 연결돼 있어, Claude 환경의 원인(허용 주소 누락, 키 49자)과는 다르다. 원인 [미확인]. 키 전달 방식 차이는 [README 실행 환경](README.md#실행-환경)에 있다.
+- **Codex 클라우드의 OpenDART HTTP 502**: Codex는 공용 인터넷 허용과 시크릿 연결을 확인했고, `502` 원인과 실제 키 유효성은 [미확인]이다(2026-12-12). Codex에서는 키 없는 요청도 `502`였으므로 키 길이만으로는 이 오류를 설명할 수 없다. 키 전달 방식 차이는 [README 실행 환경](README.md#실행-환경)에 있다.
 - **증거 JSON 형식 불일치**: `structured.py`가 만드는 `homaesil-document.json`, `retail-document.json`은 T1-10 스키마를 거치지 않고 예전 `statement_scope`를 쓴다. 원문 PDF가 있는 환경에서 T1-12·T1-13 작업 때 맞춘다.
 
 ## 다음 작업
 
 - Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, OpenDART 502 원인 확인.
-- Claude: PR #19 병합 후 T1-12·T1-13.
+- Claude: T1-12·T1-13.
 
 ## Owner 결정·확인 필요
 

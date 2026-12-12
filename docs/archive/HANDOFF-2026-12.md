@@ -1,8 +1,26 @@
 # HANDOFF 기록 보관 (~2026-12-12)
 
-T1-18(2026-12-12)에서 HANDOFF.md를 상태판으로 바꾸면서 옮긴 기록이다. 내용은 고치지 않고 그대로 옮겼다. 이 파일은 더 고치지 않는다. 문서 안의 상대 링크는 저장소 맨 위를 기준으로 쓰여 있다.
+T1-18(2026-12-12)에서 HANDOFF.md를 상태판으로 바꾸면서 옮긴 기록이다. 내용은 고치지 않고 그대로 옮겼다. 맨 위 T1-10 항목은 PR #19 병합 후 옮겼다. 이 파일은 더 고치지 않는다. 문서 안의 상대 링크는 저장소 맨 위를 기준으로 쓰여 있다.
 
 ---
+
+## 2026-12-12 — Claude — T1-10
+
+- 한 일: Owner 승인(2026-12-12 채팅 "승인합니다")에 따라 필수 메타 4개를 `research/reit_poc/schema.py`의 `Evidence`에 넣었다. 재무 후보(`FinancialCandidate`)와 대출·계약 근거가 모두 물려받는다.
+  - `extraction_method`: 필수. PDF 추출기는 `PDF_TEXT`를 넣는다.
+  - `fs_scope`: 재무 후보는 `UNKNOWN`(원문에서 연결/별도를 아직 읽지 않음). 옛 `statement_scope`(항상 빈 값)를 대신한다.
+  - `missing_reason`: 선택. 비어 있으면 null.
+  - `is_correction`: 기본 null(정정 여부 미확인). 사실 레코드로 올릴 때 `updtAt` 등 근거로 정한다(Codex 리뷰 반영).
+  - 정의서에 없는 코드는 거부한다(테스트 추가).
+  - PDF 후보 출력 형식이 바뀌어 `parser_version`을 `poc-evidence-2`로 올렸다. 후보와 사실 레코드의 경계는 docs/06 1절에 적었다.
+- 변경 파일: `research/reit_poc/schema.py`, `research/reit_poc/pdf.py`, `research/tests/test_poc.py`, `docs/06_데이터항목정의서.md`(1절 끝 문단), `TASKS.md`(T1-10 REVIEW).
+- 테스트 결과: Python 30개 통과(3개는 `research/data/` 원문이 없어 건너뜀).
+- 확인된 사실 (근거: 코드 확인 2026-12-12):
+  - 저장된 증거 JSON 중 `schema.py`를 거치는 파일은 없다. `homaesil-document.json`, `retail-document.json`은 `structured.py`가 따로 만들고, 원문 PDF가 이 환경에 없어 재생성하지 못했다. 그래서 "기존 증거 JSON 재생성 테스트"는 합성 PDF 테스트로 대신했다.
+- 남은 일 / 다음 담당 추천: `structured.py` 출력도 같은 메타를 쓰게 맞추는 일은 T1-12·T1-13에서 함께 한다(원문 PDF가 있는 환경 필요). 리뷰: Codex.
+- 질문/미확인:
+  - 재무 후보는 값을 일부러 비워 두는데(검토 전), `missing_reason` 코드 중 이 상황에 맞는 것이 없어 null로 두었다. 필요하면 코드 추가를 정한다(검증 기준 변경이라 Owner 승인 대상).
+- 결정 필요 (사람 승인): 위 `missing_reason` 코드 추가 여부(급하지 않음).
 
 ## 2026-12-12 — Claude — T1-17
 

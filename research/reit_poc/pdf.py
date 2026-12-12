@@ -39,11 +39,11 @@ def extract_pdf(path):
                     if account in compact:
                         # No number is assigned automatically: columns/period/unit require reconciliation.
                         candidates.append({'original_account':account,'standard_account':standard,'value':None,
-                            'period':None,'unit':None,'statement_scope':None,'page':n+1,'quote':line,
-                            'method':'rule_candidate','validation_status':'REVIEW_REQUIRED'})
+                            'period':None,'unit':None,'fs_scope':'UNKNOWN','page':n+1,'quote':line,
+                            'method':'rule_candidate','extraction_method':'PDF_TEXT','validation_status':'REVIEW_REQUIRED'})
                 if any(key in line for key in ('차입','대출','위탁계약','임대차','운용보수')):
-                    sections.append({'page':n+1,'quote':line,'validation_status':'REVIEW_REQUIRED'})
-    return Extraction.model_validate({'document_sha256':hashlib.sha256(body).hexdigest(),'parser_version':'poc-evidence-1',
+                    sections.append({'page':n+1,'quote':line,'extraction_method':'PDF_TEXT','validation_status':'REVIEW_REQUIRED'})
+    return Extraction.model_validate({'document_sha256':hashlib.sha256(body).hexdigest(),'parser_version':'poc-evidence-2',
         'status':'PARTIAL','semantic_accuracy':'UNVERIFIED','pages':pages,
         'financial_candidates':candidates,'loan_and_contract_evidence':sections,
         'missing_values_policy':'NULL; candidate evidence is never a verified financial fact',
