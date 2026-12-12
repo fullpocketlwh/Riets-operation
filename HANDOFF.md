@@ -2,6 +2,17 @@
 
 새 항목은 **맨 위**에 추가. 각 세션 종료 시 필수 작성.
 
+## 2026-12-12 — Claude — T0-03 (진단)
+
+- 한 일: Open API HTTP 400·코드 10 원인을 진단했다. 앱 코드는 바꾸지 않았다.
+- 확인된 사실:
+  - 클라이언트 주소와 필수 요청변수가 Swagger 명세와 일치한다.
+  - 실제 서버는 키 없음 → HTTP 401·코드 20, 가짜 키 → HTTP 403·코드 30으로 답한다. 이전 Codex 환경의 "키 유무와 관계없이 400·코드 10"과 다르다. 근거와 표: [FOLLOWUP](docs/research/FOLLOWUP.md) 마지막 절.
+  - 결론: 400은 우리 코드·API가 아니라 이전 실행 환경의 요청 전달 방식에서 생긴 것으로 판단한다.
+- 환경 변경 (Owner 승인 2026-12-12): 개인 클라우드 환경 `Riets-operation`을 만들고 허용 주소에 `apis.data.go.kr`를 추가했다. 이 환경의 설정 스크립트는 Default 환경과 같은 디자인 도구 설치이며, 새 세션에서 아직 검증되지 않았다.
+- 남은 일 / 다음 담당: Owner가 `Riets-operation` 환경 변수 `DATA_GO_KR_SERVICE_KEY`에 Decoding 키를 넣었다. 환경 변수는 새 세션에서 반영되므로, 다음 Claude 세션에서 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.api_sample`로 1건씩 호출해 확정한다. Network secrets 방식은 이 API에 쓸 수 없다(키가 주소로 전달돼야 함).
+- 결정 필요: 없음.
+
 ## 2026-12-12 — Codex — T0-38
 
 - [PR #6 리뷰](https://github.com/fullpocketlwh/Riets-operation/pull/6#issuecomment-7642312980)의 엑셀 파일명 문제를 재현했다. 엑셀은 브라우저에서 생성되고 `write-excel-file`이 `blob:` 링크의 `a.download` 속성으로 파일명을 제안한다. HTTP 다운로드 헤더는 사용하지 않는다.
