@@ -1,7 +1,7 @@
 import React from 'react';
 import {ExternalLink} from 'lucide-react';
 import FinancialMetrics from './FinancialMetrics.jsx';
-import {officialReitUrl} from './domain.js';
+import {FINANCIAL_REFERENCE_NOTE, officialReitUrl} from './domain.js';
 
 const fields = [['assetsSum', '자산총계'], ['debtSum', '부채총계'], ['caplSum', '자본총계']];
 
@@ -36,6 +36,7 @@ export default function OfficialReitFinancials({record, financials}) {
           리츠정보시스템 재무 출처 <ExternalLink size={13}/>
         </a>
       </header>
+      <p className="reference-note">{FINANCIAL_REFERENCE_NOTE}</p>
       <p>분기 기준{period && ` · ${period}`}{balance && <> · 재무 기준일 <time dateTime={balance.asof}>{balance.asof}</time></>}</p>
       {note && <p role="status">{note}</p>}
       {balance && <FinancialMetrics items={fields.map(([field, label]) => [label, balance[field]])}/>}

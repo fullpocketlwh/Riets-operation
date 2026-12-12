@@ -85,6 +85,7 @@ test('시장과 AMC가 전월을 기본으로 같은 공시 마감일에 맞춰 
   await expect(month.getByRole('option')).toHaveCount(36);
   await expect(month.getByRole('option').last()).toHaveAttribute('value', '2023-12');
   await expect(market).toContainText('2026-11-30까지 공시');
+  await expect(market.getByText('참고용 정보입니다. 최종 확인은 공시 원문에서 하세요.')).toBeVisible();
   await expect(market).toContainText('2 / 3');
   const marketTotal = market.getByText('시장 전체 자산총계', {exact: true}).locator('..');
   await expect(marketTotal).toContainText('자료 부족 · 1개 리츠 자산총계 미확인');

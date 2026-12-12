@@ -5,6 +5,7 @@ test('create, complete recurring task, persist, register sourced information and
  await page.getByRole('button',{name:'업무 등록',exact:true}).first().click();
  const dialog=page.getByRole('dialog');await dialog.locator('[name=title]').fill('재산세 납부 확인');await dialog.locator('[name=due]').fill('2026-12-10');await dialog.locator('[name=cycle]').selectOption('monthly');await dialog.locator('[name=owner]').fill('담당자');await dialog.getByRole('button',{name:'업무 등록',exact:true}).click();
  await expect(page.getByText('재산세 납부 확인',{exact:true})).toBeVisible();
+ await expect(page.getByText('마감일은 참고용입니다. 최종 기한은 고지서와 공시 의무 원문에서 확인하세요.')).toBeVisible();
  await page.getByRole('button',{name:'완료',exact:true}).click();await page.reload();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('reit-workspace-v1')).tasks.map(t=>[t.due,t.done]))).toEqual([['2026-12-10',true],['2027-01-10',false]]);
  await page.getByRole('button',{name:'전체 정보 보기'}).click();

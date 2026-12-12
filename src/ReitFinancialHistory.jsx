@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount} from './amcPortfolio.js';
-import {officialReitUrl} from './domain.js';
+import {FINANCIAL_REFERENCE_NOTE, officialReitUrl} from './domain.js';
 import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
 import {balanceFields, extraIncomeFields, historyAmount, historyThroughMonth, incomeFields} from './reitHistory.js';
 
@@ -90,6 +90,7 @@ export default function ReitFinancialHistory({record}) {
       <a className="text-button" href={source}
         target="_blank" rel="noreferrer">공식 재무 차트 <ExternalLink size={13}/></a>
     </header>
+    <p className="reference-note">{FINANCIAL_REFERENCE_NOTE}</p>
     <HistoryMonth month={month} onChange={setMonth}/>
     {error ? <div role="status">재무 시계열을 불러오지 못했습니다.{' '}
       <button type="button" className="secondary" onClick={() => {setError(false); setAttempt(attempt + 1);}}>다시 조회</button>

@@ -12,7 +12,7 @@
 | PR | 내용 | 다음 행동 |
 |---|---|---|
 | [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | 공시 안건 이벤트 구조와 기존 표본 적용 | 교차 리뷰 확인 |
-| [#22](https://github.com/fullpocketlwh/Riets-operation/pull/22) | 시장·AMC 월별 재무 조회와 자산 소계 표시 | 교차 리뷰 확인 |
+| T1-21 PR | 재무·마감일 화면의 "참고용, 최종 확인은 원문" 안내 | Codex 리뷰 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
