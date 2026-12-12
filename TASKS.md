@@ -2,7 +2,7 @@
 
 상태: TODO / IN_PROGRESS(agent) / REVIEW / DONE / BLOCKED(사유) / HOLD(보류 사유)
 담당 제안은 docs/09 기준. Owner는 저장소 주인(사용자)이며, Owner 태스크는 에이전트가 수행할 수 없음.
-목적과 우선순위는 [PRODUCT_VISION.md](PRODUCT_VISION.md)를 따른다. 상태는 근거가 있는 것만 DONE으로 표시한다(2026-12-11 T0-33 재점검).
+목적과 우선순위는 [프로젝트 목표](docs/PROJECT_GOALS.md)를 따른다. 상태는 근거가 있는 것만 DONE으로 표시한다(2026-12-11 T0-33 재점검).
 
 ## 구현 현황 (2026-12-12 확인, T1-18에서 Open API 행 갱신)
 
@@ -87,6 +87,7 @@
 | T1-16 | PRODUCT_VISION에 "팀이 쓰는 비공식 업무 도구" 성격 기록 (Owner 결정 2026-12-12) | claude | DONE | | Owner 확인 |
 | T1-17 | OpenDART 클라우드 실패 원인 확인과 실응답 1건 기록 | claude | DONE (PR #18) | | FOLLOWUP 기록 |
 | T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | REVIEW | | 문서 링크 확인, 브랜치 목록 |
+| T1-20 | 프로젝트 목표·기능·데이터 지침을 목적별 문서로 정비 | codex | REVIEW | T1-18 | 문서 구조·링크, 현재 구현과 목표 구분 |
 | T1-15 | 외부 폰트 자체 호스팅 검토 (PR #3) | codex | TODO | T0-31 병합 | 네트워크 요청에 외부 폰트 없음 |
 
 보류 (v0.1 원안, 저장소 단계 결정 전까지): T1-02 Docker Compose(postgres), T1-03 메타 테이블 마이그레이션, T1-07 마스터 로더 + SCD2 이력. 서버 DB 도입은 [로드맵 v0.2](docs/08_로드맵.md) 순서 5에서 Owner가 결정한다.
