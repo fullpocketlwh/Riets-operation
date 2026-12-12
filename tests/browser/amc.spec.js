@@ -35,7 +35,7 @@ test('AMC 비교에서 세 곳을 선택하고 중복 없이 월말 공시 자�
   await expect(comparison).toHaveCount(0);
   await expect(second.locator('option[value="144"]')).toBeDisabled();
   await second.selectOption('141');
-  await expect(comparison.getByRole('row', {name: /확인 자산 합계/})).toContainText('1,262.26');
+  await expect(comparison.getByRole('row', {name: /^수탁 리츠 자산총계 합계\(자체 산출\)/})).toContainText('1,262.26');
   const coverage = comparison.getByRole('row', {name: /자산 확인 리츠/});
   await expect(coverage.getByRole('cell')).toHaveText(['1 / 19개', '0 / 52개']);
   await expect(comparison.getByRole('row', {name: '분기 확인 리츠'}).getByRole('cell')).toHaveText(['18 / 19개', '40 / 52개']);
@@ -102,6 +102,11 @@ test('시장과 AMC가 전월을 기본으로 같은 공시 마감일에 맞춰 
   const retail = portfolio.getByRole('listitem').filter({hasText: '케이비용인아산리테일'});
   const amcReference = portfolio.getByRole('region', {name: '분기 기준 참고'});
   await expect(amcReference).toContainText('3 / 3개');
+  await expect(amcReference).toContainText('수탁 리츠 자산총계 합계(자체 산출)');
+  await expect(amcReference).toContainText('운용규모(공식) 공식 통계 미확보');
+  await amcReference.getByText('집계 검증', {exact: true}).click();
+  await expect(amcReference).toContainText('연결·별도 미확인 3 / 3개');
+  await expect(amcReference).toContainText('AMC 번호 수동 대조 필요');
   const amcQuarterText = await amcReference.innerText();
   await expect(portfolio).toContainText('동일 기준일·공시일의 금액 충돌로 제외');
   await expect(retail).toContainText('재무 기준일 2026-09-30 · 공시일 2026-10-29');
