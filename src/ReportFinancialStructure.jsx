@@ -1,3 +1,4 @@
+import {FINANCIAL_REFERENCE_NOTE} from './domain.js';
 import React from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount} from './amcPortfolio.js';
@@ -101,6 +102,7 @@ export default function ReportFinancialStructure({record, sample, documents}) {
         </a>
       </div>
     </header>
+    <p className="reference-note">{FINANCIAL_REFERENCE_NOTE}</p>
     {income.length > 0 && <><h5>손익 · 최근 3개월</h5><p>{incomeStart} ~ {doc.period_end}</p>
       <FinancialMetrics items={income.map(({name, value}) => [name, value])}/>
     </>}

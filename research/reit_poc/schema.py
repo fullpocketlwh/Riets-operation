@@ -1,3 +1,4 @@
+from decimal import Decimal
 from datetime import date
 from typing import Literal
 from pydantic import BaseModel,ConfigDict,Field,model_validator
@@ -74,4 +75,65 @@ class DisclosureEvent(BaseModel):
                 raise ValueError(f'{name}: missing reason required exactly when the value is empty')
         if self.stage=='EXECUTED' and self.executed_on is None:
             raise ValueError('EXECUTED requires executed_on')
+        return self
+
+LOAN_MISSABLE=Literal['tranche','committed_amount','drawn_on','maturity_on','rank','rate_percent']
+
+class LoanFacility(BaseModel):
+    """docs/06 8.2: one facility (약정) per lender row; the reported balance is not the committed or drawn amount."""
+    model_config=ConfigDict(extra='forbid')
+    facility_id:str
+    reit_listing_no:str
+    lender_raw:str  # original wording, footnote marks included
+    lender_name:str  # footnote marks and spacing removed; no other renaming
+    tranche:str|None
+    committed_amount:Decimal|None
+    balance:Decimal
+    balance_unit:Literal['KRW_million']
+    balance_asof:date
+    rate_type:Literal['FIXED','FLOATING','UNKNOWN']
+    rate_percent:Decimal|None
+    all_in_rate_percent:Decimal|None
+    rate_condition_raw:str
+    drawn_on:date|None
+    maturity_on:date|None
+    maturity_window:str|None  # range wording when the report gives no date
+    rank:str|None
+    collateral_raw:str
+    refinances_facility_id:str|None=None
+    missing:dict[LOAN_MISSABLE,MISSING_REASONS]
+    source_kind:Literal['PARSE']
+    source_url:str
+    source_location:str
+    quote:str
+    collected_at:str
+    extraction_method:Literal['PDF_TABLE','OCR','MANUAL']
+    verification_status:Literal['RAW','VERIFIED']
+    is_correction:bool|None=None
+
+    @model_validator(mode='after')
+    def every_empty_field_has_a_reason(self):
+        for name in LOAN_MISSABLE.__args__:
+            if (getattr(self,name) is None)!=(name in self.missing):
+                raise ValueError(f'{name}: missing reason required exactly when the value is empty')
+        if self.maturity_on is None and not self.maturity_window:
+            raise ValueError('maturity needs a date or the reported window')
+        return self
+
+class LoanEvent(BaseModel):
+    """docs/06 8.2: history rows of a facility. Only events with a date printed in the source are recorded."""
+    model_config=ConfigDict(extra='forbid')
+    event_id:str
+    facility_id:str
+    event_type:Literal['DRAWDOWN','INCREASE','REPAYMENT','EXTENSION','REFINANCE','RATE_RESET']
+    event_on:date
+    amount:Decimal|None
+    missing:dict[Literal['amount'],MISSING_REASONS]
+    disclosure_event_id:str|None=None  # link to DisclosureEvent when a resolution is found
+    source_location:str
+    note:str
+
+    @model_validator(mode='after')
+    def amount_has_a_reason(self):
+        if (self.amount is None)!=('amount' in self.missing):raise ValueError('amount: missing reason required exactly when empty')
         return self

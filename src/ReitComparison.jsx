@@ -1,3 +1,4 @@
+import {FINANCIAL_REFERENCE_NOTE} from './domain.js';
 import React, {useEffect, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {balanceAmount, companySearchKey} from './amcPortfolio.js';
@@ -230,6 +231,7 @@ export default function ReitComparison({records, financials, quarterly, reports,
 
   return <section className="official-reit-financials reit-compare" aria-label="리츠·섹터 비교">
     <header><h4>리츠·섹터 비교</h4></header>
+    <p className="reference-note">{FINANCIAL_REFERENCE_NOTE}</p>
     <div className="market-financial-quick reit-compare-scope" role="group" aria-label="비교 범위">
       <button type="button" aria-pressed={!bySector} onClick={() => {if (bySector) changeScope('reit');}}>리츠별</button>
       <button type="button" aria-pressed={bySector} onClick={() => {if (!bySector) changeScope('sector');}}>섹터별</button>
