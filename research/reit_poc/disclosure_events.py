@@ -27,9 +27,10 @@ TYPE_RULES=[
 RESOLVED_WORDS={'의결','가결','승인','원안가결','원안의결'}
 
 def event_type(title):
-    for words,kind in TYPE_RULES:
-        if any(w in title for w in words):return kind
-    return 'OTHER'
+    kinds={kind for words,kind in TYPE_RULES if any(w in title for w in words)}
+    if 'LOAN_REFINANCE' in kinds:kinds.discard('LOAN_NEW')  # a refinancing title also names the loan
+    # Several actions in one title stay OTHER until the minutes are read; the title itself is kept.
+    return kinds.pop() if len(kinds)==1 else 'OTHER'
 
 def structure(snapshot):
     events=[]

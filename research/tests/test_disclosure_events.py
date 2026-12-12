@@ -15,6 +15,7 @@ class DisclosureEvents(unittest.TestCase):
         self.assertEqual(de.event_type('현금배당 결의의 건'),'DIVIDEND')
         self.assertEqual(de.event_type('기존 대출 리파이낸싱 승인의 건'),'LOAN_REFINANCE')
         self.assertEqual(de.event_type('제17기 위탁보수 지급 승인의 건'),'OTHER')
+        self.assertEqual(de.event_type('배당을 위한 신규 차입 승인의 건'),'OTHER')
 
     def test_unknown_decision_is_not_marked_resolved(self):
         row={'disclosure_number':1,'source_item_index':0,'agenda_number':2,'agenda_title':'정관 변경의 건','original_decision':'',

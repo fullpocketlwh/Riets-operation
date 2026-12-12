@@ -8,7 +8,8 @@ const eventTypes={ASSET_ACQUISITION:'자산 취득',ASSET_DISPOSAL:'자산 처�
 const eventStages={RESOLVED:'결의됨',EXECUTED:'실행 확인',CANCELLED:'취소',UNCONFIRMED:'결의 여부 미확인'};
 function eventStatus(event){
  if(!event) return '이벤트 구조화 전 · 거래 실행 여부 미확인';
- return [eventTypes[event.event_type],eventStages[event.stage],event.stage==='EXECUTED'?`실행일 ${event.executed_on}`:'실행 여부 미확인'].join(' · ');
+ return [eventTypes[event.event_type],eventStages[event.stage],event.stage==='EXECUTED'?`실행일 ${event.executed_on}`:'실행 여부 미확인',
+  ...(event.verification_status==='RAW'?['공식 상세 응답 기준 · 의사록 원문 미대조']:[])].join(' · ');
 }
 export default function Research({managed}){
  const [resultTab,setResultTab]=useState('investment_reports');

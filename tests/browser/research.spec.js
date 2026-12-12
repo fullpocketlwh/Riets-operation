@@ -326,7 +326,7 @@ test('안건별 기록에 이벤트 유형과 결의 단계를 표시하고 실�
  await page.getByText('데이터 출처와 수집 점검', {exact: true}).click();
  await page.getByRole('button', {name: /안건별 기록/}).click();
  const row = title => page.getByRole('row').filter({hasText: title});
- await expect(row(snapshot.events[1].agenda_title)).toContainText('배당 · 결의됨 · 실행 여부 미확인');
+ await expect(row(snapshot.events[1].agenda_title)).toContainText('배당 · 결의됨 · 실행 여부 미확인 · 공식 상세 응답 기준 · 의사록 원문 미대조');
  await expect(row(snapshot.events[0].agenda_title)).toContainText('기타 · 결의됨 · 실행 여부 미확인');
  // An agenda item without a structured event keeps the unconfirmed label.
  await expect(row(snapshot.events[3].agenda_title)).toContainText('이벤트 구조화 전 · 거래 실행 여부 미확인');
