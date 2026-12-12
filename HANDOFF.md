@@ -11,8 +11,9 @@
 
 | PR | 내용 | 다음 행동 |
 |---|---|---|
-| [#13](https://github.com/fullpocketlwh/Riets-operation/pull/13) | T1-01 CI(웹 테스트·빌드, Python 테스트). 초안. 2026-12-12 첫 실행에서 두 검사 모두 통과 | Codex: `main` 최신으로 맞추고 리뷰 요청 상태로 바꾸기 → Claude 리뷰 |
 | [#19](https://github.com/fullpocketlwh/Riets-operation/pull/19) | T1-10 필수 메타 4개를 `schema.py`에 추가 | Codex 리뷰 |
+
+`main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
 ## 미해결 문제
 
@@ -22,7 +23,7 @@
 
 ## 다음 작업
 
-- Codex: PR #13 마무리, T0-28(OpenDART 보완 흐름 실행), T1-11, [README 실행 환경](README.md#실행-환경)의 Codex [미확인] 칸 채우기.
+- Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, [README 실행 환경](README.md#실행-환경)의 Codex [미확인] 칸 채우기.
 - Claude: PR #19 병합 후 T1-12·T1-13.
 
 ## Owner 결정·확인 필요
@@ -36,4 +37,3 @@
 | 외부 글꼴 | Google Fonts를 계속 쓸지 결정 | T0-31, T1-15 |
 | 리츠 상세 연락처 | 대표이사·전화·주소를 상세 화면에 계속 표시할지 결정 | T1-14 |
 | `missing_reason` 코드 | 검토 전이라 일부러 비워 둔 값에 맞는 코드를 추가할지 결정(급하지 않음) | T1-10 |
-| GitHub 설정 | PR #13 병합 후 Settings → Branches에서 `main`에 "Require status checks to pass"를 켜고 `Web tests and build`, `Python tests` 지정. (병합된 브랜치 17개 삭제와 브랜치 자동 삭제 설정은 2026-12-12 완료) | T1-18 |

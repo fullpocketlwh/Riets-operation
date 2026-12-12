@@ -23,8 +23,8 @@ Claude Code와 Codex는 서로 다른 클라우드 환경에서 실행된다. �
 
 | 항목 | 기준 | Claude Code 환경 (2026-12-12 확인) | Codex 환경 |
 |---|---|---|---|
-| Node.js | 24 (이 문서, PR #13 CI) | 22.23.5 | [미확인] |
-| Python | 3.12 (PR #13 CI) | 3.13.18 | [미확인] |
+| Node.js | 24 (이 문서, CI `.github/workflows/ci.yml`) | 22.23.5 | [미확인] |
+| Python | 3.12 (CI) | 3.13.18 | [미확인] |
 | Chromium | Playwright 기본 또는 `CHROMIUM_PATH` | Chrome for Testing 158, `/opt/pw-browsers/chromium` | Chromium 156, Chrome for Testing 159 (T0-38) |
 | 문자 설정 | `LC_ALL=C.UTF-8` | 기본값 POSIX라 직접 지정 필요 | 기본값 [미확인]. `LC_ALL=C`에서 같은 문제 재현(T0-38) |
 | `.venv-poc` | 아래 "공시 데이터 웹 화면" 절 명령으로 만든다 | 새 세션마다 없음. 직접 만들어야 함 | [미확인] |
