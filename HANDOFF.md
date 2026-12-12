@@ -18,12 +18,12 @@
 ## 미해결 문제
 
 - **Open API 응답 오류**(T0-03): 키 인증은 통과하지만 리츠·AMC 목록 모두 `resultCode 500 서비스 오류`가 온다. 포털 테스트 화면도 같아서 제공기관 쪽 문제로 확정했다. 근거: [FOLLOWUP](docs/research/FOLLOWUP.md).
-- **Codex 클라우드의 OpenDART HTTP 502**: Claude 환경의 원인(허용 주소 누락, 키 49자)과 같은지 [미확인]. Codex 환경에도 `opendart.fss.or.kr` 허용과 40자 키가 필요하다. 설정 방법은 [README 실행 환경](README.md#실행-환경)에 있다.
+- **Codex 클라우드의 OpenDART HTTP 502**: 2026-12-12 Codex 확인 결과 Codex 환경은 공용 인터넷 전체 허용이고 시크릿도 연결돼 있어, Claude 환경의 원인(허용 주소 누락, 키 49자)과는 다르다. 원인 [미확인]. 키 전달 방식 차이는 [README 실행 환경](README.md#실행-환경)에 있다.
 - **증거 JSON 형식 불일치**: `structured.py`가 만드는 `homaesil-document.json`, `retail-document.json`은 T1-10 스키마를 거치지 않고 예전 `statement_scope`를 쓴다. 원문 PDF가 있는 환경에서 T1-12·T1-13 작업 때 맞춘다.
 
 ## 다음 작업
 
-- Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, [README 실행 환경](README.md#실행-환경)의 Codex [미확인] 칸 채우기.
+- Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, OpenDART 502 원인 확인.
 - Claude: PR #19 병합 후 T1-12·T1-13.
 
 ## Owner 결정·확인 필요
