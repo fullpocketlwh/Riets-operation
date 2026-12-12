@@ -58,10 +58,20 @@ class POC(unittest.TestCase):
             result=extract_pdf(path)
             self.assertEqual(result['semantic_accuracy'],'UNVERIFIED');self.assertEqual(len(result['pages']),1)
             self.assertTrue(result['financial_candidates']);self.assertIsNone(result['financial_candidates'][0]['value'])
+            first=result['financial_candidates'][0]
+            self.assertEqual((first['fs_scope'],first['extraction_method'],first['missing_reason'],first['is_correction']),('UNKNOWN','PDF_TEXT',None,False))
             events=extract_event_candidates(result)
             self.assertEqual([x['agenda_number'] for x in events['candidates']],['1','2'])
             self.assertTrue(all(x['transaction_status']=='UNCONFIRMED' for x in events['candidates']))
             self.assertTrue(all(x['amount'] is None for x in events['candidates']))
+    def test_evidence_meta_rejects_unknown_codes(self):
+        from pydantic import ValidationError
+        from reit_poc.schema import Evidence
+        base={'page':1,'quote':'q','validation_status':'REVIEW_REQUIRED','extraction_method':'PDF_TEXT'}
+        self.assertEqual(Evidence(**base,fs_scope='SEPARATE',missing_reason='NOT_DISCLOSED').fs_scope,'SEPARATE')
+        for bad in ({'extraction_method':'GUESS'},{'fs_scope':'MIXED'},{'missing_reason':'UNKNOWN'}):
+            with self.assertRaises(ValidationError):Evidence(**{**base,**bad})
+        with self.assertRaises(ValidationError):Evidence(page=1,quote='q',validation_status='REVIEW_REQUIRED')
     def test_scan_requires_ocr(self):
         with tempfile.TemporaryDirectory() as tmp,fitz.open() as d:
             d.new_page();p=Path(tmp)/'SYNTHETIC-blank.pdf';d.save(p)
