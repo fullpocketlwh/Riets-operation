@@ -81,12 +81,12 @@
 | T1-09 | 수집 원천 모듈 경계 정리: Open API / 웹 JSON / PDF / 공시 첨부 / OpenDART를 기존 `research/reit_poc` 모듈에 매핑, 공통 인터페이스 문서화 | claude | DONE | | 모듈별 테스트 통과, 재개발 없음. [대응표](docs/research/SOURCE-MODULES.md) |
 | T1-10 | 필수 메타 v0.2 (`fs_scope`, `extraction_method`, `missing_reason`, `is_correction`)를 `schema.py`에 추가 | claude | DONE (PR #19) | T1-09 | 기존 증거 JSON 재생성 테스트 |
 | T1-11 | AUM 검증 AUM-01~07 구현, 공식값·자체 산출 구분 표시 | codex | TODO | T0-35 | 규칙별 테스트 + 3분기 결과 보고 |
-| T1-12 | 공시 이벤트 구조화 (1공시 N이벤트, 결의/실행) - 기존 샘플에 적용 | claude | TODO | T1-10 | 의사록 4건 원문 대조 |
+| T1-12 | 공시 이벤트 구조화 (1공시 N이벤트, 결의/실행) - 기존 샘플에 적용 | claude | IN_PROGRESS(claude) — 스키마 승인·원문 확보 대기(HANDOFF Owner 결정) | T1-10 | 의사록 4건 원문 대조 |
 | T1-13 | 대출 시설·이력 구조 - 기존 샘플에 적용 | claude | TODO | T1-10 | 대출 7행 원문 대조 |
 | T1-14 | `public-catalog.json`에서 기능에 쓰지 않는 연락처 필드 제거 | claude | DONE | | 화면·테스트 영향 없음 확인 |
 | T1-16 | PRODUCT_VISION에 "팀이 쓰는 비공식 업무 도구" 성격 기록 (Owner 결정 2026-12-12) | claude | DONE | | Owner 확인 |
 | T1-17 | OpenDART 클라우드 실패 원인 확인과 실응답 1건 기록 | claude | DONE (PR #18) | | FOLLOWUP 기록 |
-| T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | REVIEW | | 문서 링크 확인, 브랜치 목록 |
+| T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | DONE (PR #20) | | 문서 링크 확인, 브랜치 목록 |
 | T1-15 | 외부 폰트 자체 호스팅 검토 (PR #3) | codex | TODO | T0-31 병합 | 네트워크 요청에 외부 폰트 없음 |
 
 보류 (v0.1 원안, 저장소 단계 결정 전까지): T1-02 Docker Compose(postgres), T1-03 메타 테이블 마이그레이션, T1-07 마스터 로더 + SCD2 이력. 서버 DB 도입은 [로드맵 v0.2](docs/08_로드맵.md) 순서 5에서 Owner가 결정한다.
