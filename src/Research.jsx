@@ -37,7 +37,7 @@ export default function Research({managed}){
  const groups={reports:['investment_reports','amc_reports','investment_report_dataset'],disclosures:['disclosures'],apis:['reits_api_docs','amc_api_docs','dart_home','reits_home']};
  return <div className="research-page">
  {error&&<div className="error-banner" role="alert">{error}</div>}
- <MarketReits managed={managed} investmentReports={data?.investment_reports ?? {697: data?.retail_sample}} documents={data?.documents} catalog={data?.public_catalog} financials={data?.quarterly_financials} onQuarterlySync={syncQuarterly}
+ <MarketReits managed={managed} investmentReports={data?.investment_reports ?? {697: data?.retail_sample}} documents={data?.documents} catalog={data?.public_catalog} financials={data?.quarterly_financials} publishedBalances={data?.published_balances} onQuarterlySync={syncQuarterly}
   dartAssets={data?.dart_assets && {...data.dart_assets,running:startingDart||data.dart_assets.running,requestError:dartError}}
   onDartSync={syncDartAssets} quarterlySync={{...data?.quarterly_job,running:startingQuarterly||data?.quarterly_job?.running,requestError:quarterlyError}}/>
  <details className="panel research-diagnostics">

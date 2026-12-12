@@ -52,6 +52,7 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   await expect(table.getByRole('row', {name: /공시 대출금리/})).toContainText('6.11%');
   await expect(table.getByRole('cell', {name: '차입 자료 미확보'})).toBeVisible();
 
+  await page.getByRole('button', {name: '공통 분기 참고 보기'}).click();
   await tab.getByRole('button', {name: '섹터별'}).click();
   await first.selectOption('주택');
   await second.selectOption('리테일');

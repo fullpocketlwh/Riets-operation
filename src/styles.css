@@ -348,6 +348,9 @@ td small { display: block; margin-top: var(--space-3xs); color: var(--color-mute
 
 /* ---------- market overview ---------- */
 .market-overview { margin-bottom: var(--space-xl); }
+.market-period-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm); margin: 0 var(--space-lg) var(--space-sm); }
+.market-period-controls select { display: block; max-width: 100%; }
+.market-period-note { margin: 0 var(--space-lg) var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
 .market-overview-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 var(--space-lg) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .market-overview-metrics > div { min-width: 0; padding: var(--space-md) var(--space-lg) var(--space-md) 0; }
 .market-overview-metrics > div + div { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }

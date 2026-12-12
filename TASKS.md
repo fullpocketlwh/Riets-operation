@@ -87,6 +87,7 @@
 | T1-16 | PRODUCT_VISION에 "팀이 쓰는 비공식 업무 도구" 성격 기록 (Owner 결정 2026-12-12) | claude | DONE | | Owner 확인 |
 | T1-17 | OpenDART 클라우드 실패 원인 확인과 실응답 1건 기록 | claude | DONE (PR #18) | | FOLLOWUP 기록 |
 | T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | REVIEW | | 문서 링크 확인, 브랜치 목록 |
+| T1-19 | 시장·AMC 최신 공시 기준 36개월 월별 조회와 자료 부족 표시 | codex | REVIEW | T0-35 | 선택월 말일 공시 기준 집계, 미확인 제외, 전체와 소계 구분 |
 | T1-15 | 외부 폰트 자체 호스팅 검토 (PR #3) | codex | TODO | T0-31 병합 | 네트워크 요청에 외부 폰트 없음 |
 
 보류 (v0.1 원안, 저장소 단계 결정 전까지): T1-02 Docker Compose(postgres), T1-03 메타 테이블 마이그레이션, T1-07 마스터 로더 + SCD2 이력. 서버 DB 도입은 [로드맵 v0.2](docs/08_로드맵.md) 순서 5에서 Owner가 결정한다.

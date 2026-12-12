@@ -49,10 +49,12 @@ function SectorFinancialComparison({entries, financials}) {
     return {...entry, balance, covered: complete.length};
   });
   return <>
-    <p>{financials ? '비교 분기 ' + financials.start + ' ~ ' + financials.end : '분기 재무 자료 미확인'}
+    <p>{financials?.mode === 'published-month' ? `${financials.end}까지 공시된 리츠별 최신 재무`
+      : financials ? '비교 분기 ' + financials.start + ' ~ ' + financials.end : '분기 재무 자료 미확인'}
       {' · 세 총계가 모두 확인된 리츠를 합산했습니다.'}</p>
     <ComparisonTable entries={balances} title="섹터 재무 비교"
-      context={[['기준 분기 시작일', financials?.start], ['기준 분기 종료일', financials?.end],
+      context={[...(financials?.mode === 'published-month' ? [['공시 마감일', financials.end]]
+        : [['기준 분기 시작일', financials?.start], ['기준 분기 종료일', financials?.end]]),
         ['집계 범위', '자산·부채·자본이 모두 확인된 리츠'], ['공식 출처', financials?.source_url]]} rows={[
       ['집계 리츠 / 전체 리츠', entry => entry.covered + ' / ' + entry.reits.length + '개', {numeric: true}],
       ...balanceFields.map(([key, name]) => [name + ' (억 원)',

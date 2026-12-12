@@ -12,6 +12,7 @@ from .public_catalog import PUBLIC_CATALOG_PATH
 from .quarterly_financials import collect as collect_quarterly, collection_in_progress, current_quarterly_snapshot, financial_history, quarterly_detail
 from .probe import ROOT,EVIDENCE,run_probe
 from .report_samples import report_samples
+from .market_financials import published_balances
 from .sources import SOURCES,CAPABILITIES
 
 lock=threading.Lock()
@@ -59,6 +60,7 @@ def status():
         'quarterly_job':{**quarterly_job,'running':quarterly_job['running'] or collection_in_progress()},
         'dart_assets':{**dart_assets.snapshot(quarterly_financials),'configured':dart_assets.configured(),**dart_job},
         'public_snapshot':snapshot,'retail_sample':retail,'investment_reports':samples,
+        'published_balances':published_balances(samples),
         'documents':receipts,'job':dict(job),'deployment':'single_owner_poc'}
 
 class Handler(SimpleHTTPRequestHandler):

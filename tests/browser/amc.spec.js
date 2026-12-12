@@ -23,6 +23,7 @@ test('AMC 대시보드가 분기 자산과 자료 없음, 조회 실패를 구�
 
   await page.goto('/');
   await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('button', {name: '공통 분기 참고 보기'}).click();
   await page.getByRole('tab', {name: 'AMC 대시보드'}).click();
   const portfolio = page.getByRole('region', {name: 'KB부동산신탁(주)'});
   const amount = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2}).format(
@@ -44,6 +45,7 @@ test('AMC 비교에서 세 곳을 선택하고 중복 없이 분기 자산을 �
 
   await page.goto('/');
   await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  await page.getByRole('button', {name: '공통 분기 참고 보기'}).click();
   const overview = page.getByRole('region', {name: '전체 리츠 시장 대시보드'});
   const market = page.getByRole('region', {name: '리츠 시장 조회'});
   await expect(overview).toContainText('417 / 494');
@@ -80,4 +82,54 @@ test('AMC 비교에서 세 곳을 선택하고 중복 없이 분기 자산을 �
   await last.click();
   await expect(last).toHaveAttribute('aria-pressed', 'true');
   expect(await directory.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+});
+
+test('시장과 AMC가 전월을 기본으로 같은 공시 마감일에 맞춰 월별 합계를 바꾼다', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-12T03:00:00Z'));
+  const catalog = JSON.parse(readFileSync(new URL('../../research/evidence/public-catalog.json', import.meta.url)));
+  for (const listing of catalog.lists) {
+    listing.records = listing.records.filter(row => listing.kind === 'reits'
+      ? [697, 141, 1193].includes(row.reitsNo) : row.mberNo === '144');
+  }
+  const source = 'https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36';
+  const balances = [
+    {reitsNo: 141, asof: '2025-09-30', publishedAt: '2025-12-17', assetsSum: '294737898375', noticeUrl: source + '&no=102515'},
+    {reitsNo: 697, asof: '2026-09-30', publishedAt: '2026-10-29', assetsSum: '126226017312', noticeUrl: source + '&no=106343'},
+  ];
+  await page.route('**/api/research/status', route => route.fulfill({json: {
+    public_catalog: catalog, published_balances: balances,
+  }}));
+
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
+  const market = page.getByRole('region', {name: '전체 리츠 시장 대시보드'});
+  const month = market.getByRole('combobox', {name: '조회 기준월'});
+  await expect(month).toHaveValue('2026-11');
+  await expect(month.getByRole('option')).toHaveCount(36);
+  await expect(month.getByRole('option').last()).toHaveAttribute('value', '2023-12');
+  await expect(market).toContainText('2026-11-30까지 공시');
+  await expect(market).toContainText('2 / 3');
+  const marketTotal = market.getByText('시장 전체 자산총계', {exact: true}).locator('..');
+  await expect(marketTotal).toContainText('자료 부족 · 1개 리츠 자산총계 미확인');
+  await expect(marketTotal).not.toContainText('4,209.64');
+  await expect(market.getByText('확인된 2개 리츠 자산 소계')).toBeVisible();
+  await expect(market).toContainText('4,209.64억 원');
+  await expect(market).toContainText('2025-09-30 ~ 2026-09-30');
+
+  await page.getByRole('tab', {name: 'AMC 대시보드'}).click();
+  const portfolio = page.getByRole('region', {name: 'KB부동산신탁(주)'});
+  const retail = portfolio.getByRole('listitem').filter({hasText: '케이비용인아산리테일'});
+  await expect(retail).toContainText('재무 기준일 2026-09-30 · 공시일 2026-10-29');
+  await expect(retail.getByRole('link', {name: '공시 원문'})).toHaveAttribute('href', /no=106343$/);
+  await month.selectOption('2026-09');
+  await expect(market).toContainText('1 / 3');
+  await expect(portfolio).toContainText('1 / 3개');
+  await expect(retail).toContainText('월말까지 공시가 확인된 재무 미확보');
+  await month.selectOption('2025-11');
+  await expect(market).toContainText('0 / 3');
+  await expect(market).toContainText('선택한 월까지 공시가 확인된 재무자료가 없습니다');
+  await expect(market.getByText(/리츠 자산 소계/)).toHaveCount(0);
+  await expect(portfolio.locator('.amc-metric-primary')).toContainText('미확인');
+  await page.setViewportSize({width: 390, height: 844});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
