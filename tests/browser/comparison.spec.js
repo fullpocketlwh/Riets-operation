@@ -2,12 +2,15 @@ import {readFileSync} from 'node:fs';
 import {expect, test} from '@playwright/test';
 
 test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 수 있다', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-12T03:00:00Z'));
   const evidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
   const snapshot = evidence('quarterly-financials');
   await page.route('**/api/research/status', route => route.fulfill({json: {
     public_catalog: evidence('public-catalog'),
     quarterly_financials: snapshot,
     retail_sample: evidence('retail-document'),
+    published_balances: [{...snapshot.records[697], reitsNo: 697, publishedAt: '2026-10-29',
+      noticeUrl: 'https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=106343'}],
   }}));
   await page.route('**/api/research/reits/*/financial-history', route => {
     const retail = route.request().url().includes('/697/');
@@ -27,7 +30,7 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   const tab = page.getByRole('tabpanel', {name: '비교'});
   const first = tab.getByRole('combobox', {name: '비교 대상 1'});
   const second = tab.getByRole('combobox', {name: '비교 대상 2'});
-  const table = tab.getByRole('table');
+  const table = tab.getByRole('region', {name: '비교 결과', exact: true}).getByRole('table');
   await tab.getByRole('searchbox', {name: '비교 리츠 검색'}).fill('697');
   await first.selectOption('697');
   await tab.getByRole('searchbox', {name: '비교 리츠 검색'}).clear();
@@ -55,9 +58,15 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   await tab.getByRole('button', {name: '섹터별'}).click();
   await first.selectOption('주택');
   await second.selectOption('리테일');
-  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('224 / 244개');
-  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('22 / 26개');
-  await expect(table.getByRole('row', {name: /자산총계/})).toContainText('559,414.43');
+  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('0 / 244개');
+  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('1 / 26개');
+  await expect(table.getByRole('row', {name: /자산총계/})).toContainText('1,262.26');
+  const sectorQuarter = tab.getByRole('region', {name: '분기 기준 참고'});
+  await expect(sectorQuarter.getByRole('table')).toBeVisible();
+  const sectorQuarterRows = await sectorQuarter.getByRole('table').innerText();
+  await page.getByRole('combobox', {name: '조회 기준월'}).selectOption('2026-09');
+  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('0 / 26개');
+  await expect.poll(() => sectorQuarter.getByRole('table').innerText()).toBe(sectorQuarterRows);
   await page.setViewportSize({width: 390, height: 844});
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

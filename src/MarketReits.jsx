@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
 import MarketDashboard from './MarketDashboard.jsx';
+import {marketMonths, monthlyMarketSnapshot} from './monthlyMarket.js';
 import AmcDashboard from './AmcDashboard.jsx';
 import ReitComparison from './ReitComparison.jsx';
 import ReportFinancialStructure from './ReportFinancialStructure.jsx';
@@ -238,8 +239,12 @@ function ReitDisclosures({record, investmentReport, documents}) {
   </>;
 }
 
-export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
+export default function MarketReits({catalog, financials, publishedBalances, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
   const [active, setActive] = useState(0);
+  const [month, setMonth] = useState('');
+  const months = marketMonths();
+  const selectedMonth = months.includes(month) ? month : months[0];
+  const marketFinancials = monthlyMarketSnapshot(publishedBalances, selectedMonth);
   const [assetFilter, setAssetFilter] = useState('');
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
@@ -281,8 +286,18 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
 
   return (
     <>
-    <MarketDashboard listing={listing} amcs={amcs} financials={financials} assetFilter={assetFilter}
-      onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}/>
+    <MarketDashboard listing={listing} amcs={amcs} financials={marketFinancials} quarterly={financials} assetFilter={assetFilter}
+      onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}>
+      <div className="market-period-controls">
+        <label>조회 기준월
+          <select aria-label="조회 기준월" value={selectedMonth} onChange={event => setMonth(event.target.value)}>
+            {months.map((value, index) => <option key={value} value={value}>
+              {value.slice(0, 4)}년 {Number(value.slice(5))}월{index === 0 ? ' (최신·전월)' : ''}
+            </option>)}
+          </select>
+        </label>
+      </div>
+    </MarketDashboard>
     <section className="panel actual-data-panel market-reits" aria-labelledby="market-reits-title">
       <div className="section-heading">
         <div><h2 id="market-reits-title">리츠 시장 조회</h2>
@@ -298,9 +313,8 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
         ))}
       </div>
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
-        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={financials} onSelectReit={openAmcReit}
-          sync={quarterlySync} onSync={onQuarterlySync}/> : id === 'comparison'
-          ? <ReitComparison records={records} financials={financials} reports={investmentReports}
+        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} quarterly={financials} onSelectReit={openAmcReit}/> : id === 'comparison'
+          ? <ReitComparison records={records} financials={marketFinancials} quarterly={financials} reports={investmentReports}
             onDetails={(reit, target) => {
               setSelected(String(reit.reitsNo));
               const index = tabs.findIndex(tab => tab.id === target);
@@ -343,6 +357,7 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
           <OfficialReitFinancials record={record} financials={financials}/>
         </> : <p className="market-basic-hint">리츠를 선택하면 운용사, 인가 현황, 회사 정보를 볼 수 있습니다.</p>)}
         {id === 'financials' && record && <>
+          <OfficialReitFinancials record={record} financials={financials}/>
           <ReitFinancialHistory key={record.reitsNo} record={record}/>
           <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
         </>}

@@ -36,7 +36,7 @@ export default function OfficialReitFinancials({record, financials}) {
           리츠정보시스템 재무 출처 <ExternalLink size={13}/>
         </a>
       </header>
-      {period && <p>{period}{balance && <> · 재무 기준일 <time dateTime={balance.asof}>{balance.asof}</time></>}</p>}
+      <p>분기 기준{period && ` · ${period}`}{balance && <> · 재무 기준일 <time dateTime={balance.asof}>{balance.asof}</time></>}</p>
       {note && <p role="status">{note}</p>}
       {balance && <FinancialMetrics items={fields.map(([field, label]) => [label, balance[field]])}/>}
     </section>
