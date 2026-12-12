@@ -14,14 +14,17 @@ import ExcelDownload from './ExcelDownload.jsx';
 
 const tabs = [
   {id: 'companies', label: '리츠 목록'},
+  {id: 'comparison', label: '비교'},
+  {id: 'amc', label: 'AMC 대시보드'},
+  {id: 'overview', label: '개요'},
   {id: 'financials', label: '재무'},
   {id: 'reports', label: '투자보고서'},
   {id: 'assets', label: '투자대상'},
   {id: 'disclosures', label: '공시사항'},
   {id: 'offerings', label: '공모현황'},
-  {id: 'comparison', label: '비교'},
-  {id: 'amc', label: 'AMC 대시보드'},
 ];
+const marketTabs = tabs.slice(0, 3);
+const detailTabs = tabs.slice(3);
 
 const disclosureViews = [
   ['all', '전체 수시공시'], ['board', '이사회'], ['shareholders', '주주총회'], ['reports', '투자보고서'],
@@ -122,6 +125,73 @@ function CompanyDetails({record, financials}) {
       </details>}
     </section>
   );
+}
+
+function reportPageSource(doc, documents, page) {
+  return documents?.some(document => document.sha256 === doc.sha256)
+    ? `/api/research/documents/${doc.sha256}.pdf#page=${page}` : doc.disclosure_url || doc.source_page;
+}
+
+function ShareholdersAndDividends({record, sample, documents}) {
+  const doc = sample?.document;
+  const verified = String(doc?.source_listing_company_number) === String(record.reitsNo)
+    ? sample.shareholders_and_dividends : null;
+  const source = page => reportPageSource(doc, documents, page);
+  return <section className="official-reit-financials" aria-labelledby="shareholder-title">
+    <header><h4 id="shareholder-title">주주와 배당률</h4></header>
+    {verified ? <>
+      <p>주주 기준일 {doc.period_end} · {doc.disclosure_date && `공시일 ${doc.disclosure_date} · `}투자보고서에 기재된 최대·주요주주</p>
+      <div className="table-wrap"><table aria-label="최대·주요주주">
+        <thead><tr><th scope="col">주주</th><th scope="col">구분</th><th scope="col" className="num">소유주식수</th>
+          <th scope="col" className="num">지분율</th><th scope="col">원문</th></tr></thead>
+        <tbody>{verified.shareholders.map(holder => <tr key={holder.name}>
+          <th scope="row">{holder.name}</th><td>{holder.role}</td><td className="num">{BigInt(holder.shares).toLocaleString('ko-KR')}</td>
+          <td className="num">{holder.stake}%</td><td><a href={source(holder.page)} target="_blank" rel="noreferrer">{holder.page}쪽</a></td>
+        </tr>)}</tbody>
+      </table></div>
+      <p>{verified.dividend.term} 공시 배당수익률 <strong>{verified.dividend.yield}%</strong> · 연환산배당률 <strong>{verified.dividend.annualized}%</strong>{' '}
+        <a href={source(verified.dividend.page)} target="_blank" rel="noreferrer">투자보고서 {verified.dividend.page}쪽</a></p>
+      <p className="muted">배당수익률은 보고서의 납입자본금 기준 공시값입니다.</p>
+    </> : <p>확인된 주주 자료와 회기별 배당 표본이 없습니다. 회사 기본정보의 연환산배당률은 제공된 경우에 표시합니다.{' '}
+      <a href={`https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38&no=${record.reitsNo}`}
+        target="_blank" rel="noreferrer">공식 투자보고서 목록</a></p>}
+  </section>;
+}
+
+function ReportedTerms({record, sample, documents}) {
+  const doc = sample?.document;
+  const terms = String(doc?.source_listing_company_number) === String(record.reitsNo) ? sample.reported_terms : null;
+  const amount = value => value == null ? '미기재' : BigInt(value).toLocaleString('ko-KR');
+  return <section className="official-reit-financials" aria-labelledby="reported-terms-title">
+    <header><h4 id="reported-terms-title">배당 조건과 자산관리보수</h4>
+      <a className="text-button" href="https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37"
+        target="_blank" rel="noreferrer">공식 공시사항 목록 <ExternalLink size={13}/></a>
+    </header>
+    {terms ? <>
+      <p>투자보고서 기재사항 · 기준일 {doc.period_end} · 공시일 {doc.disclosure_date}. 정관·위탁계약 원문은 미확인입니다.</p>
+      <h5>종류주별 최저배당률</h5>
+      <div className="table-wrap"><table aria-label="종류주별 배당 조건">
+        <thead><tr><th scope="col">종류주</th><th scope="col" className="num">연 최저배당률</th>
+          <th scope="col">기준</th><th scope="col">조건</th></tr></thead>
+        <tbody>{terms.preferred_dividends.map(row => <tr key={row.share_class}><th scope="row">{row.share_class}</th>
+          <td className="num">{row.minimum_rate}%</td><td>{row.basis}</td><td className="public-content">{row.condition}</td></tr>)}</tbody>
+      </table></div>
+      <p><a href={reportPageSource(doc, documents, terms.preferred_dividend_page)} target="_blank" rel="noreferrer">
+        투자보고서 {terms.preferred_dividend_page}쪽 · 자본금 주석
+      </a></p>
+      <h5>자산관리보수 · {terms.manager}</h5>
+      <div className="table-wrap"><table aria-label="자산관리보수">
+        <thead><tr><th scope="col">보수 구분</th><th scope="col">산정 기준</th><th scope="col" className="num">요율</th>
+          <th scope="col" className="num">당분기 위탁비용 (원)</th><th scope="col" className="num">연환산 위탁비용 (원)</th></tr></thead>
+        <tbody>{terms.fees.map(row => <tr key={row.name}><th scope="row">{row.name}</th><td>{row.basis}</td>
+          <td className="num">{row.rate == null ? '미기재' : row.rate + '%'}</td>
+          <td className="num">{amount(row.quarter_expense)}</td><td className="num">{amount(row.annualized_expense)}</td></tr>)}</tbody>
+      </table></div>
+      <p><a href={reportPageSource(doc, documents, terms.fee_page)} target="_blank" rel="noreferrer">
+        투자보고서 {terms.fee_page}쪽 · 업무위탁비용
+      </a></p>
+    </> : <p>이 리츠에서 확인된 정관·자산관리위탁계약 조건 자료가 없습니다.</p>}
+  </section>;
 }
 
 function DetailResults({record, kind, noticeType, investmentReport, documents}) {
@@ -248,15 +318,17 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
   const [assetFilter, setAssetFilter] = useState('');
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
-  const companyTab = useRef(null);
-  const basicHeading = useRef(null);
+  const marketPageButton = useRef(null);
+  const pageHeading = useRef(null);
   const listing = catalog?.lists.find(item => item.kind === 'reits');
   const amcs = catalog?.lists.find(item => item.kind === 'amc');
   const records = listing?.records || [];
   const choices = [...new Map([...records, ...(catalog?.examples || [])]
     .map(row => [String(row.reitsNo), row])).values()];
   const {id} = tabs[active];
-  const searchable = ['financials', 'reports', 'disclosures'].includes(id);
+  const inMarket = active < marketTabs.length;
+  const currentTabs = inMarket ? marketTabs : detailTabs;
+  const searchable = ['overview', 'financials', 'reports', 'disclosures'].includes(id);
   const search = companySearchKey(financialSearch);
   const filtered = searchable && search
     ? choices.filter(row => companySearchKey(row.reitsNm).includes(search) || String(row.reitsNo) === search)
@@ -267,27 +339,42 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
   const options = record && !filtered.includes(record) ? [record, ...filtered] : filtered;
   const quickReits = managed.filter(reit => choices.some(choice => choice.reitsNo === reit.reitsNo));
 
-  function openAmcReit(row) {
+  function openDetail(row, target = 'overview') {
     setSelected(String(row.reitsNo));
-    setActive(0);
-    companyTab.current?.focus();
+    setFinancialSearch('');
+    showPage(target);
+  }
+
+  function showPage(target, showList = false) {
+    setActive(tabs.findIndex(tab => tab.id === target));
+    requestAnimationFrame(() => {
+      const heading = target === 'companies' && !showList ? marketPageButton.current : pageHeading.current;
+      heading?.focus({preventScroll: true});
+      heading?.scrollIntoView({block: 'start'});
+    });
   }
 
   function moveTab(event) {
     const movement = {ArrowLeft: -1, ArrowRight: 1};
-    let next = (active + (movement[event.key] || 0) + tabs.length) % tabs.length;
+    const current = currentTabs.findIndex(tab => tab.id === id);
+    let next = (current + (movement[event.key] || 0) + currentTabs.length) % currentTabs.length;
     if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = tabs.length - 1;
+    else if (event.key === 'End') next = currentTabs.length - 1;
     else if (!(event.key in movement)) return;
     event.preventDefault();
-    setActive(next);
+    setActive(tabs.indexOf(currentTabs[next]));
     event.currentTarget.querySelectorAll('[role="tab"]')[next].focus();
   }
 
   return (
     <>
-    <MarketDashboard listing={listing} amcs={amcs} financials={marketFinancials} quarterly={financials} assetFilter={assetFilter}
-      onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}>
+    <nav className="market-page-nav" aria-label="공시 데이터 페이지">
+      <button type="button" ref={marketPageButton} aria-current={inMarket ? 'page' : undefined} onClick={() => showPage('companies')}>리츠 시장정보 (공시 기준)</button>
+      <button type="button" aria-current={!inMarket ? 'page' : undefined} onClick={() => showPage('overview')}>리츠 세부정보</button>
+    </nav>
+    {inMarket && <MarketDashboard listing={listing} amcs={amcs} financials={marketFinancials} quarterly={financials}
+      assetFilter={assetFilter} onSelectReit={openDetail}
+      onAssetFilter={value => {setAssetFilter(value); showPage('companies', true);}}>
       <div className="market-period-controls">
         <label>조회 기준월
           <select aria-label="조회 기준월" value={selectedMonth} onChange={event => setMonth(event.target.value)}>
@@ -297,37 +384,30 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
           </select>
         </label>
       </div>
-    </MarketDashboard>
+    </MarketDashboard>}
     <section className="panel actual-data-panel market-reits" aria-labelledby="market-reits-title">
       <div className="section-heading">
-        <div><h2 id="market-reits-title">리츠 시장 조회</h2>
-          <p>리츠정보시스템 공개 조회 · {listing?.complete ? '개발·운영 리츠 전체 목록' : '목록 첫 페이지'}</p>
+        <div><h2 id="market-reits-title" tabIndex={-1} ref={pageHeading}>{inMarket ? '리츠 시장 조회' : '리츠 세부정보'}</h2>
+          {inMarket && <p>리츠정보시스템 공개 조회 · {listing?.complete ? '개발·운영 리츠 전체 목록' : '목록 첫 페이지'}</p>}
         </div>
+        {!inMarket && <button type="button" className="text-button" onClick={() => showPage('companies', true)}>리츠 목록으로</button>}
       </div>
-      <div className="research-tabs" role="tablist" aria-label="리츠 시장 조회 항목" onKeyDown={moveTab}>
-        {tabs.map(({id: key, label}, index) => (
+      <div className="research-tabs" role="tablist" aria-label={inMarket ? '리츠 시장 조회 항목' : '리츠 세부정보 항목'} onKeyDown={moveTab}>
+        {currentTabs.map(({id: key, label}) => (
           <button key={key} type="button" role="tab" id={`market-tab-${key}`}
-            ref={index === 0 ? companyTab : undefined}
-            aria-selected={index === active} aria-controls="market-tab-panel" tabIndex={index === active ? 0 : -1}
-            className={index === active ? 'selected' : ''} onClick={() => setActive(index)}>{label}</button>
+            aria-selected={key === id} aria-controls="market-tab-panel" tabIndex={key === id ? 0 : -1}
+            className={key === id ? 'selected' : ''} onClick={() => setActive(tabs.findIndex(tab => tab.id === key))}>{label}</button>
         ))}
       </div>
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
-        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} quarterly={financials} onSelectReit={openAmcReit}/> : id === 'comparison'
+        <div hidden={id !== 'companies'}>
+          {listing ? <CatalogListing market reports={investmentReports} listing={listing} financials={financials} dartAssets={dartAssets}
+            onDartSync={onDartSync} assetFilter={assetFilter} onAssetFilter={setAssetFilter} onSelect={openDetail}/>
+            : <p className="market-message" role="status">리츠 목록을 불러오는 중입니다.</p>}
+        </div>
+        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} quarterly={financials} onSelectReit={openDetail}/> : id === 'comparison'
           ? <ReitComparison records={records} financials={marketFinancials} quarterly={financials} reports={investmentReports}
-            onDetails={(reit, target) => {
-              setSelected(String(reit.reitsNo));
-              const index = tabs.findIndex(tab => tab.id === target);
-              setActive(index);
-              document.getElementById(`market-tab-${target}`)?.focus();
-            }}/> : <>
-        {id === 'companies' && listing &&
-          <CatalogListing listing={listing} financials={financials} dartAssets={dartAssets} onDartSync={onDartSync}
-          assetFilter={assetFilter} onAssetFilter={setAssetFilter} onSelect={row => {
-            setSelected(String(row.reitsNo));
-            basicHeading.current?.focus();
-          }}/>}
-        {id === 'companies' && <h3 ref={basicHeading} tabIndex={-1} className="market-basic-heading">리츠 기본정보</h3>}
+            onDetails={openDetail}/> : !inMarket && <>
         <div className="market-controls">
           {searchable && <label>리츠명 검색
             <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
@@ -352,10 +432,13 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
           {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={reit.reitsNo === record?.reitsNo}
             onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}
         </div>}
-        {id === 'companies' && (record ? <>
+        {id === 'overview' && (record ? <>
           <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>
           <OfficialReitFinancials record={record} financials={financials}/>
-        </> : <p className="market-basic-hint">리츠를 선택하면 운용사, 인가 현황, 회사 정보를 볼 수 있습니다.</p>)}
+          <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
+          <ShareholdersAndDividends record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
+          <ReportedTerms record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
+        </> : <p className="market-basic-hint">리츠명을 검색하거나 목록에서 리츠를 선택하세요.</p>)}
         {id === 'financials' && record && <>
           <OfficialReitFinancials record={record} financials={financials}/>
           <ReitFinancialHistory key={record.reitsNo} record={record}/>
