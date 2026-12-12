@@ -239,13 +239,12 @@ function ReitDisclosures({record, investmentReport, documents}) {
   </>;
 }
 
-export default function MarketReits({catalog, financials, publishedBalances, quarterlySync, onQuarterlySync, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
+export default function MarketReits({catalog, financials, publishedBalances, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
   const [active, setActive] = useState(0);
   const [month, setMonth] = useState('');
-  const [showQuarter, setShowQuarter] = useState(false);
   const months = marketMonths();
   const selectedMonth = months.includes(month) ? month : months[0];
-  const marketFinancials = showQuarter ? financials : monthlyMarketSnapshot(publishedBalances, selectedMonth);
+  const marketFinancials = monthlyMarketSnapshot(publishedBalances, selectedMonth);
   const [assetFilter, setAssetFilter] = useState('');
   const [selected, setSelected] = useState('');
   const [financialSearch, setFinancialSearch] = useState('');
@@ -291,17 +290,12 @@ export default function MarketReits({catalog, financials, publishedBalances, qua
       onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}>
       <div className="market-period-controls">
         <label>조회 기준월
-          <select aria-label="조회 기준월" value={selectedMonth} onChange={event => {
-            setMonth(event.target.value);
-            setShowQuarter(false);
-          }}>
+          <select aria-label="조회 기준월" value={selectedMonth} onChange={event => setMonth(event.target.value)}>
             {months.map((value, index) => <option key={value} value={value}>
               {value.slice(0, 4)}년 {Number(value.slice(5))}월{index === 0 ? ' (최신·전월)' : ''}
             </option>)}
           </select>
         </label>
-        {financials && <button type="button" className="secondary" aria-pressed={showQuarter}
-          onClick={() => setShowQuarter(!showQuarter)}>공통 분기 참고 보기</button>}
       </div>
     </MarketDashboard>
     <section className="panel actual-data-panel market-reits" aria-labelledby="market-reits-title">
@@ -319,8 +313,7 @@ export default function MarketReits({catalog, financials, publishedBalances, qua
         ))}
       </div>
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
-        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} onSelectReit={openAmcReit}
-          sync={quarterlySync} onSync={onQuarterlySync}/> : id === 'comparison'
+        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} onSelectReit={openAmcReit}/> : id === 'comparison'
           ? <ReitComparison records={records} financials={marketFinancials} reports={investmentReports}
             onDetails={(reit, target) => {
               setSelected(String(reit.reitsNo));

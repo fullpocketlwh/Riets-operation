@@ -2,12 +2,15 @@ import {readFileSync} from 'node:fs';
 import {expect, test} from '@playwright/test';
 
 test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 수 있다', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-12T03:00:00Z'));
   const evidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
   const snapshot = evidence('quarterly-financials');
   await page.route('**/api/research/status', route => route.fulfill({json: {
     public_catalog: evidence('public-catalog'),
     quarterly_financials: snapshot,
     retail_sample: evidence('retail-document'),
+    published_balances: [{...snapshot.records[697], reitsNo: 697, publishedAt: '2026-10-29',
+      noticeUrl: 'https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=106343'}],
   }}));
   await page.route('**/api/research/reits/*/financial-history', route => {
     const retail = route.request().url().includes('/697/');
@@ -52,13 +55,12 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   await expect(table.getByRole('row', {name: /공시 대출금리/})).toContainText('6.11%');
   await expect(table.getByRole('cell', {name: '차입 자료 미확보'})).toBeVisible();
 
-  await page.getByRole('button', {name: '공통 분기 참고 보기'}).click();
   await tab.getByRole('button', {name: '섹터별'}).click();
   await first.selectOption('주택');
   await second.selectOption('리테일');
-  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('224 / 244개');
-  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('22 / 26개');
-  await expect(table.getByRole('row', {name: /자산총계/})).toContainText('559,414.43');
+  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('0 / 244개');
+  await expect(table.getByRole('row', {name: /집계 리츠/})).toContainText('1 / 26개');
+  await expect(table.getByRole('row', {name: /자산총계/})).toContainText('1,262.26');
   await page.setViewportSize({width: 390, height: 844});
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
