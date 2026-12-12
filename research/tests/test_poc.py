@@ -59,7 +59,8 @@ class POC(unittest.TestCase):
             self.assertEqual(result['semantic_accuracy'],'UNVERIFIED');self.assertEqual(len(result['pages']),1)
             self.assertTrue(result['financial_candidates']);self.assertIsNone(result['financial_candidates'][0]['value'])
             first=result['financial_candidates'][0]
-            self.assertEqual((first['fs_scope'],first['extraction_method'],first['missing_reason'],first['is_correction']),('UNKNOWN','PDF_TEXT',None,False))
+            self.assertEqual((first['fs_scope'],first['extraction_method'],first['missing_reason'],first['is_correction']),('UNKNOWN','PDF_TEXT',None,None))
+            self.assertEqual(result['parser_version'],'poc-evidence-2')
             events=extract_event_candidates(result)
             self.assertEqual([x['agenda_number'] for x in events['candidates']],['1','2'])
             self.assertTrue(all(x['transaction_status']=='UNCONFIRMED' for x in events['candidates']))
@@ -69,6 +70,7 @@ class POC(unittest.TestCase):
         from reit_poc.schema import Evidence
         base={'page':1,'quote':'q','validation_status':'REVIEW_REQUIRED','extraction_method':'PDF_TEXT'}
         self.assertEqual(Evidence(**base,fs_scope='SEPARATE',missing_reason='NOT_DISCLOSED').fs_scope,'SEPARATE')
+        self.assertIs(Evidence(**base,is_correction=True).is_correction,True)
         for bad in ({'extraction_method':'GUESS'},{'fs_scope':'MIXED'},{'missing_reason':'UNKNOWN'}):
             with self.assertRaises(ValidationError):Evidence(**{**base,**bad})
         with self.assertRaises(ValidationError):Evidence(page=1,quote='q',validation_status='REVIEW_REQUIRED')

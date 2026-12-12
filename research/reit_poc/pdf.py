@@ -43,7 +43,7 @@ def extract_pdf(path):
                             'method':'rule_candidate','extraction_method':'PDF_TEXT','validation_status':'REVIEW_REQUIRED'})
                 if any(key in line for key in ('차입','대출','위탁계약','임대차','운용보수')):
                     sections.append({'page':n+1,'quote':line,'extraction_method':'PDF_TEXT','validation_status':'REVIEW_REQUIRED'})
-    return Extraction.model_validate({'document_sha256':hashlib.sha256(body).hexdigest(),'parser_version':'poc-evidence-1',
+    return Extraction.model_validate({'document_sha256':hashlib.sha256(body).hexdigest(),'parser_version':'poc-evidence-2',
         'status':'PARTIAL','semantic_accuracy':'UNVERIFIED','pages':pages,
         'financial_candidates':candidates,'loan_and_contract_evidence':sections,
         'missing_values_policy':'NULL; candidate evidence is never a verified financial fact',

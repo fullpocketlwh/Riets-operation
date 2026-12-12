@@ -10,7 +10,7 @@ class Evidence(BaseModel):
     extraction_method:Literal['API_FIELD','JSON_FIELD','PDF_TEXT','PDF_TABLE','OCR','MANUAL']
     fs_scope:Literal['CONSOLIDATED','SEPARATE','UNKNOWN']|None=None
     missing_reason:Literal['NOT_DISCLOSED','NOT_IN_SOURCE','PARSE_FAILED','SOURCE_BLOCKED','OUT_OF_SCOPE']|None=None
-    is_correction:bool=False
+    is_correction:bool|None=None  # None = not confirmed yet; fact records must set it from e.g. updtAt
 
 class FinancialCandidate(Evidence):
     original_account:str
