@@ -10,6 +10,18 @@
 - 남은 일 / 다음 담당 추천: 참고용 표시를 실제 화면에 넣는 일은 해당 기능(T0-11 등)을 만들 때 함께 한다.
 - 결정 필요 (사람 승인): 팀 업무 내용이 들어가기 시작하면 GitHub 저장소를 비공개로 바꿀지 Owner가 정한다(권고, 현재는 공개 데이터만 다룸).
 
+## 2026-12-12 — Claude — T1-14
+
+- 한 일: 리츠 공개 목록 수집(`public_catalog.py`)에서 `cxfc`(대표이사), `telno`(전화번호), `addr`(주소) 필드를 빼고, 저장된 `research/evidence/public-catalog.json`의 리츠 494건에서도 같은 필드를 지웠다.
+- 변경 파일: `research/reit_poc/public_catalog.py`, `research/evidence/public-catalog.json`, `TASKS.md`(T1-14 REVIEW).
+- 테스트 결과: `npm test` 통과, `npm run build` 성공, Python 29개 통과(3개 건너뜀), `npx playwright test` 15개 통과(`LC_ALL=C.UTF-8`, `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
+- 확인된 사실 (근거: 파일·코드 확인 2026-12-12):
+  - 저장된 목록 494건 모두 세 필드 값이 비어 있었다(공식 목록 응답이 값을 주지 않음). 지운 실제 값은 없다.
+  - 화면과 테스트는 목록 파일의 세 필드를 읽지 않는다. 리츠 상세 화면의 대표이사·전화·주소는 상세 조회(`market_detail.py`)에서 그때그때 받아 표시하며, 이번에 바꾸지 않았다.
+- 남은 일 / 다음 담당 추천: 리츠 상세 화면에서 대표이사·전화·주소를 계속 보여줄지는 [데이터 항목 정의서](docs/06_데이터항목정의서.md)의 "기능에 필요 없으면 저장하지 않음" 원칙에 따라 Owner가 정한다(현재는 저장하지 않고 표시만 함). 리뷰: Codex.
+- 질문/미확인: 없음.
+- 결정 필요 (사람 승인): 없음.
+
 ## 2026-12-12 — Claude — T1-09
 
 - 한 일: `research/reit_poc` 모듈을 다섯 수집 원천(Open API, 웹 JSON, 공시 첨부, PDF, OpenDART)과 공통 기반으로 나눈 대응표와, 원천 모듈이 이미 함께 지키는 규칙 5가지를 문서로 정리했다. 코드는 바꾸지 않았다(태스크 조건 "재개발 없음").
