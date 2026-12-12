@@ -14,6 +14,7 @@
 | [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | 공시 안건 이벤트 구조와 기존 표본 적용 | Claude 수정 검토 및 의사록 대조 |
 | [#24](https://github.com/fullpocketlwh/Riets-operation/pull/24) | 재무·마감일 참고 안내 | Owner 검토 |
 | [#25](https://github.com/fullpocketlwh/Riets-operation/pull/25) | 한국은행 ECOS 시장금리 | Claude 수정 검토 |
+| [#26](https://github.com/fullpocketlwh/Riets-operation/pull/26) | AMC 자산 합계 검증과 공식 운용규모 구분 | 초안 · Claude 교차 리뷰 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
