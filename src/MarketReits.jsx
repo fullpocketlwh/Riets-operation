@@ -127,14 +127,16 @@ function CompanyDetails({record, financials}) {
   );
 }
 
+function reportPageSource(doc, documents, page) {
+  return documents?.some(document => document.sha256 === doc.sha256)
+    ? `/api/research/documents/${doc.sha256}.pdf#page=${page}` : doc.disclosure_url || doc.source_page;
+}
+
 function ShareholdersAndDividends({record, sample, documents}) {
   const doc = sample?.document;
   const verified = String(doc?.source_listing_company_number) === String(record.reitsNo)
     ? sample.shareholders_and_dividends : null;
-  const hasPdf = documents?.some(document => document.sha256 === doc?.sha256);
-  function source(page) {
-    return hasPdf ? `/api/research/documents/${doc.sha256}.pdf#page=${page}` : doc.disclosure_url || doc.source_page;
-  }
+  const source = page => reportPageSource(doc, documents, page);
   return <section className="official-reit-financials" aria-labelledby="shareholder-title">
     <header><h4 id="shareholder-title">주주와 배당률</h4></header>
     {verified ? <>
@@ -153,6 +155,42 @@ function ShareholdersAndDividends({record, sample, documents}) {
     </> : <p>확인된 주주 자료와 회기별 배당 표본이 없습니다. 회사 기본정보의 연환산배당률은 제공된 경우에 표시합니다.{' '}
       <a href={`https://reits.molit.go.kr/pub/reits/pblntf/invtReprt/pblntfInvtReprtSearch?pmn=38&no=${record.reitsNo}`}
         target="_blank" rel="noreferrer">공식 투자보고서 목록</a></p>}
+  </section>;
+}
+
+function ReportedTerms({record, sample, documents}) {
+  const doc = sample?.document;
+  const terms = String(doc?.source_listing_company_number) === String(record.reitsNo) ? sample.reported_terms : null;
+  const amount = value => value == null ? '미기재' : BigInt(value).toLocaleString('ko-KR');
+  return <section className="official-reit-financials" aria-labelledby="reported-terms-title">
+    <header><h4 id="reported-terms-title">배당 조건과 자산관리보수</h4>
+      <a className="text-button" href="https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=37"
+        target="_blank" rel="noreferrer">공식 공시사항 목록 <ExternalLink size={13}/></a>
+    </header>
+    {terms ? <>
+      <p>투자보고서 기재사항 · 기준일 {doc.period_end} · 공시일 {doc.disclosure_date}. 정관·위탁계약 원문은 미확인입니다.</p>
+      <h5>종류주별 최저배당률</h5>
+      <div className="table-wrap"><table aria-label="종류주별 배당 조건">
+        <thead><tr><th scope="col">종류주</th><th scope="col" className="num">연 최저배당률</th>
+          <th scope="col">기준</th><th scope="col">조건</th></tr></thead>
+        <tbody>{terms.preferred_dividends.map(row => <tr key={row.share_class}><th scope="row">{row.share_class}</th>
+          <td className="num">{row.minimum_rate}%</td><td>{row.basis}</td><td className="public-content">{row.condition}</td></tr>)}</tbody>
+      </table></div>
+      <p><a href={reportPageSource(doc, documents, terms.preferred_dividend_page)} target="_blank" rel="noreferrer">
+        투자보고서 {terms.preferred_dividend_page}쪽 · 자본금 주석
+      </a></p>
+      <h5>자산관리보수 · {terms.manager}</h5>
+      <div className="table-wrap"><table aria-label="자산관리보수">
+        <thead><tr><th scope="col">보수 구분</th><th scope="col">산정 기준</th><th scope="col" className="num">요율</th>
+          <th scope="col" className="num">당분기 위탁비용 (원)</th><th scope="col" className="num">연환산 위탁비용 (원)</th></tr></thead>
+        <tbody>{terms.fees.map(row => <tr key={row.name}><th scope="row">{row.name}</th><td>{row.basis}</td>
+          <td className="num">{row.rate == null ? '미기재' : row.rate + '%'}</td>
+          <td className="num">{amount(row.quarter_expense)}</td><td className="num">{amount(row.annualized_expense)}</td></tr>)}</tbody>
+      </table></div>
+      <p><a href={reportPageSource(doc, documents, terms.fee_page)} target="_blank" rel="noreferrer">
+        투자보고서 {terms.fee_page}쪽 · 업무위탁비용
+      </a></p>
+    </> : <p>이 리츠에서 확인된 정관·자산관리위탁계약 조건 자료가 없습니다.</p>}
   </section>;
 }
 
@@ -399,6 +437,7 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
           <OfficialReitFinancials record={record} financials={financials}/>
           <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
           <ShareholdersAndDividends record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
+          <ReportedTerms record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
         </> : <p className="market-basic-hint">리츠명을 검색하거나 목록에서 리츠를 선택하세요.</p>)}
         {id === 'financials' && record && <>
           <OfficialReitFinancials record={record} financials={financials}/>

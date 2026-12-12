@@ -329,7 +329,7 @@ test('시장 전체 목록에서 공시된 리츠 세부정보를 연다', async
   const homeReport = evidence('homaesil-document');
   await page.route('**/api/research/status', route => route.fulfill({json: {
     public_catalog: catalog, quarterly_financials: evidence('quarterly-financials'),
-    investment_reports: {697: report, 141: homeReport}, documents: [report.document],
+    investment_reports: {697: report, 141: homeReport}, documents: [report.document, homeReport.document],
   }}));
   await page.route('**/api/research/reits/*/companies', route => route.fulfill({json: {}}));
   await page.goto('/');
@@ -363,6 +363,13 @@ test('시장 전체 목록에서 공시된 리츠 세부정보를 연다', async
   await expect(ownership).toContainText('제9기 공시 배당수익률 0.00%');
   await expect(ownership.getByRole('table')).toContainText('68.54%');
   await expect(ownership.getByRole('table')).not.toContainText('32.56%');
+  const terms = details.getByRole('region', {name: '배당 조건과 자산관리보수'});
+  await expect(terms.getByRole('row', {name: /제1종 종류주/})).toContainText('4.26%');
+  await expect(terms.getByRole('row', {name: /기본 운용보수/})).toContainText('37,500,000');
+  await expect(terms.getByRole('row', {name: /기본 매각보수/})).toContainText('미기재');
+  await expect(terms.getByRole('link', {name: /투자보고서 35쪽/})).toHaveAttribute('href', /\.pdf#page=35$/);
+  await details.getByRole('combobox', {name: '조회할 리츠'}).selectOption('697');
+  await expect(terms.getByRole('table')).toHaveCount(0);
   await page.getByRole('button', {name: '리츠 시장정보 (공시 기준)', exact: true}).click();
   await expect(scroll.locator('tbody tr')).toHaveCount(494);
   await page.setViewportSize({width: 390, height: 844});
