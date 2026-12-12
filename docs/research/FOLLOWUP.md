@@ -91,6 +91,21 @@ p30 재무상태표 계정 40행, p31 손익계산서 25행의 원본 계정·�
 
 추가 확인에서 클라우드 시크릿 상태는 준비 상태였다. 공식 목록 GET은 계속 HTTP 400 / 코드 10을 반환했고 네트워크 진단 도구에 보존된 기록은 없었다. 실사용을 위해 같은 기관이 제공하는 리츠정보시스템 공개 목록의 첫 페이지를 별도 조회했다. 리츠 10건(원천 목록 494건), AMC 10건(원천 목록 91건)을 공시 데이터 화면에 표시한다. 공개 목록 표본은 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.public_catalog`로 갱신할 수 있다. 공공데이터포털 Open API 연결 상태와 전체 수집을 뜻하지 않는다.
 
+## 2026-12-12 Open API 400 원인 진단 (Claude, T0-03)
+
+코드와 명세 대조: `research/reit_poc/official_api.py`의 호출 주소(`https://apis.data.go.kr/1613000/ReitsService/ReitsInfo/getReitsCmpnyList`)와 필수 요청변수 3개(`serviceKey`, `pageNo`, `numOfRows`)가 `docs/research/reits_api_docs.swagger.json`과 일치한다.
+
+Claude 클라우드 환경(`apis.data.go.kr` 허용)에서 실제 서버 응답을 확인했다. 서비스키 값은 사용하지 않았고, 실제 데이터도 받지 않았다.
+
+| 조건 | 이 환경의 실제 응답 | 이전 Codex 환경 기록 |
+|---|---|---|
+| `serviceKey` 없음 | HTTP 401, `returnReasonCode` 20 `SERVICE_KEY_IS_NULL` | HTTP 400, 코드 10 |
+| 가짜 `serviceKey` | HTTP 403, `returnReasonCode` 30 `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` | HTTP 400, 코드 10 |
+
+[확인] 실제 서버는 키가 없거나 틀리면 코드 20·30으로 구분해 답한다. 이전 환경에서는 키 유무와 관계없이 400·코드 10이 나왔으므로, 그 오류는 우리 코드나 API가 아니라 그 실행 환경에서 요청이 전달되는 방식에서 생긴 것으로 판단한다.
+[가정] 유력한 원인은 (1) Encoding 키가 `requests`에서 한 번 더 인코딩된 것, 또는 (2) 키를 HTTP 시크릿(요청 머리글 주입)으로 넣어 주소의 `serviceKey`에 실제 키가 실리지 않은 것이다. 이 API는 키를 주소의 `serviceKey`로만 받는다.
+[미확인] 진짜 키로 호출한 결과. 다음 세션에서 `Riets-operation` 환경의 환경 변수 `DATA_GO_KR_SERVICE_KEY`(Decoding 키)로 1건 호출해 확정한다.
+
 ## 2026-12-12 Claude 클라우드 환경 재확인 (T0-03)
 
 [확인] 2026-12-12 03:17~03:21 UTC, Claude Code 클라우드 환경. `DATA_GO_KR_SERVICE_KEY`(Decoding 키)를 환경 변수로 넣고 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.api_sample`을 실행했다. 요청은 명세 주소(`.../ReitsService/ReitsInfo/getReitsCmpnyList`, `.../ReitsService/AmcInfo/getAmcCmpnyList`)에 `pageNo=1`, `numOfRows=1`, `serviceKey`다. 키 값은 출력·저장하지 않았다.
