@@ -2,9 +2,14 @@
 
 개인·내부 팀 도입을 검토하기 위한 한국어 웹앱 초기 버전입니다. Node.js 24, React 19, Vite 6을 사용합니다.
 
-## Claude Code와 Codex 공동 작업
+## 프로젝트 문서
 
-공통 규칙은 [AGENTS.md](AGENTS.md), Claude Code 연결 파일은 [CLAUDE.md](CLAUDE.md)입니다. [TASKS.md](TASKS.md)에서 담당 범위를 확인하고 [HANDOFF.md](HANDOFF.md)에서 열린 PR, 미해결 문제, 남은 결정을 확인할 수 있습니다. [착수 전 설계 패키지](docs/design-package.md)는 현재 앱의 PoC와 별도로 검토합니다.
+| 볼 내용 | 문서 |
+|---|---|
+| 만들 제품과 우선순위 | [프로젝트 목표](docs/PROJECT_GOALS.md) · [요구사항](docs/REQUIREMENTS.md) · [로드맵](docs/ROADMAP.md) · [아키텍처](docs/ARCHITECTURE.md) |
+| 원천, 데이터 및 검증 | [API 명세](docs/API_SPEC.md) · [데이터 사전](docs/DATA_DICTIONARY.md) · [확보 범위](docs/DATA_COVERAGE.md) · [수집 계획](docs/DATA_COLLECTION_PLAN.md) · [검증 기준](docs/DATA_VALIDATION.md) |
+| 진행 상황과 주요 선택 | [구현 현황](docs/IMPLEMENTATION_STATUS.md) · [결정 기록](docs/DECISIONS.md) · [변경 이력](CHANGELOG.md) |
+| Codex·Claude 공동 작업 | [공통 개발 지침](AGENTS.md) · [Claude 참조](CLAUDE.md) · [작업표](TASKS.md) · [상태판](HANDOFF.md) |
 
 ## 실행
 
@@ -108,8 +113,6 @@ npx playwright test
 
 브라우저 테스트는 Vite 5173과 통합 서버 3000을 자동으로 시작하거나 기존 앱을 재사용합니다. 먼저 빌드와 Python 설치가 필요합니다. Python 테스트의 PDF/HTTP 자료는 명시적 합성 테스트이며 실제 보고서 검증 성과로 집계하지 않습니다. 실제 공식 문서·파싱 JSON·원문 대사 결과는 접근 허용 후 생성해야 합니다. API 상세명세·인증 변수·DB Migration·전체 수집기는 Phase 1 실측 뒤 확정합니다.
 
-## 최신: API 우선 수집과 실제 표본
+## 공시 자료와 운영 범위
 
-[설정 적용 후 실측 보고서](docs/research/FOLLOWUP.md)를 참조하세요. API 명세 8개 기능을 확보했고 서비스키 적용 후 두 API를 호출했으며 HTTP 400 및 제공기관 코드 10을 받았습니다. 정상 응답 데이터는 아직 없습니다. 공개 웹 목록·이사회 상세와 공식 PDF 3건을 확보했습니다. 케이비용인아산리테일 상세 화면에 실제 재무·차입금 표본과 원본 PDF를 표시합니다. 전시장/전체 보고서를 다운로드하지 않았습니다. PDF는 API에 없는 상세 정보의 표본 보완용입니다. 이전의 “0건/네트워크 차단” 설명은 과거 이력이며 최신 상태는 서버 `/api/research/status`에서 확인합니다.
-
-실제 문서 검사 3개를 포함해 Python 검사 19개, 기존 도메인 7개, 브라우저 검사 4개가 통과했습니다. 한국어 OCR은 로컬 Tesseract와 검증한 공식 모델로 의사록 2쪽에만 적용했습니다. 추가 OCR·교차 유형 검증과 실제 API 응답·DB 연결은 남아 있습니다.
+국토부 Open API와 OpenDART의 최근 실측은 [API 명세](docs/API_SPEC.md)에 있습니다. 공개 표본, 월별 조회와 분기 참고 집계의 범위는 [자료 확보 범위](docs/DATA_COVERAGE.md)에서 확인할 수 있습니다.
