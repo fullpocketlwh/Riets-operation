@@ -26,7 +26,7 @@
 
 ## 다음 작업
 
-- Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, OpenDART 502 원인 확인.
+- Codex는 T1-23의 공시 데이터 두 화면과 리츠정보시스템 API 확인을 우선한다. OpenDART 보완과 운용 업무·일정·알림은 보류한다. [범위 결정](docs/DECISIONS.md)
 - Claude: T1-12·T1-13.
 
 ## Owner 결정·확인 필요
