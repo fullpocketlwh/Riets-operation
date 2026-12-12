@@ -51,7 +51,7 @@ const detailTitles = {reports: '투자보고서', assets: '투자대상', disclo
 const disclosureCategory = code => disclosureCategories[code] ?? '기타 수시공시';
 
 const format = value => {
-  if (value == null || String(value).trim() === '') return '—';
+  if (value == null || String(value).trim() === '') return '미제공';
   return typeof value === 'number' ? new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 10}).format(value) : value;
 };
 
@@ -104,7 +104,7 @@ function CompanyDetails({record, financials}) {
             onClick={() => {setError(false); setAttempt(value => value + 1);}}>다시 조회</button>
         </p>
         : detail
-          ? <p className="market-detail-note">—는 공식 조회에서 값이 제공되지 않은 항목입니다.</p>
+          ? <p className="market-detail-note">미제공은 공식 조회에서 값이 제공되지 않은 항목입니다.</p>
           : <p role="status">공식 상세정보 조회 중입니다.</p>}
       <dl>
         {companyFields.map(([key, label]) => (
