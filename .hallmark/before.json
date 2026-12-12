@@ -1,0 +1,554 @@
+{
+ "v": 1,
+ "at": "2026-12-11T15:29:59.612Z",
+ "scope": "app",
+ "summary": {
+  "fails": 355,
+  "reflex": 311,
+  "warns": 26
+ },
+ "files": {
+  "src/AmcDashboard.jsx": {
+   "handlers": [
+    "onChange={event => setSelection(selection.map((value, slot) => slot === index ? event.target.value : value))}",
+    "onChange={event => { directoryScroll.current?.scrollTo(0, 0); setReitPage(1); setQuery(event.target.value); }}",
+    "onChange={event => {setSort(event.target.value); directoryScroll.current?.scrollTo(0, 0);}}",
+    "onChange={setReitPage}",
+    "onClick={() => onChange(page + 1)}",
+    "onClick={() => onChange(page - 1)}",
+    "onClick={() => onSelectReit(reit)}",
+    "onClick={() => onSync(!waiting && !failed)}",
+    "onClick={() => selectAmc(row)}"
+   ],
+   "links": [
+    "{`https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearchTab?pmn=72&no=${encodeURIComponent(selected.mberNo)}`}",
+    "{amcs.source_url}",
+    "{financials.source_url}",
+    "{reits.source_url}"
+   ],
+   "fields": [
+    "AMC-비교",
+    "AMC-운용사-목록"
+   ],
+   "hooks": [],
+   "ids": [
+    "amc-directory-title",
+    "amc-portfolio",
+    "amc-portfolio-title"
+   ],
+   "scripts": []
+  },
+  "src/ExcelDownload.jsx": {
+   "handlers": [
+    "onClick={download}"
+   ],
+   "links": [],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/FinancialMetrics.jsx": {
+   "handlers": [],
+   "links": [],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/LiveReport.jsx": {
+   "handlers": [],
+   "links": [
+    "{pdf+'#page='+f?.page}",
+    "{pdf}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/MarketDashboard.jsx": {
+   "handlers": [
+    "onClick={() => onAssetFilter(assetFilter === name ? '' : name)}"
+   ],
+   "links": [],
+   "fields": [],
+   "hooks": [],
+   "ids": [
+    "market-overview-title"
+   ],
+   "scripts": []
+  },
+  "src/MarketReits.jsx": {
+   "handlers": [
+    "onAssetFilter={setAssetFilter}",
+    "onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}",
+    "onChange={event => setSelected(event.target.value)}",
+    "onChange={event => { setFinancialSearch(event.target.value); if (id === 'reports') setSelected(''); }}",
+    "onClick={() => changePage(page + 1)}",
+    "onClick={() => changePage(page - 1)}",
+    "onClick={() => setActive(index)}",
+    "onClick={() => setShowReport(value => !value)}",
+    "onClick={() => setView(key)}",
+    "onClick={() => { setError(false); setAttempt(count => count + 1); }}",
+    "onClick={() => {setError(false); setAttempt(value => value + 1);}}",
+    "onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}",
+    "onDartSync={onDartSync}",
+    "onDetails={(reit, target) => { setSelected(String(reit.reitsNo)); const index = tabs.findIndex(tab => tab.id === target); setActive(index); document.getElementById(`market-tab-${target}`)?.focus(); }}",
+    "onKeyDown={moveTab}",
+    "onSelect={row => { setSelected(String(row.reitsNo)); basicHeading.current?.focus(); }}",
+    "onSelectReit={openAmcReit}",
+    "onSync={onQuarterlySync}"
+   ],
+   "links": [
+    "{'/api/research/documents/' + archived.sha256 + '.pdf'}",
+    "{result.source_url}",
+    "{row[key]}",
+    "{source}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [
+    "market-reits-title",
+    "market-tab-panel"
+   ],
+   "scripts": []
+  },
+  "src/OfficialApiSample.jsx": {
+   "handlers": [],
+   "links": [
+    "{docs[service.operation]}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [
+    "api-sample-title"
+   ],
+   "scripts": []
+  },
+  "src/OfficialReitFinancials.jsx": {
+   "handlers": [],
+   "links": [
+    "{source}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/OfficialReitPicker.jsx": {
+   "handlers": [
+    "onChange={event => {setQuery(event.target.value); setPage(1);}}",
+    "onClick={() => onChoose(record)}",
+    "onClick={() => setPage(page + 1)}",
+    "onClick={() => setPage(page - 1)}",
+    "onClick={() => {setError(false); setAttempt(attempt + 1);}}"
+   ],
+   "links": [
+    "{listing.source_url}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/PublicCatalog.jsx": {
+   "handlers": [
+    "onChange={event => changeFilter('query', event.target.value)}",
+    "onChange={event => onChange(event.target.value)}",
+    "onChange={event => setPage(Number(event.target.value))}",
+    "onChange={value => changeFilter('approval', value)}",
+    "onChange={value => changeFilter('assets', value)}",
+    "onChange={value => changeFilter('invtTrgetNm', value)}",
+    "onChange={value => changeFilter('mberNm', value)}",
+    "onChange={value => changeFilter('sort', value)}",
+    "onClick={() => onSelect(record)}",
+    "onClick={() => setPage(currentPage + 1)}",
+    "onClick={() => setPage(currentPage - 1)}",
+    "onClick={() => {setFilters(emptyFilters); onAssetFilter?.(''); setPage(1);}}",
+    "onClick={onSync}",
+    "onSelect={onSelect}",
+    "onSync={onDartSync}"
+   ],
+   "links": [
+    "{listing.source_url}",
+    "{record.assetsSourceUrl}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [
+    "public-catalog-title"
+   ],
+   "scripts": []
+  },
+  "src/ReitComparison.jsx": {
+   "handlers": [
+    "onChange={event => setIntent(event.target.value)}",
+    "onChange={event => setQuery(event.target.value)}",
+    "onChange={event => setSectorFilter(event.target.value)}",
+    "onChange={event => setTargets(targets.map((value, slot) => slot === index ? event.target.value : value))}",
+    "onChange={event => {setType(event.target.value); setAttempt(0); setResult(null);}}",
+    "onChange={setMonth}",
+    "onClick={() => onDetails(entry.reit, 'financials')}",
+    "onClick={() => onDetails(entry.reit, reported ? 'reports' : 'disclosures')}",
+    "onClick={() => {if (!bySector) changeScope('sector');}}",
+    "onClick={() => {if (bySector) changeScope('reit');}}",
+    "onClick={() => {setHistories(null); setAttempt(attempt + 1);}}",
+    "onClick={() => {setResult(null); setAttempt(attempt + 1);}}",
+    "onDetails={onDetails}"
+   ],
+   "links": [],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/ReitFinancialHistory.jsx": {
+   "handlers": [
+    "onChange={event => onChange(event.target.value)}",
+    "onChange={setMonth}",
+    "onClick={() => onChange('')}",
+    "onClick={() => onMetricChange(key)}",
+    "onClick={() => {setError(false); setAttempt(attempt + 1);}}",
+    "onClick={() => {setIncome(false); setMetric(balanceFields[0][0]);}}",
+    "onClick={() => {setIncome(true); setMetric('profitSum');}}",
+    "onMetricChange={setMetric}"
+   ],
+   "links": [
+    "{row.noticeUrl}",
+    "{row.reportIncome.sourceUrl}",
+    "{source}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/ReitSchedule.jsx": {
+   "handlers": [
+    "onChange={event => edit(row.id, {checked: event.target.checked})}",
+    "onChange={event => edit(row.id, {due: event.target.value})}",
+    "onChange={event => setYear(Number(event.target.value))}",
+    "onChange={event => {setClosingDate(event.target.value); setDrafts({});}}",
+    "onChange={event => {setFrequency(event.target.value); setDrafts({});}}",
+    "onSubmit={submit}"
+   ],
+   "links": [],
+   "fields": [
+    "schedule-row"
+   ],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/ReportFinancialStructure.jsx": {
+   "handlers": [],
+   "links": [
+    "{pdfAvailable ? pdf : reportLink}",
+    "{reportLink}",
+    "{source(loan.collateral_note_page)}",
+    "{source(loan.notes_page)}",
+    "{source(loan.page)}",
+    "{source(page)}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/Research.jsx": {
+   "handlers": [
+    "onClick={()=>setResultTab(id)}",
+    "onClick={()=>setTab(id)}",
+    "onClick={probe}",
+    "onDartSync={syncDartAssets}",
+    "onQuarterlySync={syncQuarterly}"
+   ],
+   "links": [
+    "/api/research/status",
+    "{r.source_url}",
+    "{s.url}"
+   ],
+   "fields": [],
+   "hooks": [],
+   "ids": [],
+   "scripts": []
+  },
+  "src/main.jsx": {
+   "handlers": [
+    "onChange={e=>setCategory(e.target.value)}",
+    "onChange={e=>setFilter(e.target.value)}",
+    "onChange={e=>setQuery(e.target.value)}",
+    "onChoose={chooseOfficialReit}",
+    "onClick={()=>gotoReit(r.id)}",
+    "onClick={()=>onComplete(t.id)}",
+    "onClick={()=>openTask()}",
+    "onClick={()=>openTask(filter==='all'?selected:filter)}",
+    "onClick={()=>openTask(selected)}",
+    "onClick={()=>setModal(null)}",
+    "onClick={()=>setModal({type:'email'})}",
+    "onClick={()=>setModal({type:'record',recordType:type})}",
+    "onClick={()=>setModal({type:'record'})}",
+    "onClick={()=>setPage('alerts')}",
+    "onClick={()=>setPage('dashboard')}",
+    "onClick={()=>setPage('reits')}",
+    "onClick={()=>setPage('research')}",
+    "onClick={()=>setPage('tasks')}",
+    "onClick={()=>setSelected(r.id)}",
+    "onClick={()=>shift(-1)}",
+    "onClick={()=>shift(1)}",
+    "onClick={()=>{setPage(key);setQuery('');}}",
+    "onClick={e=>{if(e.target===e.currentTarget)setModal(null);}}",
+    "onClick={event=>{event.preventDefault();setPage('dashboard');}}",
+    "onClick={exportData}",
+    "onClick={onClick}",
+    "onComplete={id=>{if(save(completeTask(state,id)))notify('업무 완료 · 반복 업무의 다음 마감일을 생성했습니다.');}}",
+    "onComplete={id=>{if(save(completeTask(state,id)))notify('업무를 완료했습니다.');}}",
+    "onComplete={id=>{if(save(completeTask(state,id)))notify('완료 처리했습니다. 반복 업무는 다음 일정이 생성됩니다.');}}",
+    "onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget),due=f.get('due');onSubmit({id:crypto.randomUUID(),reitId:f.get('reitId'),category,title:f.get('title').trim(),due,anchorDay:Number(due.slice(8)),cycle:f.get('cycle'),owner:f.get('owner').trim(),note:f.get('note').trim(),done:false});}}",
+    "onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);if(!validUrl(f.get('url'))){setError('http 또는 https 원문 주소를 입력해 주세요.');return;}onSubmit({id:crypto.randomUUID(),reitId:f.get('reitId'),type:f.get('type'),label:f.get('label').trim(),value:f.get('value').trim(),asof:f.get('asof'),url:f.get('url'),createdAt:new Date().toISOString()});}}",
+    "onSubmit={record=>{if(save({...state,records:[...state.records,record]})){setSelected(record.reitId);setPage('reits');setModal(null);notify('공시 정보를 등록했습니다.');}}}",
+    "onToggle={event=>setShowPicker(event.currentTarget.open)}"
+   ],
+   "links": [
+    "{latest.url}",
+    "{officialReitUrl(selectedReit)}",
+    "{r.url}",
+    "업무 등록",
+    "업무 등록하기",
+    "첫 공시 정보 등록"
+   ],
+   "fields": [
+    "asof",
+    "cycle",
+    "due",
+    "email",
+    "events",
+    "hour",
+    "label",
+    "note",
+    "offset",
+    "owner",
+    "reitId",
+    "title",
+    "type",
+    "url",
+    "value",
+    "weekday",
+    "weekly"
+   ],
+   "hooks": [],
+   "ids": [
+    "modal-title"
+   ],
+   "scripts": []
+  }
+ },
+ "wiring": {
+  "handlers": [
+   "onAssetFilter={setAssetFilter}",
+   "onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}",
+   "onChange={e=>setCategory(e.target.value)}",
+   "onChange={e=>setFilter(e.target.value)}",
+   "onChange={e=>setQuery(e.target.value)}",
+   "onChange={event => changeFilter('query', event.target.value)}",
+   "onChange={event => edit(row.id, {checked: event.target.checked})}",
+   "onChange={event => edit(row.id, {due: event.target.value})}",
+   "onChange={event => onChange(event.target.value)}",
+   "onChange={event => setIntent(event.target.value)}",
+   "onChange={event => setPage(Number(event.target.value))}",
+   "onChange={event => setQuery(event.target.value)}",
+   "onChange={event => setSectorFilter(event.target.value)}",
+   "onChange={event => setSelected(event.target.value)}",
+   "onChange={event => setSelection(selection.map((value, slot) => slot === index ? event.target.value : value))}",
+   "onChange={event => setTargets(targets.map((value, slot) => slot === index ? event.target.value : value))}",
+   "onChange={event => setYear(Number(event.target.value))}",
+   "onChange={event => { directoryScroll.current?.scrollTo(0, 0); setReitPage(1); setQuery(event.target.value); }}",
+   "onChange={event => { setFinancialSearch(event.target.value); if (id === 'reports') setSelected(''); }}",
+   "onChange={event => {setClosingDate(event.target.value); setDrafts({});}}",
+   "onChange={event => {setFrequency(event.target.value); setDrafts({});}}",
+   "onChange={event => {setQuery(event.target.value); setPage(1);}}",
+   "onChange={event => {setSort(event.target.value); directoryScroll.current?.scrollTo(0, 0);}}",
+   "onChange={event => {setType(event.target.value); setAttempt(0); setResult(null);}}",
+   "onChange={setMonth}",
+   "onChange={setReitPage}",
+   "onChange={value => changeFilter('approval', value)}",
+   "onChange={value => changeFilter('assets', value)}",
+   "onChange={value => changeFilter('invtTrgetNm', value)}",
+   "onChange={value => changeFilter('mberNm', value)}",
+   "onChange={value => changeFilter('sort', value)}",
+   "onChoose={chooseOfficialReit}",
+   "onClick={() => changePage(page + 1)}",
+   "onClick={() => changePage(page - 1)}",
+   "onClick={() => onAssetFilter(assetFilter === name ? '' : name)}",
+   "onClick={() => onChange('')}",
+   "onClick={() => onChange(page + 1)}",
+   "onClick={() => onChange(page - 1)}",
+   "onClick={() => onChoose(record)}",
+   "onClick={() => onDetails(entry.reit, 'financials')}",
+   "onClick={() => onDetails(entry.reit, reported ? 'reports' : 'disclosures')}",
+   "onClick={() => onMetricChange(key)}",
+   "onClick={() => onSelect(record)}",
+   "onClick={() => onSelectReit(reit)}",
+   "onClick={() => onSync(!waiting && !failed)}",
+   "onClick={() => selectAmc(row)}",
+   "onClick={() => setActive(index)}",
+   "onClick={() => setPage(currentPage + 1)}",
+   "onClick={() => setPage(currentPage - 1)}",
+   "onClick={() => setPage(page + 1)}",
+   "onClick={() => setPage(page - 1)}",
+   "onClick={() => setShowReport(value => !value)}",
+   "onClick={() => setView(key)}",
+   "onClick={() => { setError(false); setAttempt(count => count + 1); }}",
+   "onClick={() => {if (!bySector) changeScope('sector');}}",
+   "onClick={() => {if (bySector) changeScope('reit');}}",
+   "onClick={() => {setError(false); setAttempt(attempt + 1);}}",
+   "onClick={() => {setError(false); setAttempt(value => value + 1);}}",
+   "onClick={() => {setFilters(emptyFilters); onAssetFilter?.(''); setPage(1);}}",
+   "onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}",
+   "onClick={() => {setHistories(null); setAttempt(attempt + 1);}}",
+   "onClick={() => {setIncome(false); setMetric(balanceFields[0][0]);}}",
+   "onClick={() => {setIncome(true); setMetric('profitSum');}}",
+   "onClick={() => {setResult(null); setAttempt(attempt + 1);}}",
+   "onClick={()=>gotoReit(r.id)}",
+   "onClick={()=>onComplete(t.id)}",
+   "onClick={()=>openTask()}",
+   "onClick={()=>openTask(filter==='all'?selected:filter)}",
+   "onClick={()=>openTask(selected)}",
+   "onClick={()=>setModal(null)}",
+   "onClick={()=>setModal({type:'email'})}",
+   "onClick={()=>setModal({type:'record',recordType:type})}",
+   "onClick={()=>setModal({type:'record'})}",
+   "onClick={()=>setPage('alerts')}",
+   "onClick={()=>setPage('dashboard')}",
+   "onClick={()=>setPage('reits')}",
+   "onClick={()=>setPage('research')}",
+   "onClick={()=>setPage('tasks')}",
+   "onClick={()=>setResultTab(id)}",
+   "onClick={()=>setSelected(r.id)}",
+   "onClick={()=>setTab(id)}",
+   "onClick={()=>shift(-1)}",
+   "onClick={()=>shift(1)}",
+   "onClick={()=>{setPage(key);setQuery('');}}",
+   "onClick={download}",
+   "onClick={e=>{if(e.target===e.currentTarget)setModal(null);}}",
+   "onClick={event=>{event.preventDefault();setPage('dashboard');}}",
+   "onClick={exportData}",
+   "onClick={onClick}",
+   "onClick={onSync}",
+   "onClick={probe}",
+   "onComplete={id=>{if(save(completeTask(state,id)))notify('업무 완료 · 반복 업무의 다음 마감일을 생성했습니다.');}}",
+   "onComplete={id=>{if(save(completeTask(state,id)))notify('업무를 완료했습니다.');}}",
+   "onComplete={id=>{if(save(completeTask(state,id)))notify('완료 처리했습니다. 반복 업무는 다음 일정이 생성됩니다.');}}",
+   "onDartSync={onDartSync}",
+   "onDartSync={syncDartAssets}",
+   "onDetails={(reit, target) => { setSelected(String(reit.reitsNo)); const index = tabs.findIndex(tab => tab.id === target); setActive(index); document.getElementById(`market-tab-${target}`)?.focus(); }}",
+   "onDetails={onDetails}",
+   "onKeyDown={moveTab}",
+   "onMetricChange={setMetric}",
+   "onQuarterlySync={syncQuarterly}",
+   "onSelect={onSelect}",
+   "onSelect={row => { setSelected(String(row.reitsNo)); basicHeading.current?.focus(); }}",
+   "onSelectReit={openAmcReit}",
+   "onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget),due=f.get('due');onSubmit({id:crypto.randomUUID(),reitId:f.get('reitId'),category,title:f.get('title').trim(),due,anchorDay:Number(due.slice(8)),cycle:f.get('cycle'),owner:f.get('owner').trim(),note:f.get('note').trim(),done:false});}}",
+   "onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);if(!validUrl(f.get('url'))){setError('http 또는 https 원문 주소를 입력해 주세요.');return;}onSubmit({id:crypto.randomUUID(),reitId:f.get('reitId'),type:f.get('type'),label:f.get('label').trim(),value:f.get('value').trim(),asof:f.get('asof'),url:f.get('url'),createdAt:new Date().toISOString()});}}",
+   "onSubmit={record=>{if(save({...state,records:[...state.records,record]})){setSelected(record.reitId);setPage('reits');setModal(null);notify('공시 정보를 등록했습니다.');}}}",
+   "onSubmit={submit}",
+   "onSync={onDartSync}",
+   "onSync={onQuarterlySync}",
+   "onToggle={event=>setShowPicker(event.currentTarget.open)}"
+  ],
+  "links": [
+   "/api/research/status",
+   "{'/api/research/documents/' + archived.sha256 + '.pdf'}",
+   "{`https://reits.molit.go.kr/pub/reits/cmpny/cmpnyAncprSearchTab?pmn=72&no=${encodeURIComponent(selected.mberNo)}`}",
+   "{amcs.source_url}",
+   "{docs[service.operation]}",
+   "{financials.source_url}",
+   "{latest.url}",
+   "{listing.source_url}",
+   "{officialReitUrl(selectedReit)}",
+   "{pdf+'#page='+f?.page}",
+   "{pdfAvailable ? pdf : reportLink}",
+   "{pdf}",
+   "{r.source_url}",
+   "{r.url}",
+   "{record.assetsSourceUrl}",
+   "{reits.source_url}",
+   "{reportLink}",
+   "{result.source_url}",
+   "{row.noticeUrl}",
+   "{row.reportIncome.sourceUrl}",
+   "{row[key]}",
+   "{s.url}",
+   "{source(loan.collateral_note_page)}",
+   "{source(loan.notes_page)}",
+   "{source(loan.page)}",
+   "{source(page)}",
+   "{source}",
+   "업무 등록",
+   "업무 등록하기",
+   "첫 공시 정보 등록"
+  ],
+  "fields": [
+   "AMC-비교",
+   "AMC-운용사-목록",
+   "asof",
+   "cycle",
+   "due",
+   "email",
+   "events",
+   "hour",
+   "label",
+   "note",
+   "offset",
+   "owner",
+   "reitId",
+   "schedule-row",
+   "title",
+   "type",
+   "url",
+   "value",
+   "weekday",
+   "weekly"
+  ],
+  "hooks": [],
+  "ids": [
+   "amc-directory-title",
+   "amc-portfolio",
+   "amc-portfolio-title",
+   "api-sample-title",
+   "market-overview-title",
+   "market-reits-title",
+   "market-tab-panel",
+   "modal-title",
+   "public-catalog-title"
+  ]
+ },
+ "scripts": {},
+ "pages": {
+  "http://127.0.0.1:5173/": {
+   "links": [],
+   "fields": [],
+   "actions": [],
+   "forms": [],
+   "hooked": [],
+   "headings": [
+    "리츠 운용, 한눈에.",
+    "내가 관리하는 리츠 3",
+    "계룡케이비고양제7호",
+    "힐스테이트호매실뉴스테이",
+    "케이비용인아산리테일",
+    "다가오는 운용 일정",
+    "첫 운용 일정을 등록해 보세요",
+    "운용 체크포인트"
+   ],
+   "figures": [
+    "2026"
+   ],
+   "images": [],
+   "controls": 14,
+   "words": 204
+  }
+ }
+}

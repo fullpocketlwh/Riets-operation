@@ -41,5 +41,5 @@ def run_probe(client=None,out=EVIDENCE):
             'OPENDART_API_KEY_present':bool(os.getenv('OPENDART_API_KEY'))},
         'capabilities':[{'id':k,'name':v,'status':'UNVERIFIED','reason':'Requires actual API response or downloaded official document; page retrieval alone is insufficient.'} for k,v in CAPABILITIES.items()],
         'real_documents_downloaded':0,'real_documents_parsed':0,'bulk_collection_authorized':False}
-    write_json(out/(run_id+'.json'),report);write_json(out/'latest.json',report)
+    write_json(out/'latest.json',report)
     return report
