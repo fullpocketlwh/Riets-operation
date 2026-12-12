@@ -63,3 +63,26 @@ class MarketRatesTest(TestCase):
         ])
         self.assertEqual(result["series"], [{"item_code": "010300000", "name": "회사채(3년, AA-)", "observations": []}])
         self.assertEqual(result["status"], "PARTIAL")
+
+    def test_dates_are_sorted_checked_and_malformed_items_do_not_stop_others(self):
+        answers = {
+            "010502000": rows("010502000", [("20261211", "3.42"), ("20261210", "3.4")]),
+            "010503000": rows("010503000", [("20261211", "3.97"), ("20261211", "3.97")]),
+            "010200000": {"StatisticSearch": {"list_total_count": 1, "row": [
+                {"ITEM_CODE1": "010200000", "UNIT_NAME": "연%", "TIME": "20261211", "DATA_VALUE": 3.555}]}},
+            "010300000": rows("010300000", [("20261231", "4.2")]),
+        }
+        with patch.dict("os.environ", {"ECOS_API_KEY": "k"}):
+            result = collect(Session(answers.get), date(2026, 12, 12))
+        self.assertEqual(result["series"][0]["observations"],
+                         [{"date": "2026-12-10", "value": "3.4"}, {"date": "2026-12-11", "value": "3.42"}])
+        self.assertEqual([(e["item_code"], e["code"]) for e in result["errors"]], [
+            ("010503000", "ECOS_INVALID_RESPONSE"),  # repeated date
+            ("010200000", "ECOS_INVALID_RESPONSE"),  # numeric value
+            ("010300000", "ECOS_INVALID_RESPONSE"),  # after the requested end date
+        ])
+        for bad in ({"StatisticSearch": {"list_total_count": "1", "row": []}},
+                    rows("010502000", [("20260231", "3.4")]), rows("010502000", [("20261211", "3.12345")])):
+            with patch.dict("os.environ", {"ECOS_API_KEY": "k"}):
+                outcome = collect(Session(lambda item, bad=bad: bad), date(2026, 12, 12))
+            self.assertEqual({e["code"] for e in outcome["errors"]}, {"ECOS_INVALID_RESPONSE"})

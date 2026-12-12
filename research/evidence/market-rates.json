@@ -6,7 +6,7 @@
   "source_url": "https://ecos.bok.or.kr/api/StatisticSearch/{KEY}/json/kr/1/10/817Y002/D/20261130/20261212/{ITEM}",
   "source_page": "https://ecos.bok.or.kr/",
   "key_type": "sample",
-  "collected_at": "2026-12-12T13:37:59.008672+00:00",
+  "collected_at": "2026-12-12T13:56:25.656121+00:00",
   "series": [
     {
       "item_code": "010502000",

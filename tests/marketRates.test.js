@@ -10,6 +10,19 @@ test('daily and one-year changes use exact decimal units', () => {
   assert.equal(bpLabel(row.day), '-7.3bp');
   // 2025-12-12 is after the one-year mark, so 2025-12-10 is the comparison point.
   assert.equal(bpLabel(row.year), '+45.5bp');
+  assert.equal(row.yearAgo.date, '2025-12-10');
+  assert.equal(row.previous.date, '2026-12-10');
+});
+
+test('out-of-order input is sorted and stale comparison points are not used', () => {
+  const [row] = rateSummary([{item_code: 'A', name: 'A', observations: [
+    {date: '2026-12-11', value: '3.42'}, {date: '2025-12-01', value: '3.0'}, {date: '2026-11-20', value: '3.5'},
+  ]}]);
+  assert.equal(row.latest.date, '2026-12-11');
+  assert.equal(row.previous, null);  // 21 days earlier
+  assert.equal(row.yearAgo, null);   // 10 days before the one-year mark
+  assert.throws(() => rateSummary([{item_code: 'B', name: 'B', observations: [
+    {date: '2026-12-10', value: '1.0'}, {date: '2026-12-11', value: '1.00001'}]}]), RangeError);
 });
 
 test('missing history and mismatched dates stay unconfirmed', () => {

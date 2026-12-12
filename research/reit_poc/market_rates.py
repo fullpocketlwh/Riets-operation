@@ -19,7 +19,7 @@ ITEMS = {
 }
 OUTPUT = EVIDENCE / "market-rates.json"
 SAMPLE_KEY = "sample"  # ECOS public test key: real responses, at most 10 rows per call
-VALUE = re.compile(r"-?[0-9]+(\.[0-9]+)?")
+VALUE = re.compile(r"-?[0-9]+(\.[0-9]{1,4})?")  # the screen computes in 1/10000 % units
 
 
 def api_key():
@@ -39,22 +39,41 @@ def series(session, key, item, start, end, rows):
         except requests.RequestException:
             if attempt:
                 raise FetchError("ECOS_CONNECTION_FAILED") from None
-    result = data.get("RESULT", {}).get("CODE")
-    if result == "INFO-200":
-        return []
-    if result:
-        raise FetchError("ECOS_KEY_REJECTED" if result == "INFO-100" else "ECOS_" + re.sub(r"[^A-Z0-9-]", "", result)[:20])
-    rows_seen = data.get("StatisticSearch", {}).get("row", [])
-    if data.get("StatisticSearch", {}).get("list_total_count", 0) > len(rows_seen):
+    return observations_from(data, item, start, end)
+
+
+def observations_from(data, item, start, end):
+    invalid = FetchError("ECOS_INVALID_RESPONSE")
+    if isinstance(data.get("RESULT"), dict):
+        result = data["RESULT"].get("CODE")
+        if result == "INFO-200":
+            return []
+        if result == "INFO-100":
+            raise FetchError("ECOS_KEY_REJECTED")
+        raise FetchError("ECOS_" + re.sub(r"[^A-Z0-9-]", "", str(result))[:20])
+    search = data.get("StatisticSearch")
+    rows = search.get("row") if isinstance(search, dict) else None
+    total = search.get("list_total_count") if isinstance(search, dict) else None
+    if not isinstance(rows, list) or not isinstance(total, int) or isinstance(total, bool):
+        raise invalid
+    if total > len(rows):
         raise FetchError("ECOS_TRUNCATED")  # the newest days would be missing
-    observations = []
-    for row in rows_seen:
-        day, value = row.get("TIME", ""), row.get("DATA_VALUE", "")
-        if row.get("ITEM_CODE1") != item or row.get("UNIT_NAME") != "연%" or not re.fullmatch(r"[0-9]{8}", day) \
-                or not VALUE.fullmatch(value):
-            raise FetchError("ECOS_INVALID_RESPONSE")
-        observations.append({"date": f"{day[:4]}-{day[4:6]}-{day[6:]}", "value": value})
-    return observations
+    observations = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise invalid
+        day, value = row.get("TIME"), row.get("DATA_VALUE")
+        if row.get("ITEM_CODE1") != item or row.get("UNIT_NAME") != "연%" or not isinstance(day, str) \
+                or not isinstance(value, str) or not re.fullmatch(r"[0-9]{8}", day) or not VALUE.fullmatch(value):
+            raise invalid
+        try:
+            observed = date(int(day[:4]), int(day[4:6]), int(day[6:]))
+        except ValueError:
+            raise invalid from None
+        if not start <= observed <= end or observed.isoformat() in observations:
+            raise invalid  # outside the requested range or a repeated date
+        observations[observed.isoformat()] = value
+    return [{"date": day, "value": observations[day]} for day in sorted(observations)]
 
 
 def collect(session=None, today=None):

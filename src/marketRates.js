@@ -2,6 +2,7 @@
 function rateUnits(value) {
   const negative = value.startsWith('-');
   const [whole, fraction = ''] = value.replace('-', '').split('.');
+  if (fraction.length > 4) throw new RangeError('rate precision above 4 decimals');
   const units = BigInt(whole) * 10000n + BigInt((fraction + '0000').slice(0, 4));
   return negative ? -units : units;
 }
@@ -12,18 +13,23 @@ export function bpLabel(units) {
   return (units > 0n ? '+' : '') + bp + 'bp';
 }
 
-function yearBefore(day) {
-  return String(Number(day.slice(0, 4)) - 1) + day.slice(4);
-}
+const dayNumber = day => Date.parse(day + 'T00:00:00Z') / 86_400_000;
+// Comparison windows: the previous trading day within 10 calendar days (long holidays),
+// and for one year the last trading day on or up to 7 days before the same date a year earlier.
+const PREVIOUS_DAY_WINDOW = 10;
+const YEAR_WINDOW = 7;
 
 export function rateSummary(series = []) {
   return series.map(({item_code, name, observations}) => {
-    const latest = observations.at(-1);
-    if (!latest) return {item_code, name, latest: null, day: null, year: null};
-    const previous = observations.at(-2);
-    const yearAgo = observations.findLast(row => row.date <= yearBefore(latest.date));
+    const rows = [...observations].sort((a, b) => a.date.localeCompare(b.date));
+    const latest = rows.at(-1);
+    if (!latest) return {item_code, name, latest: null, previous: null, yearAgo: null, day: null, year: null};
+    const candidate = rows.at(-2);
+    const previous = candidate && dayNumber(latest.date) - dayNumber(candidate.date) <= PREVIOUS_DAY_WINDOW ? candidate : null;
+    const target = String(Number(latest.date.slice(0, 4)) - 1) + latest.date.slice(4);
+    const yearAgo = rows.findLast(row => row.date <= target && dayNumber(target) - dayNumber(row.date) <= YEAR_WINDOW) ?? null;
     const change = row => row ? rateUnits(latest.value) - rateUnits(row.value) : null;
-    return {item_code, name, latest, day: change(previous), year: change(yearAgo)};
+    return {item_code, name, latest, previous, yearAgo, day: change(previous), year: change(yearAgo)};
   });
 }
 
