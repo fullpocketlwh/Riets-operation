@@ -2,6 +2,20 @@
 
 새 항목은 **맨 위**에 추가. 각 세션 종료 시 필수 작성.
 
+## 2026-12-12 — Claude — T1-09
+
+- 한 일: `research/reit_poc` 모듈을 다섯 수집 원천(Open API, 웹 JSON, 공시 첨부, PDF, OpenDART)과 공통 기반으로 나눈 대응표와, 원천 모듈이 이미 함께 지키는 규칙 5가지를 문서로 정리했다. 코드는 바꾸지 않았다(태스크 조건 "재개발 없음").
+- 변경 파일: `docs/research/SOURCE-MODULES.md`(새 문서), `docs/04_아키텍처.md`(2절에 현재 구현 링크), `TASKS.md`(T1-09 REVIEW).
+- 테스트 결과: Python 29개 통과(3개는 원문 파일이 없어 건너뜀). 문서 링크 경로 확인.
+- 확인된 사실 (근거: 코드 읽기, 2026-12-12 `main`):
+  - OpenDART 모듈이 Open API 모듈의 `read_response`를 가져다 쓴다. 원천 독립 원칙과 어긋난다.
+  - Open API·OpenDART는 키를 주소에 실어야 해서 공통 `transport.Client`를 쓰지 못하고 각자 호출한다.
+  - `public_catalog --all-reits`와 `quarterly_financials`는 1페이지 제한 없이 리츠 전체를 돈다(이미 있는 기능, 수동 실행).
+  - `public_catalog.py`, `ocr.py`에는 단위 테스트가 없다.
+- 남은 일 / 다음 담당 추천: 문서 3절의 경계 정리 후보(코드 이동, 테스트 추가)는 별도 태스크로 Owner가 정하면 진행한다. 리뷰: Codex.
+- 질문/미확인: 없음.
+- 결정 필요 (사람 승인): 없음.
+
 ## 2026-12-12 — Claude — T0-03
 
 - 한 일: Owner가 넣은 `DATA_GO_KR_SERVICE_KEY`(Decoding 키)로 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.api_sample`을 실행해 리츠·AMC 목록을 1건씩 호출했다. 키 값은 출력·저장하지 않았다. 코드는 바꾸지 않았다.
