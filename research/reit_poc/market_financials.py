@@ -37,10 +37,12 @@ def published_balances(samples):
             continue
         if int(amounts["assetsSum"]) < 0 or int(amounts["assetsSum"]) != int(amounts["debtSum"]) + int(amounts["caplSum"]):
             continue
+        scopes = {fact.get("fs_scope") or fact.get("statement_scope") for fact in rows}
+        scope = next(iter(scopes)) if len(scopes) == 1 else None
         records.append({
             "reitsNo": int(number), "asof": asof, "publishedAt": published, **amounts,
             "noticeUrl": notice_url, "sourceUrl": document["source_page"], "sourcePage": rows[0]["page"],
             "sourceSha256": document["sha256"], "collectedAt": document["downloaded_at"],
-            "unit": "KRW", "scope": rows[0].get("statement_scope"),
+            "unit": "KRW", "fs_scope": scope if scope in ("CONSOLIDATED", "SEPARATE") else "UNKNOWN",
         })
     return records

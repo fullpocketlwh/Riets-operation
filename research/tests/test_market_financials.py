@@ -16,6 +16,19 @@ class PublishedBalancesTest(TestCase):
             (rows[141]["asof"], rows[141]["publishedAt"], rows[141]["sourcePage"]),
             ("2025-09-30", "2025-12-17", 39),
         )
+        self.assertEqual(rows[697]["fs_scope"], "UNKNOWN")
+        self.assertNotIn("scope", rows[697])
+
+    def test_statement_scope_requires_matching_account_scopes(self):
+        sample = deepcopy(report_samples()["697"])
+        facts = sample["structured"]["financial_facts"]
+        for fact in facts:
+            fact["fs_scope"] = "SEPARATE"
+        self.assertEqual(published_balances({"697": sample})[0]["fs_scope"], "SEPARATE")
+        selected = next(fact for fact in facts if fact["asof"] == sample["document"]["period_end"]
+                        and fact["standard_account"] == "total_assets")
+        selected["fs_scope"] = "CONSOLIDATED"
+        self.assertEqual(published_balances({"697": sample})[0]["fs_scope"], "UNKNOWN")
 
     def test_missing_disclosure_date_or_inconsistent_balance_is_excluded(self):
         sample = report_samples()["697"]

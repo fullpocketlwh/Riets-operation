@@ -149,7 +149,7 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
               onChange={value => changeFilter('sort', value)}/>
           </div>
           <p className="catalog-assets-note">
-            {financials ? <>운용자산 규모는 {financials.start} ~ {financials.end} 재무상태표의 자산총계 기준입니다.{' '}
+            {financials ? <>분기 기준 · {financials.start} ~ {financials.end} 재무상태표의 자산총계입니다.{' '}
               {assetCoverage.toLocaleString('ko-KR')}개 리츠의 자산이 확인됐습니다.</>
               : '운용자산 규모는 최근 종료 분기의 자산총계 기준입니다. 분기 재무 자료가 아직 없습니다.'}
           </p>
@@ -176,7 +176,7 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
                 ['인가연도', filters.approval ? approvalLabel(filters.approval) : '전체'],
                 ['AMC', filters.mberNm || '전체'], ['운용자산 규모', filters.assets || '전체'],
                 ['정렬', sortOptions.find(([key]) => key === filters.sort)[1]],
-                ['분기 시작일', financials?.start], ['분기 종료일', financials?.end],
+                ['재무 기준', '분기 기준'], ['분기 시작일', financials?.start], ['분기 종료일', financials?.end],
                 ['재무 출처', financials?.source_url],
               ] : []), ['엑셀 행 수', rows.length], ['공식 출처', listing.source_url]],
           }]}/>

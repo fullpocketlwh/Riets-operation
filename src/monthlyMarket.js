@@ -1,6 +1,12 @@
 import {dateKey} from './domain.js';
 import {balanceAmount} from './amcPortfolio.js';
 
+export const quarterReferenceNote = '공시일 미확인 · 참고용 · 최종 확인은 원문';
+
+export function quarterReferencePeriod(quarterly) {
+  return quarterly ? `${quarterly.start} ~ ${quarterly.end}` : '분기 재무 자료 미확인';
+}
+
 export function marketMonths(today = dateKey()) {
   const [year, month] = today.split('-').map(Number);
   return Array.from({length: 36}, (_, index) => (
@@ -26,10 +32,14 @@ export function monthlyMarketSnapshot(balances, month) {
       chosen.conflict = true;
     }
   }
-  const records = Object.fromEntries(Object.entries(candidates)
-    .filter(([, entry]) => !entry.conflict).map(([number, entry]) => [number, entry.row]));
+  const records = {};
+  const conflicts = new Set();
+  for (const [number, entry] of Object.entries(candidates)) {
+    if (entry.conflict) conflicts.add(number);
+    else records[number] = entry.row;
+  }
   const start = Object.values(records).reduce((earliest, row) => row.asof < earliest ? row.asof : earliest, end);
-  return {mode: 'published-month', month, start, end, records};
+  return {available: Array.isArray(balances), month, start, end, records, conflicts};
 }
 
 export function financialDateRange(rows) {

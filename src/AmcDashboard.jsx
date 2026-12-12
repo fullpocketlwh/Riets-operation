@@ -2,16 +2,19 @@ import React, {useRef, useState} from 'react';
 import {ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Search} from 'lucide-react';
 import {balanceAmount, buildAmcPortfolio, companySearchKey} from './amcPortfolio.js';
 import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
-import {financialDateRange} from './monthlyMarket.js';
+import {financialDateRange, quarterReferenceNote, quarterReferencePeriod} from './monthlyMarket.js';
 
 const amcHeaders = ['운용사', '확인 자산 합계 (원)', '운용 리츠 수', '자산 확인 리츠 수'];
 const amcValues = amc => [amc.mberNm, excelNumber(amc.totalAssets), amc.reits.length, amc.covered];
-const periodInfo = financials => ({
+const periodInfo = (financials, quarterly) => ({
   title: '조회 정보', headers: ['항목', '값'],
-  rows: [['조회 기준월', financials.month], ['공시 마감일', financials.end],
+  rows: [['기본 재무 기준', '월말 공시'], ['조회 기준월', financials.month], ['공시 마감일', financials.end],
     ['집계 범위', '현재 공식 목록에 연결된 리츠 중 월말까지 공시가 확인된 최신 재무'],
-    ['합계 구분', '수탁 리츠 자산총계 자체 합산']],
+    ['합계 구분', '수탁 리츠 자산총계 자체 합산'],
+    ...(quarterly ? [['별도 재무 기준', '분기 참고'], ['분기 기간', quarterReferencePeriod(quarterly)],
+      ['분기 유의사항', quarterReferenceNote], ...(quarterly.source_url ? [['분기 출처', quarterly.source_url]] : [])] : [])],
 });
+const quarterAmcSheet = rows => ({title: '분기 참고', headers: amcHeaders, rows: rows.map(amcValues)});
 
 const numberFormat = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
 const amountLabel = amount => amount == null ? '—' : numberFormat.format(Number(amount) / 100_000_000);
@@ -28,7 +31,8 @@ const amcSort = {
   name: () => 0,
 };
 
-function periodLabel(row) {
+function periodLabel(row, conflicts) {
+  if (conflicts.has(String(row.reitsNo))) return '동일 기준일·공시일의 금액 충돌로 제외';
   return row.inQuarter
     ? `재무 기준일 ${row.quarterReport.asof} · 공시일 ${row.quarterReport.publishedAt}`
     : '월말까지 공시가 확인된 재무 미확보';
@@ -43,10 +47,11 @@ function Pages({label, page, total, onChange}) {
   </nav>;
 }
 
-function AmcComparison({portfolios, period, financials}) {
+function AmcComparison({portfolios, period, financials, quarterly, quarterById}) {
   const [selection, setSelection] = useState(['', '', '']);
   const options = [...portfolios].sort((a, b) => a.mberNm.localeCompare(b.mberNm, 'ko'));
   const chosen = selection.map(id => options.find(amc => String(amc.mberNo) === id)).filter(Boolean);
+  const quarterRows = quarterly ? chosen.map(amc => quarterById.get(amc.mberNo)) : [];
 
   return <details className="amc-comparison">
     <summary>운용사 비교</summary>
@@ -67,7 +72,7 @@ function AmcComparison({portfolios, period, financials}) {
       {chosen.length < 2 ? <p className="amc-coverage" role="status">비교할 운용사를 2곳 이상 선택하세요.</p> : <>
         <p className="amc-coverage">{period} · 자산총계가 확인된 리츠만 합산했습니다.</p>
         <ExcelDownload name="AMC-비교" sheets={() => [{title: '운용사 비교', headers: amcHeaders,
-          rows: chosen.map(amcValues)}, periodInfo(financials)]}/>
+          rows: chosen.map(amcValues)}, ...(quarterly ? [quarterAmcSheet(quarterRows)] : []), periodInfo(financials, quarterly)]}/>
         <div className="amc-comparison-scroll" tabIndex={0} role="region" aria-label="운용사 비교 결과">
           <table>
             <thead><tr><th scope="col">비교 항목</th>{chosen.map(amc => <th scope="col" key={amc.mberNo}>{amc.mberNm}</th>)}</tr></thead>
@@ -80,6 +85,11 @@ function AmcComparison({portfolios, period, financials}) {
                 </td>
               ))}</tr>
             </tbody>
+            {quarterly && <tbody>
+              <tr><th scope="rowgroup" colSpan={chosen.length + 1}>분기 기준 참고 · {quarterReferencePeriod(quarterly)} · {quarterReferenceNote}</th></tr>
+              <tr><th scope="row">분기 자산 소계 (억 원)</th>{quarterRows.map(amc => <td key={amc.mberNo} className="num">{amountLabel(amc.totalAssets)}</td>)}</tr>
+              <tr><th scope="row">분기 확인 리츠</th>{quarterRows.map(amc => <td key={amc.mberNo} className="num">{amc.covered} / {amc.reits.length}개</td>)}</tr>
+            </tbody>}
           </table>
         </div>
       </>}
@@ -87,7 +97,7 @@ function AmcComparison({portfolios, period, financials}) {
   </details>;
 }
 
-export default function AmcDashboard({catalog, financials, onSelectReit}) {
+export default function AmcDashboard({catalog, financials, quarterly, onSelectReit}) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('count');
   const directoryScroll = useRef(null);
@@ -99,12 +109,15 @@ export default function AmcDashboard({catalog, financials, onSelectReit}) {
   if (!amcs || !reits) return <p className="market-message" role="status">AMC와 리츠 목록을 불러오는 중입니다.</p>;
 
   const {portfolios, selfManaged, unmatched} = buildAmcPortfolio(amcs.records, reits.records, financials);
+  const quarterPortfolios = quarterly ? buildAmcPortfolio(amcs.records, reits.records, quarterly).portfolios : [];
+  const quarterById = new Map(quarterPortfolios.map(amc => [amc.mberNo, amc]));
   const checked = reits.records.filter(reit => financials.records[reit.reitsNo]).length;
   const published = portfolios.reduce((sum, amc) => sum + amc.covered, 0);
-  const period = `${financials.end}까지 공시`;
+  const period = `월말 공시 기준 · ${financials.end}까지 공시`;
   const rows = portfolios.filter(row => companySearchKey(row.mberNm).includes(companySearchKey(query)))
     .sort((a, b) => amcSort[sort](a, b) || a.mberNm.localeCompare(b.mberNm, 'ko'));
   const selected = rows.find(row => row.mberNo === selectedId) || rows[0];
+  const selectedQuarter = quarterById.get(selected?.mberNo);
   const portfolioRows = selected?.reits.slice().sort((a, b) =>
     compareAmounts(a.assets, b.assets) || a.reitsNm.localeCompare(b.reitsNm, 'ko'));
   const reitPages = Math.max(1, Math.ceil((portfolioRows?.length ?? 0) / REIT_PAGE_SIZE));
@@ -121,13 +134,13 @@ export default function AmcDashboard({catalog, financials, onSelectReit}) {
       <header className="amc-heading">
         <div>
           <h3>AMC별 운용 현황</h3>
-          <p role="status">공시 확인 재무 {checked} / {reits.records.length}개 · AMC 합계에 포함된 리츠 {published}개</p>
+          <p role="status">{financials.available ? `공시 확인 재무 ${checked} / ${reits.records.length}개 · AMC 합계에 포함된 리츠 ${published}개` : '월말 공시 자료 확인 중'}</p>
         </div>
         <div className="amc-quarter"><strong>{period}</strong>
           <span>리츠별 최신 재무 기준 · 자체 합산</span>
         </div>
       </header>
-      <AmcComparison portfolios={portfolios} period={period} financials={financials}/>
+      <AmcComparison portfolios={portfolios} period={period} financials={financials} quarterly={quarterly} quarterById={quarterById}/>
       <div className="amc-workspace">
         <section className="amc-directory" aria-labelledby="amc-directory-title">
           <div className="amc-directory-header">
@@ -146,7 +159,8 @@ export default function AmcDashboard({catalog, financials, onSelectReit}) {
               </select>
             </div>
             <ExcelDownload name="AMC-운용사-목록" label="운용사 목록 엑셀 다운로드" disabled={!rows.length}
-              sheets={() => [{title: '운용사 목록', headers: amcHeaders, rows: rows.map(amcValues)}, periodInfo(financials)]}/>
+              sheets={() => [{title: '운용사 목록', headers: amcHeaders, rows: rows.map(amcValues)},
+                ...(quarterly ? [quarterAmcSheet(rows.map(row => quarterById.get(row.mberNo)))] : []), periodInfo(financials, quarterly)]}/>
           </div>
           {rows.length > 0 && <div className="amc-directory-scroll" ref={directoryScroll}
             tabIndex={0} role="region" aria-label="운용사 목록 스크롤">
@@ -176,21 +190,29 @@ export default function AmcDashboard({catalog, financials, onSelectReit}) {
             <div><dt>자산 확인 리츠</dt><dd>{selected.covered}<small> / {selected.reits.length}개</small></dd></div>
           </dl>
           <p className="amc-coverage">재무 기준일: {financialDateRange(portfolioRows.filter(row => row.assets !== null).map(row => row.quarterReport))} · 미포함 {selected.reits.length - selected.covered}개</p>
+          {selectedQuarter && <section className="quarter-reference" aria-labelledby="amc-quarter-reference-title">
+            <h5 id="amc-quarter-reference-title">분기 기준 참고</h5>
+            <p>{quarterReferencePeriod(quarterly)} · {quarterReferenceNote}</p>
+            <dl>
+              <div><dt>분기 자산 소계</dt><dd>{selectedQuarter.totalAssets === null ? '미확인' : `${amountLabel(selectedQuarter.totalAssets)}억 원`}</dd></div>
+              <div><dt>자산 확인 리츠</dt><dd>{selectedQuarter.covered} / {selectedQuarter.reits.length}개</dd></div>
+            </dl>
+          </section>}
           <div className="amc-reits-heading"><h5>운용 리츠별 재무</h5><span>단위 억 원</span></div>
           <ExcelDownload name={'AMC-' + selected.mberNo + '-운용리츠'} label="운용 리츠 엑셀 다운로드" disabled={!portfolioRows.length}
             sheets={() => [{
               title: '운용 리츠별 재무',
               headers: ['운용사', '리츠 번호', '리츠명', '자산유형', '재무 기준·조회 상태', '자산 (원)', '부채 (원)', '자본 (원)', '공시 원문', '원문 쪽'],
               rows: portfolioRows.map(reit => [selected.mberNm, reit.reitsNo, reit.reitsNm, reit.invtTrgetNm,
-                periodLabel(reit), excelNumber(reit.assets), excelNumber(reit.inQuarter ? reit.quarterReport.debtSum : null),
+                periodLabel(reit, financials.conflicts), excelNumber(reit.assets), excelNumber(reit.inQuarter ? reit.quarterReport.debtSum : null),
                 excelNumber(reit.inQuarter ? reit.quarterReport.caplSum : null),
                 reit.quarterReport?.noticeUrl, reit.quarterReport?.sourcePage]),
-            }, periodInfo(financials)]}/>
+            }, ...(selectedQuarter ? [quarterAmcSheet([selectedQuarter])] : []), periodInfo(financials, quarterly)]}/>
           {visibleReits.length ? <ul className="amc-reits" aria-label="선택한 AMC의 운용 리츠">{visibleReits.map(reit => (
             <li key={reit.reitsNo}>
               <div className="amc-reit-identity">
                 <button type="button" className="amc-reit-link" onClick={() => onSelectReit(reit)}>{reit.reitsNm}<ArrowUpRight size={14} aria-hidden="true"/></button>
-                <p>{reit.invtTrgetNm?.trim() || '미분류'} · {periodLabel(reit)}</p>
+                <p>{reit.invtTrgetNm?.trim() || '미분류'} · {periodLabel(reit, financials.conflicts)}</p>
                 {reit.quarterReport?.noticeUrl && <a className="text-button" href={reit.quarterReport.noticeUrl}
                   target="_blank" rel="noreferrer">공시 원문 <ExternalLink size={12}/></a>}
               </div>

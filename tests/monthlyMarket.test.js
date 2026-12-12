@@ -20,5 +20,10 @@ test('the newest accounting date and correction known by month end win for each 
   assert.deepEqual(monthlyMarketSnapshot(rows, '2024-01').records, {});
   assert.deepEqual(monthlyMarketSnapshot(rows, '2024-02').records, {1: report});
   assert.deepEqual(monthlyMarketSnapshot(rows, '2024-03').records, {1: newerPeriod});
-  assert.deepEqual(monthlyMarketSnapshot([report, {...report, assetsSum: '999'}], '2024-02').records, {});
+  const conflict = monthlyMarketSnapshot([report, {...report, assetsSum: '999'}, newerPeriod], '2024-02');
+  assert.deepEqual(conflict.records, {});
+  assert.deepEqual([...conflict.conflicts], ['1']);
+  const resolved = monthlyMarketSnapshot([report, {...report, assetsSum: '999'}, newerPeriod], '2024-03');
+  assert.deepEqual(resolved.records, {1: newerPeriod});
+  assert.equal(resolved.conflicts.size, 0);
 });

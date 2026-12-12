@@ -286,7 +286,7 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
 
   return (
     <>
-    <MarketDashboard listing={listing} amcs={amcs} financials={marketFinancials} assetFilter={assetFilter}
+    <MarketDashboard listing={listing} amcs={amcs} financials={marketFinancials} quarterly={financials} assetFilter={assetFilter}
       onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}>
       <div className="market-period-controls">
         <label>조회 기준월
@@ -313,8 +313,8 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
         ))}
       </div>
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
-        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} onSelectReit={openAmcReit}/> : id === 'comparison'
-          ? <ReitComparison records={records} financials={marketFinancials} reports={investmentReports}
+        {id === 'amc' ? <AmcDashboard catalog={catalog} financials={marketFinancials} quarterly={financials} onSelectReit={openAmcReit}/> : id === 'comparison'
+          ? <ReitComparison records={records} financials={marketFinancials} quarterly={financials} reports={investmentReports}
             onDetails={(reit, target) => {
               setSelected(String(reit.reitsNo));
               const index = tabs.findIndex(tab => tab.id === target);
@@ -357,6 +357,7 @@ export default function MarketReits({catalog, financials, publishedBalances, dar
           <OfficialReitFinancials record={record} financials={financials}/>
         </> : <p className="market-basic-hint">리츠를 선택하면 운용사, 인가 현황, 회사 정보를 볼 수 있습니다.</p>)}
         {id === 'financials' && record && <>
+          <OfficialReitFinancials record={record} financials={financials}/>
           <ReitFinancialHistory key={record.reitsNo} record={record}/>
           <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
         </>}

@@ -4,6 +4,7 @@ import {balanceAmount, companySearchKey} from './amcPortfolio.js';
 import {quarterBalance} from './OfficialReitFinancials.jsx';
 import {FilingDate, HistoryMonth} from './ReitFinancialHistory.jsx';
 import ExcelDownload from './ExcelDownload.jsx';
+import {quarterReferenceNote, quarterReferencePeriod} from './monthlyMarket.js';
 import {balanceFields, historyAmount, historyThroughMonth, incomeFields} from './reitHistory.js';
 
 const noticeViews = [['all', '전체 수시공시'], ['board', '이사회'], ['shareholders', '주주총회'], ['reports', '투자보고서']];
@@ -13,21 +14,26 @@ const amountText = value => value === null ? '미확인' : money.format(Number(v
 const exportAmount = value => value === null ? '미확인' : Number(amountText(value).replaceAll(',', ''));
 const eachValue = (records, field) => [...new Set(records.map(record => record[field]).filter(Boolean))];
 
-function ComparisonTable({entries, rows, title, context}) {
+function comparisonSheet(title, entries, rows) {
+  return {
+    title, headers: ['비교 항목', ...entries.map(entry => entry.name)],
+    rows: rows.flatMap(([label, render, {exportValue = render} = {}]) => {
+      const values = entries.map(entry => {
+        const value = exportValue(entry);
+        if (typeof value === 'string' || typeof value === 'number') return value;
+        return null;
+      });
+      return values.some(value => value !== null) ? [[label, ...values]] : [];
+    }),
+  };
+}
+
+function ComparisonTable({entries, rows, title, context, referenceSheet, regionLabel = '비교 결과'}) {
   const headers = ['비교 항목', ...entries.map(entry => entry.name)];
   return <>
-    <ExcelDownload name={title} sheets={() => [{
-      title, headers,
-      rows: rows.flatMap(([label, render, {exportValue = render} = {}]) => {
-        const values = entries.map(entry => {
-          const value = exportValue(entry);
-          if (typeof value === 'string' || typeof value === 'number') return value;
-          return null;
-        });
-        return values.some(value => value !== null) ? [[label, ...values]] : [];
-      }),
-    }, {title: '조회 정보', headers: ['항목', '값'], rows: context}]}/>
-    <div className="table-wrap reit-compare-table" tabIndex={0} role="region" aria-label="비교 결과">
+    {context && <ExcelDownload name={title} sheets={() => [comparisonSheet(title, entries, rows),
+      ...(referenceSheet ? [referenceSheet] : []), {title: '조회 정보', headers: ['항목', '값'], rows: context}]}/>}
+    <div className="table-wrap reit-compare-table" tabIndex={0} role="region" aria-label={regionLabel}>
       <table>
         <thead><tr>{headers.map((header, index) => <th scope="col" key={index}>{header}</th>)}</tr></thead>
         <tbody>{rows.map(([label, cell, {numeric} = {}]) => <tr key={label}>
@@ -40,26 +46,45 @@ function ComparisonTable({entries, rows, title, context}) {
   </>;
 }
 
-function SectorFinancialComparison({entries, financials}) {
-  const balances = entries.map(entry => {
+function sectorBalances(entries, financials) {
+  return entries.map(entry => {
     const complete = entry.reits.map(reit => quarterBalance(reit, financials)).filter(row =>
       row && balanceFields.every(([key]) => balanceAmount(row[key]) !== null));
     const balance = Object.fromEntries(balanceFields.map(([key]) => [key, complete.length
       ? complete.reduce((sum, row) => sum + balanceAmount(row[key]), 0n).toString() : null]));
-    return {...entry, balance, covered: complete.length};
+    const conflicted = entry.reits.filter(reit => financials?.conflicts?.has(String(reit.reitsNo))).length;
+    return {...entry, balance, covered: complete.length, conflicted};
   });
+}
+
+const sectorBalanceRows = [
+  ['집계 리츠 / 전체 리츠', entry => entry.covered + ' / ' + entry.reits.length + '개', {numeric: true}],
+  ...balanceFields.map(([key, name]) => [name + ' (억 원)',
+    entry => amountText(balanceAmount(entry.balance[key])), {numeric: true, exportValue: entry => exportAmount(balanceAmount(entry.balance[key]))}]),
+];
+
+function SectorFinancialComparison({entries, financials, quarterly}) {
+  const balances = sectorBalances(entries, financials);
+  const quarterBalances = sectorBalances(entries, quarterly);
+  const monthlyRows = balances.some(entry => entry.conflicted > 0)
+    ? [...sectorBalanceRows, ['금액 충돌로 제외된 리츠', entry => entry.conflicted, {numeric: true}]]
+    : sectorBalanceRows;
+  const context = [['기본 재무 기준', '월말 공시'], ['공시 마감일', financials.end],
+    ['집계 범위', '자산·부채·자본이 모두 확인된 리츠']];
+  if (quarterly) {
+    context.push(['별도 재무 기준', '분기 참고'], ['분기 기간', quarterReferencePeriod(quarterly)], ['분기 유의사항', quarterReferenceNote]);
+    if (quarterly.source_url) context.push(['분기 출처', quarterly.source_url]);
+  }
   return <>
-    <p>{financials?.mode === 'published-month' ? `${financials.end}까지 공시된 리츠별 최신 재무`
-      : financials ? '비교 분기 ' + financials.start + ' ~ ' + financials.end : '분기 재무 자료 미확인'}
-      {' · 세 총계가 모두 확인된 리츠를 합산했습니다.'}</p>
-    <ComparisonTable entries={balances} title="섹터 재무 비교"
-      context={[...(financials?.mode === 'published-month' ? [['공시 마감일', financials.end]]
-        : [['기준 분기 시작일', financials?.start], ['기준 분기 종료일', financials?.end]]),
-        ['집계 범위', '자산·부채·자본이 모두 확인된 리츠'], ['공식 출처', financials?.source_url]]} rows={[
-      ['집계 리츠 / 전체 리츠', entry => entry.covered + ' / ' + entry.reits.length + '개', {numeric: true}],
-      ...balanceFields.map(([key, name]) => [name + ' (억 원)',
-        entry => amountText(balanceAmount(entry.balance[key])), {numeric: true, exportValue: entry => exportAmount(balanceAmount(entry.balance[key]))}]),
-    ]}/>
+    <p>월말 공시 기준 · {financials.available ? `${financials.end}까지 공시된 리츠별 최신 재무` : '월말 공시 자료 확인 중'}
+      {' · 자산·부채·자본이 모두 확인된 리츠의 소계입니다.'}</p>
+    <ComparisonTable entries={balances} title="섹터 재무 비교" context={context} rows={monthlyRows}
+      referenceSheet={quarterly && comparisonSheet('분기 참고', quarterBalances, sectorBalanceRows)}/>
+    <section className="quarter-reference" aria-labelledby="sector-quarter-reference-title">
+      <h5 id="sector-quarter-reference-title">분기 기준 참고</h5>
+      <p>{quarterReferencePeriod(quarterly)} · {quarterReferenceNote}</p>
+      {quarterly && <ComparisonTable entries={quarterBalances} rows={sectorBalanceRows} regionLabel="분기 참고 비교 결과"/>}
+    </section>
   </>;
 }
 
@@ -178,7 +203,7 @@ function LoanComparison({entries, reports, onDetails}) {
   </>;
 }
 
-export default function ReitComparison({records, financials, reports, onDetails}) {
+export default function ReitComparison({records, financials, quarterly, reports, onDetails}) {
   const [scope, setScope] = useState('reit');
   const [intent, setIntent] = useState('financials');
   const [targets, setTargets] = useState(['', '', '']);
@@ -238,7 +263,7 @@ export default function ReitComparison({records, financials, reports, onDetails}
     {chosen.length < 2 ? <p>비교 대상을 2~3개 선택하세요.</p>
       : intent === 'notices' ? <NoticeComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>
         : intent === 'loans' ? <LoanComparison entries={chosen} reports={reports} onDetails={onDetails}/>
-          : bySector ? <SectorFinancialComparison entries={chosen} financials={financials}/>
+          : bySector ? <SectorFinancialComparison entries={chosen} financials={financials} quarterly={quarterly}/>
             : <ReitFinancialComparison key={chosen.map(entry => entry.id).join(',')} entries={chosen} onDetails={onDetails}/>}
   </section>;
 }

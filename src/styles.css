@@ -359,6 +359,13 @@ td small { display: block; margin-top: var(--space-3xs); color: var(--color-mute
 .market-overview-metrics dd { margin-top: var(--space-2xs); color: var(--color-ink); font: 500 var(--text-2xl)/1.15 var(--font-outlier); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .market-overview-metrics dd small { margin-left: var(--space-2xs); color: var(--color-muted); font: 400 var(--text-xs) var(--font-body); letter-spacing: 0; }
 .market-overview-metrics dd > span { display: block; margin-top: var(--space-2xs); color: var(--color-muted); font: 400 var(--text-xs)/1.5 var(--font-body); letter-spacing: 0; }
+.quarter-reference { min-width: 0; margin: var(--space-sm) 0; padding: var(--space-sm); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+.market-quarter-reference { margin: var(--space-md) var(--space-lg); }
+.quarter-reference :is(h3, h5) { margin: 0; font-size: var(--text-md); }
+.quarter-reference p { margin: var(--space-2xs) 0; color: var(--color-muted); font-size: var(--text-sm); }
+.quarter-reference dl { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: var(--space-xs) 0 0; }
+.quarter-reference dt { color: var(--color-muted); font-size: var(--text-xs); }
+.quarter-reference dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .market-summary { margin: 0 var(--space-lg) var(--space-lg); }
 .market-summary h3 { font-size: var(--text-md); }
 .market-summary ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: var(--space-xs); margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
