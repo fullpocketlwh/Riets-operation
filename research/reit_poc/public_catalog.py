@@ -17,7 +17,7 @@ LISTINGS = (
             "reitsNo",
         ), ""),
         ("reitsNo", "reitsNm", "mberNm", "reitsTyNm", "invtTrgetNm", "confmDe",
-         "cnfmAtNm", "fondDe", "lstDe", "pssrpNm", "cxfc", "telno", "addr", "ratio",
+         "cnfmAtNm", "fondDe", "lstDe", "pssrpNm", "ratio",
          "prjctReitsAt", "bsnsReprtAt", "totAssets"),
     ),
     (
