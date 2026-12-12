@@ -40,7 +40,7 @@
 |---|---|---|---|---|
 | T0-01 | 공공데이터포털 API-A(15139797), API-B(15139942) 활용신청 및 키 발급 | Owner | DONE | 키 환경 설정·변수 존재 확인 (FOLLOWUP 84·90행) |
 | T0-02 | Swagger 명세(오퍼레이션·요청변수·응답필드) 캡처 | Owner+claude | DONE | `docs/research/`에 저장 (`docs/api_spec/` 아님) |
-| T0-03 | 전 오퍼레이션 호출 스크립트, raw JSON 저장 | claude | IN_PROGRESS(claude) (400은 이전 실행 환경 문제로 판단, 진짜 키 확인 남음) | 스크립트는 2개 목록 오퍼레이션만 구현 |
+| T0-03 | 전 오퍼레이션 호출 스크립트, raw JSON 저장 | claude | BLOCKED(제공기관 서버 resultCode 500, 2026-12-12 확정) | 스크립트는 2개 목록 오퍼레이션만 구현. 400·코드 10은 예전 실행 환경 문제로 확정. 실제 키는 인증 통과(HTTP 200)하나 두 목록 모두 `resultCode 500 서비스 오류`·빈 목록. 포털 테스트 화면도 같아 제공기관 문제로 확정, Owner 문의 대기. [기록](docs/research/FOLLOWUP.md) |
 | T0-04 | 응답 프로파일링 리포트(NULL률, 코드값, 단위, 날짜형식) | claude | BLOCKED(T0-03) | |
 | T0-05 | API-A↔B 리츠코드 조인율 측정 | claude | BLOCKED(T0-03) | |
 | T0-06 | reits.molit.go.kr 이용약관·robots·자동수집 허용 확인 | Owner | TODO | Owner가 직접 확인 (2026-12-11) |
