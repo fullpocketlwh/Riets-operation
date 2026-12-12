@@ -1,3 +1,4 @@
+import {FINANCIAL_REFERENCE_NOTE} from './domain.js';
 import React from 'react';
 import {Building2, CircleCheck, Landmark, Wallet} from 'lucide-react';
 import {balanceAmount, catalogAssetType} from './amcPortfolio.js';
@@ -53,6 +54,7 @@ export default function MarketDashboard({listing, amcs, financials, quarterly, a
     <div className="section-heading">
       <div><h2 id="market-overview-title">전체 리츠 시장 대시보드</h2>
         <p>월말 공시 기준 · {financials.end}까지 공시된 재무자료 중 리츠별 최신 자료로 집계</p>
+        <p className="reference-note">{FINANCIAL_REFERENCE_NOTE}</p>
       </div>
     </div>
     {children}

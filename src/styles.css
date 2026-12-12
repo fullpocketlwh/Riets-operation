@@ -251,6 +251,7 @@ td small { display: block; margin-top: var(--space-3xs); color: var(--color-mute
 .schedule-fields { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .schedule-fields label { display: grid; gap: var(--space-2xs); }
 .schedule-note { margin: var(--space-sm) 0; }
+.reference-note { margin: var(--space-xs) 0; color: var(--color-muted); font-size: var(--text-sm); }
 .schedule-empty { padding: var(--space-md) var(--space-lg); }
 .schedule-builder .table-wrap { max-height: 360px; overflow: auto; margin-bottom: var(--space-sm); }
 .schedule-builder td input { width: auto; }

@@ -25,6 +25,7 @@ export function addManagedReit(state, record) {
 export function officialReitUrl(reit) {
   return `https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearchTab?pmn=31&no=${reit.reitsNo}&type=${reit.businessReport ? 'Y' : 'N'}`;
 }
+export const FINANCIAL_REFERENCE_NOTE = '참고용 정보입니다. 최종 확인은 공시 원문에서 하세요.';
 export const categories = ['투자보고서','자금집행','부가세','재산세','교통유발부담금','기타'];
 export const cycles = {'once':'반복 없음','monthly':'매월','quarterly':'3개월마다','semiannual':'6개월마다','yearly':'매년'};
 export const defaultSettings = {email:'', weekly:true, weekday:'1', hour:'09:00', offsets:[7,3,1,0], events:true};

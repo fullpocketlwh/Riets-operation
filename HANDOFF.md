@@ -11,9 +11,8 @@
 
 | PR | 내용 | 다음 행동 |
 |---|---|---|
-| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | T1-12 공시 안건 이벤트 구조(`DisclosureEvent`)와 기존 표본 4건 적용 | 원문 대조 |
-| [#24](https://github.com/fullpocketlwh/Riets-operation/pull/24) | T1-21 재무·마감일 참고 안내 | #28 병합으로 사라진 업무 화면 안내 정리 |
-| [#25](https://github.com/fullpocketlwh/Riets-operation/pull/25) | T1-22 한국은행 ECOS 시장금리 | `main` 충돌 정리 |
+| [#24](https://github.com/fullpocketlwh/Riets-operation/pull/24) | T1-21 재무 화면 참고 안내 (업무 화면 안내는 #28로 제외) | Codex 리뷰 |
+| [#25](https://github.com/fullpocketlwh/Riets-operation/pull/25) | T1-22 한국은행 ECOS 시장금리 | Codex 리뷰, 새 세션에서 개인 키로 1년치 갱신 |
 | [#26](https://github.com/fullpocketlwh/Riets-operation/pull/26) | T1-11 AMC 자산 합계 검증과 공식 운용규모 구분 | Claude 리뷰 반영 |
 | [#27](https://github.com/fullpocketlwh/Riets-operation/pull/27) | T1-13 대출 시설·이력 구조(`LoanFacility`, `LoanEvent`), #21 위에 쌓음 | Codex 리뷰, 리테일 7행 원문 대조 |
 

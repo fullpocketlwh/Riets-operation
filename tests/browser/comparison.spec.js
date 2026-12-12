@@ -27,6 +27,7 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   await page.goto('/');
   await page.getByRole('tab', {name: '비교', exact: true}).click();
   const tab = page.getByRole('tabpanel', {name: '비교'});
+  await expect(tab.getByText('참고용 정보입니다. 최종 확인은 공시 원문에서 하세요.')).toBeVisible();
   const first = tab.getByRole('combobox', {name: '비교 대상 1'});
   const second = tab.getByRole('combobox', {name: '비교 대상 2'});
   const table = tab.getByRole('region', {name: '비교 결과', exact: true}).getByRole('table');

@@ -1,3 +1,4 @@
+import {FINANCIAL_REFERENCE_NOTE} from './domain.js';
 import React, {useRef, useState} from 'react';
 import {ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Search} from 'lucide-react';
 import {balanceAmount, buildAmcPortfolio, companySearchKey} from './amcPortfolio.js';
@@ -134,6 +135,7 @@ export default function AmcDashboard({catalog, financials, quarterly, onSelectRe
       <header className="amc-heading">
         <div>
           <h3>AMC별 운용 현황</h3>
+          <p className="reference-note">{FINANCIAL_REFERENCE_NOTE}</p>
           <p role="status">{financials.available ? `공시 확인 재무 ${checked} / ${reits.records.length}개 · AMC 합계에 포함된 리츠 ${published}개` : '월말 공시 자료 확인 중'}</p>
         </div>
         <div className="amc-quarter"><strong>{period}</strong>
