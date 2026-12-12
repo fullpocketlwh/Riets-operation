@@ -350,6 +350,10 @@ test('시장 전체 목록에서 공시된 리츠 세부정보를 연다', async
   const row = scroll.getByRole('row', {name: /케이비용인아산리테일/});
   await expect(row.getByRole('cell').last()).toContainText('14.25');
   await expect(row.getByRole('link', {name: /보고기간/})).toHaveAttribute('href', report.document.disclosure_url);
+  const goyang = scroll.getByRole('row', {name: /계룡케이비고양제7호/});
+  await expect(goyang.getByRole('cell').last()).toContainText('-3.32');
+  await expect(goyang.getByRole('cell').last()).toContainText('공시일 미확인');
+  await expect(goyang.getByRole('link', {name: /공개 차트/})).toHaveAttribute('href', /no=1193&type=N$/);
   await row.getByRole('button').click();
   await expect(dashboard).toHaveCount(0);
   const details = page.getByRole('tabpanel', {name: '개요'});

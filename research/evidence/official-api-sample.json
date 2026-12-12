@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T03:21:16.413869+00:00",
+  "checked_at": "2026-12-12T14:35:05.349824+00:00",
   "page_no": 1,
   "rows_per_service": 1,
   "services": [
@@ -7,17 +7,17 @@
       "operation": "getReitsCmpnyList",
       "name": "리츠 기본정보",
       "status": "FAILED",
-      "error_code": "API_RESULT_NOT_SUCCESS",
-      "http_status": 200,
-      "result_code": "500"
+      "error_code": "API_HTTP_ERROR",
+      "http_status": 400,
+      "result_code": "10"
     },
     {
       "operation": "getAmcCmpnyList",
       "name": "AMC 기본정보",
       "status": "FAILED",
-      "error_code": "API_RESULT_NOT_SUCCESS",
-      "http_status": 200,
-      "result_code": "500"
+      "error_code": "API_HTTP_ERROR",
+      "http_status": 400,
+      "result_code": "10"
     }
   ]
 }
