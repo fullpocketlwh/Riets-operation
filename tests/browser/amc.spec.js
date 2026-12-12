@@ -99,6 +99,7 @@ test('시장과 AMC가 전월을 기본으로 같은 공시 마감일에 맞춰 
   const quarterText = await reference.innerText();
 
   await page.getByRole('tab', {name: 'AMC 대시보드'}).click();
+  await expect(page.getByText('참고용 정보입니다. 최종 확인은 공시 원문에서 하세요.')).toHaveCount(2);
   const portfolio = page.getByRole('region', {name: 'KB부동산신탁(주)'});
   const retail = portfolio.getByRole('listitem').filter({hasText: '케이비용인아산리테일'});
   const amcReference = portfolio.getByRole('region', {name: '분기 기준 참고'});
