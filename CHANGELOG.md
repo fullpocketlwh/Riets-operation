@@ -1,12 +1,6 @@
 # 변경 이력
 
-주요 변경을 기록한다. 기능별 진행 상태는 [구현 현황](docs/IMPLEMENTATION_STATUS.md)을 본다.
-
-## 검토 중
-
-- 프로젝트 목표, 요구사항, 자료 검증과 구현 현황을 목적별 문서로 정리했다.
-- 월별 재무 조회와 확인 자산 소계 구분. 전월 기본값과 36개월 선택. [PR #22](https://github.com/fullpocketlwh/Riets-operation/pull/22)
-- 공시 안건 이벤트 구조화 표본. [PR #21](https://github.com/fullpocketlwh/Riets-operation/pull/21)
+`main`에 병합된 주요 변경을 기록한다. 기능별 현황은 [구현 현황](docs/IMPLEMENTATION_STATUS.md), 열린 PR은 [HANDOFF](HANDOFF.md#열린-pr)를 본다.
 
 ## 2026-12-12 · main 반영
 
