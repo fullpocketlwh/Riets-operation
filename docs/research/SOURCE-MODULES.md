@@ -18,6 +18,7 @@
 | | `documents.py` | 관찰한 공식 주소의 PDF만 내려받아 SHA-256으로 보관, 영수증 기록 | | `test_poc` |
 | **PDF** (내려받은 보고서 해석, 보조) | `pdf.py` | 텍스트·표 추출, 숫자 해석, 이벤트 후보 추출 (검증된 해석기 아님) | 없음 | `test_poc` |
 | | `structured.py` | 실제 보고서 1건에서 찾은 표 배치 규칙 | | `test_actual_sample` (원문 없으면 건너뜀) |
+| (구조화, 원천 아님) | `disclosure_events.py` | 저장된 `public-snapshot.json`의 안건 행을 8.1 `DisclosureEvent`로 변환. 네트워크 호출 없음 | 없음 | `test_disclosure_events` |
 | | `ocr.py` | 이미지 페이지 로컬 OCR (외부 API 없음) | | 없음 |
 | | `report_samples.py` | 사람이 원문과 대조한 보고서 2건의 결과 파일 읽기 | | 간접(`test_quarterly_financials`) |
 | **OpenDART** (보조) | `dart_assets.py` | 리츠 자산총계가 빠진 경우 OpenDART 재무제표로 보완 | `OPENDART_API_KEY` | `test_dart_assets` |

@@ -31,6 +31,8 @@ def status():
     snapshot=json.loads(snapshot_path.read_text()) if snapshot_path.exists() else None
     rates_path=EVIDENCE/'market-rates.json'
     market_rates=json.loads(rates_path.read_text()) if rates_path.exists() else None
+    events_path=EVIDENCE/'disclosure-events.json'
+    disclosure_events=json.loads(events_path.read_text())['events'] if events_path.exists() else []
     samples=report_samples()
     retail=samples.get('697')
     receipts=[]
@@ -61,7 +63,7 @@ def status():
         'official_api_sample':api_sample,'public_catalog':public_catalog,'quarterly_financials':quarterly_financials,
         'quarterly_job':{**quarterly_job,'running':quarterly_job['running'] or collection_in_progress()},
         'dart_assets':{**dart_assets.snapshot(quarterly_financials),'configured':dart_assets.configured(),**dart_job},
-        'public_snapshot':snapshot,'market_rates':market_rates,'retail_sample':retail,'investment_reports':samples,
+        'public_snapshot':snapshot,'market_rates':market_rates,'disclosure_events':disclosure_events,'retail_sample':retail,'investment_reports':samples,
         'published_balances':published_balances(samples),
         'documents':receipts,'job':dict(job),'deployment':'single_owner_poc'}
 
