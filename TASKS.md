@@ -66,7 +66,7 @@
 | T0-27 | 리츠 기본정보 우선 배치와 인가연도·AMC·자산 규모 조회 | codex | DONE | T0-26 |
 | T0-28 | 리츠 목록 우선 배치와 OpenDART 자산총계 보완 | codex | BLOCKED(OpenDART 실응답 검증) | T0-27 |
 | T0-29 | 전체 시장 대시보드·투자보고서 검색·AMC 목록 스크롤 | codex | DONE | T0-28 |
-| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | IN_PROGRESS(codex) | [PR #6](https://github.com/fullpocketlwh/Riets-operation/pull/6) |
+| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | REVIEW | [PR #6](https://github.com/fullpocketlwh/Riets-operation/pull/6) |
 
 ## Phase 1 — M1 수집·검증 기반 (v0.2, 독립 구현·검증 단위)
 | ID | 태스크 | 담당 | 상태 | 의존 | 완료 확인 방법 |
