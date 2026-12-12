@@ -19,6 +19,9 @@
     "parsing_status": "PARTIAL"
   },
   "shareholders_and_dividends": {
+    "extraction_method": "MANUAL",
+    "verification_status": "RAW",
+    "note": "투자보고서 원문에서 손으로 옮긴 값. 쪽 번호는 각 항목에 있고, 기준일·공시일은 document의 period_end·disclosure_date를 따른다. 원문 재대조 전.",
     "shareholders": [
       {
         "name": "뉴스테이허브제1호위탁관리부동산투자회사",
@@ -43,6 +46,9 @@
     }
   },
   "reported_terms": {
+    "extraction_method": "MANUAL",
+    "verification_status": "RAW",
+    "note": "투자보고서 원문에서 손으로 옮긴 값. 쪽 번호는 각 항목에 있고, 기준일·공시일은 document의 period_end·disclosure_date를 따른다. 원문 재대조 전.",
     "manager": "KB부동산신탁㈜",
     "fee_page": 35,
     "fees": [
@@ -54,7 +60,8 @@
       {
         "name": "성과 매입보수",
         "basis": "취득금액",
-        "rate": null
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
       },
       {
         "name": "기본 운용보수",
@@ -66,17 +73,20 @@
       {
         "name": "성과 운용보수",
         "basis": "총 사업비",
-        "rate": null
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
       },
       {
         "name": "기본 매각보수",
         "basis": "매각금액",
-        "rate": null
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
       },
       {
         "name": "성과 매각보수",
         "basis": "매각차익",
-        "rate": null
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
       }
     ],
     "preferred_dividend_page": 62,
