@@ -18,6 +18,30 @@
     "disclosure_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=102515",
     "parsing_status": "PARTIAL"
   },
+  "shareholders_and_dividends": {
+    "shareholders": [
+      {
+        "name": "뉴스테이허브제1호위탁관리부동산투자회사",
+        "role": "최대주주",
+        "shares": "4632289",
+        "stake": "68.54",
+        "page": 9
+      },
+      {
+        "name": "신한투자증권",
+        "role": "주요주주",
+        "shares": "1013754",
+        "stake": "15.00",
+        "page": 10
+      }
+    ],
+    "dividend": {
+      "term": "제9기",
+      "yield": "0.00",
+      "annualized": "0.00",
+      "page": 13
+    }
+  },
   "structured": {
     "document_sha256": "468624dc7cfa745b8388e43d54e1c69677a8593556e089441f9092aed0297d19",
     "status": "PARTIAL",

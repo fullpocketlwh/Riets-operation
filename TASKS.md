@@ -71,6 +71,7 @@
 | T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | DONE ([PR #20](https://github.com/fullpocketlwh/Riets-operation/pull/20)) | | 문서 링크 확인, 브랜치 목록 |
 | T1-19 | 시장·AMC·섹터 월말 공시 집계와 분기 참고 | codex | REVIEW ([PR #22](https://github.com/fullpocketlwh/Riets-operation/pull/22)) | T0-35 | 전월 기본·36개월 선택, 월말·분기 분리, 전체와 소계 구분 |
 | T1-20 | 프로젝트 목표·기능·데이터 지침을 목적별 문서로 정비 | codex | DONE ([PR #23](https://github.com/fullpocketlwh/Riets-operation/pull/23)) | T1-18 | 문서 구조·링크, 현재 구현과 목표 구분 |
+| T1-23 | 공시 데이터를 리츠 시장정보와 세부정보로 구성 | codex | IN_PROGRESS(codex) | T1-19 | 시장 대시보드·전체 스크롤 표·공시 근거가 있는 리츠 상세 |
 | T1-15 | 외부 폰트 자체 호스팅 검토 (PR #3) | codex | TODO | T0-31 병합 | 네트워크 요청에 외부 폰트 없음 |
 
 보류 (v0.1 원안, 저장소 단계 결정 전까지): T1-02 Docker Compose(postgres), T1-03 메타 테이블 마이그레이션, T1-07 마스터 로더 + SCD2 이력. 서버 DB 도입은 [로드맵 v0.2](docs/08_로드맵.md) 순서 5에서 Owner가 결정한다.
