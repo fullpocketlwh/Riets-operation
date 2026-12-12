@@ -6,10 +6,10 @@ import {quarterBalance} from './OfficialReitFinancials.jsx';
 import {officialReitUrl} from './domain.js';
 
 const columns = {
-  reits: [['reitsNo', '번호'], ['reitsNm', '리츠명'], ['mberNm', '운용사'],
+  reits: [['reitsNo', '번호', 'num'], ['reitsNm', '리츠명'], ['mberNm', '운용사'],
     ['invtTrgetNm', '대표 자산유형'], ['reitsTyNm', '리츠 유형'], ['cnfmAtNm', '인가 구분'],
-    ['confmDe', '인가·등록·신고일'], ['assets', '자산총계 (억 원)'], ['assetsAsOf', '재무 기준일'], ['assetsSource', '자산 출처']],
-  amc: [['mberNo', '번호'], ['mberNm', '회사명'],
+    ['confmDe', '인가·등록·신고일'], ['assets', '자산총계 (억 원)', 'num'], ['assetsAsOf', '재무 기준일'], ['assetsSource', '자산 출처']],
+  amc: [['mberNo', '번호', 'num'], ['mberNm', '회사명'],
     ['cnfmNm', '인가 구분'], ['cnfmDt', '인가일']],
 };
 
@@ -183,12 +183,12 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
       </div>
       <div className="table-wrap">
         <table>
-          <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}</tr></thead>
+          <thead><tr>{fields.map(([key, label, className]) => <th key={key} className={className}>{label}</th>)}</tr></thead>
           <tbody>
             {displayed.map(record => (
               <tr key={record[fields[0][0]]}>
-                {fields.map(([key]) => (
-                  <td key={key}>{key === 'reitsNm' && onSelect
+                {fields.map(([key, , className]) => (
+                  <td key={key} className={className}>{key === 'reitsNm' && onSelect
                     ? <button className="text-button market-reit-name" onClick={() => onSelect(record)}>{record[key]}</button>
                     : key === 'assets' && record.assets !== null ? wonFormat.format(Number(record.assets) / Number(WON_PER_EOK))
                     : key === 'assetsSource' && record.assetsSourceUrl ? <a className="text-button"

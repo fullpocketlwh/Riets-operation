@@ -143,6 +143,7 @@ table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); text-
 th { padding: var(--space-xs) var(--space-md); color: var(--color-muted); font-weight: 500; white-space: nowrap; vertical-align: bottom; }
 thead th { border-bottom: var(--rule-bar) solid var(--color-rule-2); background: var(--color-sheet); }
 td { padding: var(--space-sm) var(--space-md); color: var(--color-ink-2); border-top: var(--rule-hair) solid var(--color-rule); vertical-align: top; font-variant-numeric: tabular-nums; }
+:is(th, td).num { text-align: right; }
 tbody tr:first-child td { border-top: 0; }
 tbody tr:hover td, tbody tr:hover th { background: var(--color-paper-2); }
 tbody th { color: var(--color-ink); font-weight: 500; text-align: left; border-top: var(--rule-hair) solid var(--color-rule); }

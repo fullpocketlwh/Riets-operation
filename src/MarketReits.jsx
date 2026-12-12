@@ -28,18 +28,18 @@ const disclosureViews = [
 const disclosureCategories = {RT02100010: '이사회', RT02100017: '주주총회', RT02100025: '투자보고서 공시'};
 
 const columns = {
-  reports: [['listYear', '보고 연도'], ['endMt', '결산월'], ['psacntNo', '회기'], ['quNo', '분기'],
+  reports: [['listYear', '보고 연도', 'num'], ['endMt', '결산월', 'num'], ['psacntNo', '회기', 'num'], ['quNo', '분기', 'num'],
     ['updtSttusNm', '정정 상태']],
   assets: [['nm', '부동산·사업명'], ['invtTrget', '자산유형'], ['typeNm', '투자유형'],
-    ['adres', '주소'], ['estatePlotAr', '대지면적 (㎡)'], ['estateGfa', '연면적 (㎡)'],
-    ['estateCompetDe', '완공일'], ['ratio', '연환산배당률 (%)'], ['lstAtNm', '상장여부'],
+    ['adres', '주소', 'public-content'], ['estatePlotAr', '대지면적 (㎡)', 'num'], ['estateGfa', '연면적 (㎡)', 'num'],
+    ['estateCompetDe', '완공일'], ['ratio', '연환산배당률 (%)', 'num'], ['lstAtNm', '상장여부'],
     ['lstDe', '상장일'], ['cnfmAtDe', '인가일']],
   disclosures: [['pblntfDe', '공시일'], ['matterCode', '구분'], ['matterNm', '공시 제목'], ['progrsSttusNm', '진행상태'],
-    ['pmUpdtAt', '기재정정'], ['changeCn', '공시 내용 및 사유'], ['notice_url', '원문']],
-  offerings: [['pssrpSeNm', '공모구분'], ['subscrptDe', '청약일정'], ['stockRcritAmount', '주당 모집가액'],
-    ['stockCo', '주식수'], ['rcritAmount', '모집가액'], ['rcritMth', '모집방법'], ['payDe', '납입일'],
+    ['pmUpdtAt', '기재정정'], ['changeCn', '공시 내용 및 사유', 'public-content'], ['notice_url', '원문']],
+  offerings: [['pssrpSeNm', '공모구분'], ['subscrptDe', '청약일정'], ['stockRcritAmount', '주당 모집가액', 'num'],
+    ['stockCo', '주식수', 'num'], ['rcritAmount', '모집가액', 'num'], ['rcritMth', '모집방법'], ['payDe', '납입일'],
     ['mngtCmpnyNm', '대표주관회사'], ['subscrptPlace', '청약장소'], ['hdofcLocplc', '본점소재지'],
-    ['invtEstateNm', '투자부동산'], ['bsnsPlan', '사업계획']],
+    ['invtEstateNm', '투자부동산'], ['bsnsPlan', '사업계획', 'public-content']],
 };
 
 const companyFields = [['mberNm', '운용사'], ['reitsTyNm', '리츠 유형'], ['invtTrgetNm', '대표 자산유형'],
@@ -190,11 +190,11 @@ function DetailResults({record, kind, noticeType, investmentReport, documents}) 
         ? <p className="market-message">{reports ? '리츠정보시스템에서 이 리츠의 투자보고서가 조회되지 않았습니다. (0건)'
           : '선택한 리츠의 공식 조회 결과가 0건입니다.'}</p>
         : <div className="table-wrap"><table aria-label={kind === 'disclosures' ? '리츠 수시공시 목록' : reports ? '리츠 투자보고서 목록' : undefined}>
-          <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}
+          <thead><tr>{fields.map(([key, label, className]) => <th key={key} className={className === 'num' ? className : undefined}>{label}</th>)}
             {reports && <th scope="col">보고서 보기</th>}</tr></thead>
           <tbody>{result.records.map((row, index) => (
-            <tr key={index}>{fields.map(([key]) => (
-              <td key={key} className={['changeCn', 'bsnsPlan', 'adres'].includes(key) ? 'public-content' : undefined}>
+            <tr key={index}>{fields.map(([key, , className]) => (
+              <td key={key} className={className}>
                 {key === 'notice_url' && row[key] ? <a className="text-button" href={row[key]} target="_blank" rel="noreferrer"
                   aria-label={`${row.pblntfDe || ''} ${row.matterNm || '공시'} 원문`}>공시 원문 <ExternalLink size={12}/></a>
                   : key === 'matterCode' ? disclosureCategory(row[key]) : format(row[key])}
