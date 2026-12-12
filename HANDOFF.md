@@ -12,6 +12,7 @@
 | PR | 내용 | 다음 행동 |
 |---|---|---|
 | [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | T1-12 공시 안건 이벤트 구조(`DisclosureEvent`)와 기존 표본 4건 적용 | Codex 리뷰, 원문 대조 |
+| [#27](https://github.com/fullpocketlwh/Riets-operation/pull/27) | T1-13 대출 시설·이력 구조(`LoanFacility`, `LoanEvent`), #21 위에 쌓음 | Codex 리뷰, 리테일 7행 원문 대조 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
