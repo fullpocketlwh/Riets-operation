@@ -15,9 +15,9 @@ const incomeLabels = ['영업수익', '영업이익', '이자비용', '당기순
 function AccountTable({label, accounts, source}) {
   if (!accounts.length) return null;
   return <div className="table-wrap"><table aria-label={label}>
-    <thead><tr><th scope="col">계정</th><th scope="col">금액 (원)</th><th scope="col">출처</th></tr></thead>
+    <thead><tr><th scope="col">계정</th><th scope="col" className="num">금액 (원)</th><th scope="col">출처</th></tr></thead>
     <tbody>{accounts.map(({name, value, page}) => (
-      <tr key={name}><th scope="row">{name}</th><td>{formatAmount(value)}</td>
+      <tr key={name}><th scope="row">{name}</th><td className="num">{formatAmount(value)}</td>
         <td><a className="text-button" href={source(page)} target="_blank" rel="noreferrer">{page}쪽 <ExternalLink size={12}/></a></td></tr>
     ))}</tbody>
   </table></div>;
@@ -110,19 +110,19 @@ export default function ReportFinancialStructure({record, sample, documents}) {
       <div className="report-detail-content">
         <div className="table-wrap" tabIndex={0} role="region" aria-label="차입 조건 표">
           <table className="report-loans" aria-label="차입처별 금융조건">
-            <thead><tr><th scope="col">차입처</th><th scope="col">보고액 (백만원)</th>
-              <th scope="col">공시 금리</th><th scope="col">공시 All-in 금리</th><th scope="col">금리 조건 원문</th>
-              {hasLoanTerms && <th scope="col">대출 기간</th>}
+            <thead><tr><th scope="col">차입처</th><th scope="col" className="num">보고액 (백만원)</th>
+              <th scope="col" className="num">공시 금리</th><th scope="col" className="num">공시 All-in 금리</th><th scope="col">금리 조건 원문</th>
+              {hasLoanTerms && <th scope="col" className="num">대출 기간</th>}
               <th scope="col">차입일</th><th scope="col">{hasLoanTerms ? '만기일·상환 구간' : '만기일'}</th><th scope="col">담보제공자산</th><th scope="col">출처</th></tr></thead>
             <tbody>{loans.map(loan => (
               <tr key={`${loan.page}-${loan.table_index}-${loan.row_index}`}>
                 <th scope="row">{loan.lender}</th>
-                <td>{loan.reported_unit === 'KRW_million' ? formatAmount(loan.reported_balance) : '미확인'}</td>
-                <td>{formatRate(loan.rate_percent)}</td><td>{formatRate(loan.all_in_rate_percent)}</td>
+                <td className="num">{loan.reported_unit === 'KRW_million' ? formatAmount(loan.reported_balance) : '미확인'}</td>
+                <td className="num">{formatRate(loan.rate_percent)}</td><td className="num">{formatRate(loan.all_in_rate_percent)}</td>
                 <td className="report-loan-condition">{loan.rate_condition_raw || '미확인'}
                   {loan.rate_note && <><br/><a href={source(loan.notes_page)} target="_blank" rel="noreferrer">{loan.rate_note}</a></>}
                 </td>
-                {hasLoanTerms && <td>{loan.term_years ? loan.term_years + '년' : '미확인'}</td>}
+                {hasLoanTerms && <td className="num">{loan.term_years ? loan.term_years + '년' : '미확인'}</td>}
                 <td>{loan.borrowed_at || '미확인'}</td>
                 <td>{loan.matures_at || (loan.maturity_window
                   ? <a href={source(loan.notes_page)} target="_blank" rel="noreferrer">{loan.maturity_window}</a>

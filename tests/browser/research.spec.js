@@ -261,7 +261,9 @@ test('리츠 목록에서 인가연도, AMC, 자산 규모를 함께 적용한�
   await scale.selectOption('1,000억 ~ 5,000억 원 미만');
   const table = panel.getByRole('table');
   const row = table.getByRole('row', {name: /케이비용인아산리테일/});
-  await expect(row).toContainText('1,262.26');
+  await expect(table.getByRole('columnheader', {name: '자산총계 (억 원)'})).toHaveCSS('text-align', 'right');
+  await expect(row.getByRole('cell', {name: '1,262.26'})).toHaveCSS('text-align', 'right');
+  await expect(row.getByRole('cell', {name: '2026-09-30'})).toHaveCSS('text-align', 'left');
   await expect(row).toContainText('2026-09-30');
   await expect(table.locator('tbody tr')).toHaveCount(1);
   await row.getByRole('button').click();

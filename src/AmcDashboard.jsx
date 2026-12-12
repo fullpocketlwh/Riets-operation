@@ -77,10 +77,10 @@ function AmcComparison({portfolios, quarter, financials}) {
           <table>
             <thead><tr><th scope="col">비교 항목</th>{chosen.map(amc => <th scope="col" key={amc.mberNo}>{amc.mberNm}</th>)}</tr></thead>
             <tbody>
-              <tr><th scope="row">확인 자산 합계</th>{chosen.map(amc => <td key={amc.mberNo}>{amc.totalAssets === null ? '미확인' : <><strong>{amountLabel(amc.totalAssets)}</strong>억 원</>}</td>)}</tr>
-              <tr><th scope="row">운용 리츠</th>{chosen.map(amc => <td key={amc.mberNo}>{amc.reits.length}개</td>)}</tr>
+              <tr><th scope="row">확인 자산 합계</th>{chosen.map(amc => <td key={amc.mberNo} className="num">{amc.totalAssets === null ? '미확인' : <><strong>{amountLabel(amc.totalAssets)}</strong>억 원</>}</td>)}</tr>
+              <tr><th scope="row">운용 리츠</th>{chosen.map(amc => <td key={amc.mberNo} className="num">{amc.reits.length}개</td>)}</tr>
               <tr><th scope="row">자산 확인 리츠</th>{chosen.map(amc => (
-                <td key={amc.mberNo}>
+                <td key={amc.mberNo} className="num">
                   {amc.reits.length ? <>{amc.covered} / {amc.reits.length}개<meter aria-label={`${amc.mberNm} 자산 확인 범위`} max={amc.reits.length} value={amc.covered}/></> : '운용 리츠 없음'}
                 </td>
               ))}</tr>

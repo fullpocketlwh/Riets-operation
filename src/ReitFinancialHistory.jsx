@@ -123,12 +123,12 @@ export default function ReitFinancialHistory({record}) {
         <div className="table-wrap" tabIndex={0} role="region" aria-label="재무 시계열 표">
           <table aria-label={income ? '기준일별 손익계산서 (원)' : '기준일별 자산·부채·자본 (원)'}>
             <thead><tr><th scope="col">재무 기준일</th><th scope="col">공시일</th>
-              {chartFields.map(([key, label]) => <th key={key} scope="col">{label} (원)</th>)}
+              {chartFields.map(([key, label]) => <th key={key} scope="col" className="num">{label} (원)</th>)}
               {reportFields && <th scope="col">보고서 손익기간·출처</th>}
             </tr></thead>
             <tbody>{[...rows].reverse().map(row => <tr key={row.asof}>
               <th scope="row">{row.asof}</th><td><FilingDate row={row}/></td>
-              {chartFields.map(([key]) => <td key={key}>{amountInWon(row, key)}</td>)}
+              {chartFields.map(([key]) => <td key={key} className="num">{amountInWon(row, key)}</td>)}
               {reportFields && <td>{row.reportIncome ? <>
                 {row.reportIncome.periodStart} ~ {row.asof}<br/>
                 <a href={row.reportIncome.sourceUrl} target="_blank" rel="noreferrer">투자보고서 {row.reportIncome.page}쪽</a>

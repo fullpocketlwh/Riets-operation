@@ -2,6 +2,13 @@
 
 새 항목은 **맨 위**에 추가. 각 세션 종료 시 필수 작성.
 
+## 2026-12-12 — Codex — T0-38
+
+- [PR #6 리뷰](https://github.com/fullpocketlwh/Riets-operation/pull/6#issuecomment-7642312980)의 엑셀 파일명 문제를 재현했다. 엑셀은 브라우저에서 생성되고 `write-excel-file`이 `blob:` 링크의 `a.download` 속성으로 파일명을 제안한다. HTTP 다운로드 헤더는 사용하지 않는다.
+- Chromium 156.0.8078.79와 Chrome for Testing 159.0.8154.6에서 `LC_ALL=C`이면 한글 XLSX 이름을 `download`로 바꾸고, 같은 브라우저에서 `LC_ALL=C.UTF-8`이면 한글 이름을 유지했다. 영문 이름은 두 설정에서 유지됐다. 실제 앱 테스트에서도 Chromium 156의 `LC_ALL=C`에서 리뷰와 같은 오류가 재현됐다. 리뷰 환경의 당시 문자 설정은 확인하지 못했다. 엑셀 생성·파일명 규칙은 유지했다.
+- [PR #3](https://github.com/fullpocketlwh/Riets-operation/pull/3) 후속으로 리츠 목록, AMC·리츠 비교, 재무·차입, 투자대상·공모 등 표의 수치 셀과 해당 열 머리글에 `num` 오른쪽 정렬을 적용했다. 날짜 셀은 기존 정렬을 유지한다.
+- `npm test` 12개 통과, `npm run build` 성공. `LC_ALL=C.UTF-8`에서 Chromium 156으로 Playwright 15개 전부 통과, Chrome for Testing 159로 파일명·수치 정렬 테스트 2개 통과. Python은 서버 코드 변경이 없어 재실행하지 않았다.
+
 ## 2026-12-11 — Claude — T0-31
 
 - Owner 결정(2026-12-11, 채팅):

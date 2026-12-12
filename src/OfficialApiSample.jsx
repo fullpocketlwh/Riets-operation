@@ -3,12 +3,12 @@ import {ExternalLink} from 'lucide-react';
 
 const columns = {
   getReitsCmpnyList: [
-    ['reitsNo', '리츠 번호'], ['reitsNm', '리츠명'], ['amcNm', '운용사'],
-    ['reitsTyNm', '유형'], ['assetsTotalAmount', '자산총계 (억원)'], ['ratio', '배당수익률 (%)'],
+    ['reitsNo', '리츠 번호', 'num'], ['reitsNm', '리츠명'], ['amcNm', '운용사'],
+    ['reitsTyNm', '유형'], ['assetsTotalAmount', '자산총계 (억원)', 'num'], ['ratio', '배당수익률 (%)', 'num'],
   ],
   getAmcCmpnyList: [
-    ['amcNo', 'AMC 번호'], ['amcNm', '회사명'], ['confmCodeNm', '인가 구분'],
-    ['confmDe', '인가일'], ['caplAmount', '자본금 (원)'],
+    ['amcNo', 'AMC 번호', 'num'], ['amcNm', '회사명'], ['confmCodeNm', '인가 구분'],
+    ['confmDe', '인가일'], ['caplAmount', '자본금 (원)', 'num'],
   ],
 };
 
@@ -63,10 +63,10 @@ export default function OfficialApiSample({report}) {
             {success && service.records.length > 0 &&
               <div className="table-wrap">
                 <table>
-                  <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}</tr></thead>
+                  <thead><tr>{fields.map(([key, label, className]) => <th key={key} className={className}>{label}</th>)}</tr></thead>
                   <tbody>{service.records.map(record => (
                     <tr key={record[fields[0][0]]}>
-                      {fields.map(([key]) => <td key={key}>{record[key] ?? '미확인'}</td>)}
+                      {fields.map(([key, , className]) => <td key={key} className={className}>{record[key] ?? '미확인'}</td>)}
                     </tr>
                   ))}</tbody>
                 </table>
