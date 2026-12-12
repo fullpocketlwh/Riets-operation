@@ -6,7 +6,7 @@
 
 ## 구현 현황 (2026-12-12 확인)
 
-"main"은 `main`에 있는 기능이다. "PR #6 리뷰 대상"은 T0-14~T0-29 작업 중 PR #6에 포함된 기능이다.
+"main"은 `main`에 있는 기능이다. T0-14~T0-29 작업은 PR #6으로 2026-12-12에 병합됐다(브라우저 테스트 14/15는 Claude 환경, 15/15는 Codex 환경 결과).
 
 | 기능 | 위치 | 상태 | 근거 |
 |---|---|---|---|
@@ -15,11 +15,11 @@
 | 공개 웹 JSON 조회 (5개 엔드포인트) | `research/reit_poc/public_web.py` | main, 검증 | FOLLOWUP, `latest.json` |
 | 리츠 494개·AMC 91개 전체 목록 | `public_catalog.py`, `src/PublicCatalog.jsx` | main, 검증 | `public-catalog.json` (`complete: true`) |
 | 2026년 3분기 리츠 자산총계 | `quarterly_financials.py`, `src/AmcDashboard.jsx` | main, 494개 중 417개 응답 | `quarterly-financials.json` |
-| AMC 91개 분기 합계 재합산 대사 | `docs/research/AMC-2026-Q3-VALIDATION.md` | PR #6 리뷰 대상 | 내부 검산, 공식값 대조 아님 |
+| AMC 91개 분기 합계 재합산 대사 | `docs/research/AMC-2026-Q3-VALIDATION.md` | main, 내부 검산(공식값 대조 아님) | 내부 검산, 공식값 대조 아님 |
 | 투자보고서·AMC 영업보고서·의사록 다운로드 | `research/browser/download-*.mjs`(Playwright), `documents.py`, `pdf.py` | 샘플 3건, 다운로드 검증·추출 부분 | FOLLOWUP 49~54행 |
 | 재무상태표·손익계산서·대출 파싱 | `structured.py`, `validation.py` | 샘플 1건 (BS 40행, IS 25행, 대출 7행, A-01 통과) | FOLLOWUP 63~67행 |
 | 이사회 안건 구조화 (결의/지급 분리) | `public-snapshot.json` `events` | 샘플 4건 | `status: PARTIAL` |
-| 비교·재무 이력·시장 대시보드·엑셀 내보내기 화면 | `src/` | PR #6 리뷰 대상 | [HANDOFF.md](HANDOFF.md) T0-35 |
+| 비교·재무 이력·시장 대시보드·엑셀 내보내기 화면 | `src/` | main (PR #6) | [HANDOFF.md](HANDOFF.md) T0-35 |
 | 담당 리츠 일정표 | `src/ReitSchedule.jsx`, `schedule.js` | main, 브라우저 저장만 | `tests/schedule.test.js` |
 | OpenDART 실응답 | `research/reit_poc/dart_assets.py` | **막힘** (OpenDART 실응답 미확인, T0-28) | Codex HANDOFF |
 | 서버 DB, 인증·권한, 일배치, 알림, M2 내부 데이터, M3 | - | 미착수 | - |
@@ -29,10 +29,11 @@
 | ID | 태스크 | 담당 | 상태 |
 |---|---|---|---|
 | T0-00 | 현재 PoC와 협업 지침을 GitHub에 공유할 기준 커밋으로 정리 | codex | DONE |
-| T0-30 | Codex 초기 작업 리뷰, 실행 환경 의존 수정, 공동 작업 지침 정리 | claude | REVIEW (PR #2) |
+| T0-30 | Codex 초기 작업 리뷰, 실행 환경 의존 수정, 공동 작업 지침 정리 | claude | DONE (PR #2 병합 2026-12-12) |
 | T0-31 | 웹앱 디자인 재구성 (Hallmark) | claude | REVIEW (PR #3, Codex 브랜치 기반) |
-| T0-32 | PRD 사용 범위·우선순위를 Owner 결정에 맞게 수정 | claude | REVIEW (PR #4) |
-| T0-33 | 개발 목적 재정립(PRODUCT_VISION), 지침·설계 문서·태스크 정비 | claude | REVIEW |
+| T0-32 | PRD 사용 범위·우선순위를 Owner 결정에 맞게 수정 | claude | DONE (PR #4 내용은 PR #5로 병합 2026-12-12) |
+| T0-36 | 병합 후 문서 동기화("병합 전" 표기 정리) | claude | REVIEW |
+| T0-33 | 개발 목적 재정립(PRODUCT_VISION), 지침·설계 문서·태스크 정비 | claude | DONE (PR #5 병합 2026-12-12) |
 
 ## Phase 0 — 검증 (게이트: P0 미확인 해소)
 | ID | 태스크 | 담당 | 상태 | 의존 / 근거 |
@@ -66,7 +67,7 @@
 | T0-27 | 리츠 기본정보 우선 배치와 인가연도·AMC·자산 규모 조회 | codex | DONE | T0-26 |
 | T0-28 | 리츠 목록 우선 배치와 OpenDART 자산총계 보완 | codex | BLOCKED(OpenDART 실응답 검증) | T0-27 |
 | T0-29 | 전체 시장 대시보드·투자보고서 검색·AMC 목록 스크롤 | codex | DONE | T0-28 |
-| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | REVIEW | [PR #6](https://github.com/fullpocketlwh/Riets-operation/pull/6) |
+| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | DONE (PR #6 병합 2026-12-12) | [PR #6](https://github.com/fullpocketlwh/Riets-operation/pull/6) |
 
 ## Phase 1 — M1 수집·검증 기반 (v0.2, 독립 구현·검증 단위)
 | ID | 태스크 | 담당 | 상태 | 의존 | 완료 확인 방법 |
