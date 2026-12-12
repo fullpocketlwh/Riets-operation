@@ -18,6 +18,93 @@
     "disclosure_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=102515",
     "parsing_status": "PARTIAL"
   },
+  "shareholders_and_dividends": {
+    "extraction_method": "MANUAL",
+    "verification_status": "RAW",
+    "note": "투자보고서 원문에서 손으로 옮긴 값. 쪽 번호는 각 항목에 있고, 기준일·공시일은 document의 period_end·disclosure_date를 따른다. 원문 재대조 전.",
+    "shareholders": [
+      {
+        "name": "뉴스테이허브제1호위탁관리부동산투자회사",
+        "role": "최대주주",
+        "shares": "4632289",
+        "stake": "68.54",
+        "page": 9
+      },
+      {
+        "name": "신한투자증권",
+        "role": "주요주주",
+        "shares": "1013754",
+        "stake": "15.00",
+        "page": 10
+      }
+    ],
+    "dividend": {
+      "term": "제9기",
+      "yield": "0.00",
+      "annualized": "0.00",
+      "page": 13
+    }
+  },
+  "reported_terms": {
+    "extraction_method": "MANUAL",
+    "verification_status": "RAW",
+    "note": "투자보고서 원문에서 손으로 옮긴 값. 쪽 번호는 각 항목에 있고, 기준일·공시일은 document의 period_end·disclosure_date를 따른다. 원문 재대조 전.",
+    "manager": "KB부동산신탁㈜",
+    "fee_page": 35,
+    "fees": [
+      {
+        "name": "기본 매입보수",
+        "basis": "취득금액",
+        "rate": "0.53"
+      },
+      {
+        "name": "성과 매입보수",
+        "basis": "취득금액",
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
+      },
+      {
+        "name": "기본 운용보수",
+        "basis": "총 사업비",
+        "rate": "0.04",
+        "quarter_expense": "37500000",
+        "annualized_expense": "150000000"
+      },
+      {
+        "name": "성과 운용보수",
+        "basis": "총 사업비",
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
+      },
+      {
+        "name": "기본 매각보수",
+        "basis": "매각금액",
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
+      },
+      {
+        "name": "성과 매각보수",
+        "basis": "매각차익",
+        "rate": null,
+        "missing_reason": "NOT_DISCLOSED"
+      }
+    ],
+    "preferred_dividend_page": 62,
+    "preferred_dividends": [
+      {
+        "share_class": "제1종 종류주",
+        "minimum_rate": "4.26",
+        "basis": "발행가액",
+        "condition": "의결권 있는 참가적·누적적 우선주"
+      },
+      {
+        "share_class": "제3종 종류주",
+        "minimum_rate": "3.50",
+        "basis": "발행가액",
+        "condition": "의결권 있는 참가적·누적적 우선주. 제1종 배당 후 잔여 이익이 있을 때 적용."
+      }
+    ]
+  },
   "structured": {
     "document_sha256": "468624dc7cfa745b8388e43d54e1c69677a8593556e089441f9092aed0297d19",
     "status": "PARTIAL",

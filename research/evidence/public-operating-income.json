@@ -1,0 +1,14 @@
+{
+  "source": "리츠정보시스템 공개 손익 차트",
+  "unit": "KRW",
+  "records": {
+    "1193": {
+      "asof": "2026-09-30",
+      "profitSum": "-331873364",
+      "periodStart": null,
+      "publishedAt": null,
+      "sourceUrl": "https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearchTab?pmn=31&no=1193&type=N",
+      "checkedAt": "2026-12-12T14:35:04.117078+00:00"
+    }
+  }
+}

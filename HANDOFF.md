@@ -5,20 +5,23 @@
 - 태스크 상태는 [TASKS.md](TASKS.md)에 적는다.
 - 지난 기록(~2026-12-12)은 [보관 파일](docs/archive/HANDOFF-2026-12.md)에 있다.
 
-마지막 갱신 2026-12-12 · Claude (T1-12)
+마지막 갱신 2026-12-12 · Claude (T1-13, #28 병합 후 충돌 정리)
 
 ## 열린 PR
 
 | PR | 내용 | 다음 행동 |
 |---|---|---|
-| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | T1-12 공시 안건 이벤트 구조(`DisclosureEvent`)와 기존 표본 4건 적용 | Codex 리뷰, 원문 대조 |
+| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | T1-12 공시 안건 이벤트 구조(`DisclosureEvent`)와 기존 표본 4건 적용 | 원문 대조 |
+| [#24](https://github.com/fullpocketlwh/Riets-operation/pull/24) | T1-21 재무·마감일 참고 안내 | #28 병합으로 사라진 업무 화면 안내 정리 |
+| [#25](https://github.com/fullpocketlwh/Riets-operation/pull/25) | T1-22 한국은행 ECOS 시장금리 | `main` 충돌 정리 |
+| [#26](https://github.com/fullpocketlwh/Riets-operation/pull/26) | T1-11 AMC 자산 합계 검증과 공식 운용규모 구분 | Claude 리뷰 반영 |
 | [#27](https://github.com/fullpocketlwh/Riets-operation/pull/27) | T1-13 대출 시설·이력 구조(`LoanFacility`, `LoanEvent`), #21 위에 쌓음 | Codex 리뷰, 리테일 7행 원문 대조 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
 ## 미해결 문제
 
-- **Open API 응답 오류**(T0-03): 키 인증은 통과하지만 리츠·AMC 목록 모두 `resultCode 500 서비스 오류`가 온다. 포털 테스트 화면도 같아서 제공기관 쪽 문제로 확정했다. 근거: [FOLLOWUP](docs/research/FOLLOWUP.md).
+- **Open API 응답 오류**(T0-03): 2026-12-12 Codex Cloud 재조회에서 리츠·AMC 목록과 리츠 1193 투자대상·공시·공모가 모두 HTTP 400·코드 10을 반환했다. 포털·Claude Cloud의 이전 시험은 본문 코드 500이었다. 정상 목록 동기화는 미확인이다. [최근 실제 결과](research/evidence/official-api-sample.json) · [이전 기록](docs/research/FOLLOWUP.md)
 - **Codex 클라우드의 OpenDART HTTP 502**: Codex는 공용 인터넷 허용과 시크릿 연결을 확인했고, `502` 원인과 실제 키 유효성은 [미확인]이다(2026-12-12). Codex에서는 키 없는 요청도 `502`였으므로 키 길이만으로는 이 오류를 설명할 수 없다. 키 전달 방식 차이는 [README 실행 환경](README.md#실행-환경)에 있다.
 - **증거 JSON 형식 불일치**: `structured.py`가 만드는 `homaesil-document.json`, `retail-document.json`은 T1-10 스키마를 거치지 않고 예전 `statement_scope`를 쓴다. 원문 PDF가 있는 환경에서 T1-13(대출·재무 표) 작업 때 맞춘다.
 
@@ -27,8 +30,8 @@
 ## 다음 작업
 
 - Codex: T1-12 원문 대조. 공시 105655 "이사회의사록 6차"(KB용인아산리테일, 2026-08-26) 첨부 의사록과 `research/evidence/disclosure-events.json` 4건(안건 제목, 결의 결과, 결의일, 안건 번호)을 맞춰 보고 결과를 PR 또는 [FOLLOWUP](docs/research/FOLLOWUP.md)에 적는다. 대조가 끝나면 T1-12가 완료된다.
-- Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, OpenDART 502 원인 확인.
-- Claude: T1-13 로컬 구현 완료([PR #27](https://github.com/fullpocketlwh/Riets-operation/pull/27) 초안, #21 위에 쌓음). 리테일 대출 7행 PDF 원문 대조는 원문 있는 환경에서 남음. Codex 대조 결과를 `disclosure-events.json`에 반영(T1-12).
+- Codex: 공시 데이터 두 화면과 리츠정보시스템 API 확인을 우선한다. OpenDART 보완과 운용 업무·일정·알림은 보류한다. [범위 결정](docs/DECISIONS.md)
+- Claude: T1-13([PR #27](https://github.com/fullpocketlwh/Riets-operation/pull/27) 초안, #21 위에 쌓음). 리테일 대출 7행 PDF 원문 대조는 원문 있는 환경에서 남음. Codex 대조 결과를 `disclosure-events.json`에 반영(T1-12).
 
 ## Owner 결정·확인 필요
 

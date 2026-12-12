@@ -21,15 +21,18 @@ function confirmedAssets(reits, financials) {
   return {matched, subtotal: matched.length ? amount.format(Number(total) / 100_000_000) : null};
 }
 
-export default function MarketDashboard({listing, amcs, financials, quarterly, assetFilter, onAssetFilter, children}) {
+export default function MarketDashboard({listing, amcs, financials, quarterly, assetFilter, onAssetFilter, onSelectReit, children}) {
   const reits = listing?.records ?? [];
   const sectors = new Map();
   for (const reit of reits) {
     const sector = catalogAssetType(reit);
-    sectors.set(sector, (sectors.get(sector) ?? 0) + 1);
+    if (!sectors.has(sector)) sectors.set(sector, []);
+    sectors.get(sector).push(reit);
   }
-  const distribution = [...sectors].sort(([nameA, countA], [nameB, countB]) =>
-    countB - countA || nameA.localeCompare(nameB, 'ko'));
+  const distribution = [...sectors].sort(([nameA, rowsA], [nameB, rowsB]) =>
+    rowsB.length - rowsA.length || nameA.localeCompare(nameB, 'ko'));
+  const recentApprovals = reits.filter(reit => reit.cnfmAtNm === '인가' && /^\d{4}-\d{2}-\d{2}$/.test(reit.confmDe))
+    .sort((a, b) => b.confmDe.localeCompare(a.confmDe) || a.reitsNm.localeCompare(b.reitsNm, 'ko')).slice(0, 5);
   const {matched, subtotal: totalLabel} = confirmedAssets(reits, financials);
   const reference = confirmedAssets(reits, quarterly);
   const confirmed = matched.length;
@@ -76,14 +79,25 @@ export default function MarketDashboard({listing, amcs, financials, quarterly, a
     </section>
     {distribution.length > 0 && <section className="market-summary" aria-label="대표 자산유형별 리츠">
       <h3>대표 자산유형별 리츠</h3>
-      <ul>{distribution.map(([name, count]) => <li key={name}>
-        <button type="button" aria-pressed={assetFilter === name} onClick={() => onAssetFilter(assetFilter === name ? '' : name)}>
-          <span>{name}</span><strong>{number.format(count)}개</strong>
-          <span className="market-summary-bar" aria-hidden="true">
-            <span style={{width: count / distribution[0][1] * 100 + '%'}}/>
-          </span>
-        </button>
-      </li>)}</ul>
+      <ul>{distribution.map(([name, rows]) => {
+        const month = confirmedAssets(rows, financials);
+        const quarter = confirmedAssets(rows, quarterly);
+        return <li key={name}>
+          <button type="button" aria-pressed={assetFilter === name} onClick={() => onAssetFilter(assetFilter === name ? '' : name)}>
+            <span>{name}</span><strong>{number.format(rows.length)}개</strong>
+            <span className="market-sector-amount">월말 공시 소계 {month.subtotal === null ? '미확인' : `${month.subtotal}억 원 · ${month.matched.length}개`}</span>
+            {quarterly && <span className="market-sector-amount">분기 참고 소계 {quarter.subtotal === null ? '미확인' : `${quarter.subtotal}억 원 · ${quarter.matched.length}개`}</span>}
+          </button>
+        </li>;
+      })}</ul>
     </section>}
+    <section className="market-summary" aria-labelledby="recent-approvals-title">
+      <h3 id="recent-approvals-title">최근 영업인가 리츠</h3>
+      <p className="muted">현재 공식 목록의 인가일 기준 · 최근 5개</p>
+      {recentApprovals.length ? <ol className="market-approvals">{recentApprovals.map(reit => <li key={reit.reitsNo}>
+        <button className="text-button" type="button" onClick={() => onSelectReit(reit)}>{reit.reitsNm}</button>
+        <time dateTime={reit.confmDe}>{reit.confmDe}</time>
+      </li>)}</ol> : <p className="muted">확인된 영업인가 자료가 없습니다.</p>}
+    </section>
   </section>;
 }
