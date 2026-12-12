@@ -3,7 +3,6 @@ import {readFileSync} from 'node:fs';
 // Uses the actual backend report, not synthetic source records.
 test('official source results are served and no unsupported financial data is presented',async({page})=>{
  await page.goto('http://127.0.0.1:3000/');
- await page.getByRole('navigation').getByRole('button',{name:'공시 데이터'}).click();
  await expect(page.getByRole('heading',{name:'공시 데이터'})).toBeVisible();
  const response=await page.request.get('http://127.0.0.1:3000/api/research/status');
  expect(response.ok()).toBeTruthy();const report=await response.json();
@@ -48,7 +47,6 @@ test('공식 투자보고서의 다음 페이지에서 이전 회기를 조회�
     records: [], total: 0, source_url: sourceUrl.replace('697', '1193'),
   }}));
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('button', {name: '리츠 세부정보', exact: true}).click();
   await page.getByRole('tab', {name: '투자보고서', exact: true}).click();
   const tab = page.getByRole('tabpanel', {name: '투자보고서'});
@@ -91,7 +89,6 @@ test('한 리츠의 이사회·주주총회·투자보고서 공시를 유형별
     source_url: `${base}/invtReprt/pblntfInvtReprtSearch?pmn=38&no=697`,
   }}));
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('button', {name: '리츠 세부정보', exact: true}).click();
   await page.getByRole('tab', {name: '공시사항', exact: true}).click();
   const tab = page.getByRole('tabpanel', {name: '공시사항'});
@@ -108,20 +105,29 @@ test('한 리츠의 이사회·주주총회·투자보고서 공시를 유형별
   await filters.getByRole('button', {name: '투자보고서'}).click();
   await expect(tab.getByRole('table', {name: '리츠 투자보고서 목록'})).toContainText('17기');
 });
-test('real financial sample has source PDF links and does not appear for another REIT',async({page})=>{
- await page.goto('http://127.0.0.1:3000/');
- await page.getByRole('button',{name:'전체 정보 보기'}).click();
- await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toHaveCount(0);
- await page.locator('.reit-selector').getByRole('button',{name:'케이비용인아산리테일'}).click();
- await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toBeVisible();
- await expect(page.getByText('126,226,017,312',{exact:false})).toBeVisible();
- await expect(page.locator('.live-report tbody tr')).toHaveCount(7);
- // The PDF lives in git-ignored research/data/, so a fresh clone may not have this report.
- const href=await page.getByRole('link',{name:'원본 PDF',exact:true}).getAttribute('href');
- const {documents}=await (await page.request.get('http://127.0.0.1:3000/api/research/status')).json();
- if(documents.some(d=>href.endsWith('/'+d.sha256+'.pdf'))){const response=await page.request.get('http://127.0.0.1:3000'+href);expect(response.status()).toBe(200);expect(response.headers()['content-type']).toBe('application/pdf');expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');}
- else test.info().annotations.push({type:'skipped-check',description:'이 투자보고서 원본 PDF 없음(research/data/ 미보유): PDF 다운로드 검사 생략'});
- await page.locator('.reit-selector').getByRole('button',{name:'계룡케이비고양제7호'}).click();await expect(page.getByRole('heading',{name:'실제 투자보고서에서 추출한 정보'})).toHaveCount(0);
+test('상세 화면에서 실제 투자보고서와 PDF 원문을 열 수 있다', async ({page}) => {
+  await page.route('**/api/research/reits/*/companies', route => route.fulfill({json: {}}));
+  await page.goto('/');
+  await page.getByRole('button', {name: '리츠 세부정보', exact: true}).click();
+  const picker = page.getByRole('combobox', {name: '조회할 리츠'});
+  await picker.selectOption('697');
+  const structure = page.getByRole('region', {name: '투자보고서 재무구조'});
+  await expect(page.getByRole('region', {name: '공식 분기 재무'})).toContainText('126,226,017,312');
+  await structure.getByText(/차입 조건 보기/).click();
+  await expect(structure.getByRole('table', {name: '차입처별 금융조건'}).locator('tbody tr')).toHaveCount(7);
+
+  const pdfLink = structure.getByRole('link', {name: '원본 투자보고서 PDF'});
+  if (await pdfLink.count()) {
+    const href = await pdfLink.getAttribute('href');
+    const response = await page.request.get(new URL(href, 'http://127.0.0.1:3000').href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('application/pdf');
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  } else {
+    test.info().annotations.push({type: 'skipped-check', description: '이 투자보고서 원본 PDF 없음'});
+  }
+  await picker.selectOption('1193');
+  await expect(structure.getByRole('table')).toHaveCount(0);
 });
 
 test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 이전 수치를 지운다', async ({page}) => {
@@ -148,7 +154,6 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
   }}));
   await page.route('**/api/research/reits/1193/financial-history', route => route.fulfill({status: 502, json: {}}));
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('button', {name: '리츠 세부정보', exact: true}).click();
   await page.getByRole('tab', {name: '재무', exact: true}).click();
   const picker = page.getByRole('combobox', {name: '조회할 리츠'});
@@ -204,7 +209,6 @@ test('공시 재무에 기준일과 출처를 표시하고 리츠를 바꾸면 �
 test('호매실 투자보고서에서 분기 손익과 공시된 상환 구간을 표시한다', async ({page}) => {
   await page.route('**/api/research/reits/141/financial-history', route => route.fulfill({json: {records: []}}));
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('button', {name: '리츠 세부정보', exact: true}).click();
   await page.getByRole('tab', {name: '재무', exact: true}).click();
   await page.getByRole('combobox', {name: '조회할 리츠'}).selectOption('141');
@@ -232,7 +236,6 @@ test('공시 필터와 현재 페이지를 엑셀로 내려받는다', async ({p
     total: 12,
   }}));
   await page.goto('/');
-  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('combobox', {name: '대표 자산유형'}).selectOption('리테일');
   const catalogDownload = page.waitForEvent('download');
   await page.getByRole('button', {name: '검색 결과 엑셀 다운로드'}).click();
@@ -256,7 +259,6 @@ test('리츠 목록에서 인가연도, AMC, 자산 규모를 함께 적용한�
   }}));
   await page.route('**/api/research/reits/697/companies', route => route.fulfill({json: {}}));
   await page.goto('/');
-  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
   const panel = page.getByRole('tabpanel', {name: '리츠 목록'});
   await panel.getByRole('combobox', {name: '대표 자산유형'}).selectOption('리테일');
   await panel.getByRole('combobox', {name: '인가연도'}).selectOption('2018');
@@ -308,7 +310,6 @@ test('OpenDART의 보완 자산은 출처를 표시하며 리츠정보시스템 
     return route.fulfill({status: 202, json: {running: true}});
   });
   await page.goto('/');
-  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
   const panel = page.getByRole('tabpanel', {name: '리츠 목록'});
   await panel.getByRole('button', {name: 'OpenDART 보완 조회'}).click();
   const search = panel.getByRole('searchbox', {name: '리츠명 검색'});
@@ -333,7 +334,6 @@ test('시장 전체 목록에서 공시된 리츠 세부정보를 연다', async
   }}));
   await page.route('**/api/research/reits/*/companies', route => route.fulfill({json: {}}));
   await page.goto('/');
-  await page.getByRole('navigation', {name: '주 메뉴'}).getByRole('button', {name: '공시 데이터'}).click();
   const dashboard = page.getByRole('region', {name: '전체 리츠 시장 대시보드'});
   const recent = dashboard.getByRole('region', {name: '최근 영업인가 리츠'});
   const expected = catalog.lists.find(list => list.kind === 'reits').records

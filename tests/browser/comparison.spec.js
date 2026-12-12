@@ -25,7 +25,6 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   });
 
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('tab', {name: '비교', exact: true}).click();
   const tab = page.getByRole('tabpanel', {name: '비교'});
   const first = tab.getByRole('combobox', {name: '비교 대상 1'});
