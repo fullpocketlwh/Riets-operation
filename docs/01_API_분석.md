@@ -2,6 +2,12 @@
 
 확인일: 2026-12-10 (공공데이터포털 상세 페이지 및 Schema.org 메타데이터 열람)
 
+> **2026-12-11 갱신 (T0-33)**: 아래 [미확인] 중 일부가 해소됐다. 상세는 [FOLLOWUP](research/FOLLOWUP.md).
+> - [확인] Swagger 명세 8개 오퍼레이션(리츠 4: getReitsCmpnyList, getReitsInvtTrgtList, getReitsPblntfList, getReitsPssrpList / AMC 4: getAmcCmpnyList, getAmcJobCnsgnList, getAmcPblntfList, getAmcPssrpList)과 요청변수·응답필드를 캡처했다. 원본: `docs/research/reits_api_docs.swagger.json`, `docs/research/amc_api_docs.swagger.json` (`docs/api_spec/`가 아니라 이 위치에 저장). 필드 매핑은 [06 2·3절](06_데이터항목정의서.md).
+> - [확인] 리츠 목록 응답에 `assetsTotalAmount`(자산총계, 억원), `ratio`(배당수익률, %) 필드가 있다. 산식·기준일은 [미확인].
+> - [확인] 공시 응답에 첨부 URL 필드는 없다.
+> - [미확인] 실제 응답값: 키를 넣은 호출이 HTTP 400, 결과코드 10(INVALID_REQUEST_PARAMETER_ERROR)으로 실패했다. 근거: `research/evidence/official-api-sample.json` (2026-12-09). 포털 화면 시험 호출 성공 보고는 저장된 응답이 없어 [미확인]으로 둔다.
+
 ## 1. 대상 API 기본 정보
 
 | 항목 | API-A: 부동산투자회사(리츠)정보 | API-B: 자산관리회사정보 |

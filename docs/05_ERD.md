@@ -1,4 +1,4 @@
-# 05. 데이터베이스 ERD (v0.1)
+# 05. 데이터베이스 ERD (v0.1 + v0.2 공백 분석)
 
 설계 원칙
 1. **원천 추적**: 모든 사실값은 `source_document` 또는 `api_snapshot`을 참조한다.
@@ -79,3 +79,28 @@ erDiagram
 `source_ref`(snapshot_id 또는 document_id), `as_of_date`(기준일), `collected_at`(수집일), `unit`, `verification_status`, `created_by`, `updated_at`
 
 `I_` 접두 테이블은 `internal` 스키마, 나머지는 `public_data` 스키마.
+
+## v0.2 요구사항 대비 공백 (2026-12-11, T0-33)
+
+[PRODUCT_VISION.md](../PRODUCT_VISION.md)와 [데이터 항목 정의서 v0.2](06_데이터항목정의서.md)를 v0.1 ERD와 비교했다. 아래는 **검토안**이고 스키마 확정은 Owner 승인 대상이다(AGENTS.md 3절). DB 마이그레이션은 하지 않았다.
+
+| 새 요구 | v0.1 ERD | 공백 | 제안 |
+|---|---|---|---|
+| 공시 1건 → 이벤트 N건, 결의/실행 구분 | `DISCLOSURE`, `RESOLUTION` (1행 = 1결의) | 이벤트 단위·단계 없음 | `DISCLOSURE_EVENT(disclosure_id, agenda_no, event_type, stage, resolved_on, executed_on, linked_event_id)`. `RESOLUTION` 흡수 |
+| 대출·리파이낸싱 이력 | `LOAN` 1행 스냅샷 | 시설·이벤트 이력, 대주 마스터 없음 | `LENDER`, `LOAN_FACILITY`, `LOAN_EVENT`, `LOAN_COLLATERAL` |
+| 부동산 거래, 딜 상태 | `ASSET_HOLDING`, `TRANSACTION_CASE` | 기사일·거래일·거래 상태 구분 없음 | `ASSET_TRANSACTION(article_date, deal_date, deal_status, deal_type)` |
+| 유증·감자 | `PUBLIC_OFFERING` | 비공모 자본 변동 없음 | `CAPITAL_CHANGE` |
+| 위탁·기타 계약, 수수료 계약 vs 실제 | 없음 | 전부 | `CONTRACT`, `FEE_TERM`, `FEE_ACTUAL` |
+| AMC 영업보고서 재무 | `FIN_OBSERVATION`은 리츠 기간만 | 주체가 AMC인 재무 없음 | `FIN_OBSERVATION.subject_type`(REIT/AMC) 추가 또는 `AMC_FIN_OBSERVATION` |
+| 공개 임대 정보 | `I_LEASE`(내부)만 | 공개 임대 없음 | `LEASE_PUBLIC` (내부와 분리) |
+| 리스크 이벤트 | 없음 | 전부 | `RISK_EVENT(rule_id, severity, evidence_ref)` |
+| 기관투자자·투자 이력 | `SHAREHOLDING` | 투자자 마스터 없음 | `INVESTOR`, `SHAREHOLDING.investor_id` |
+| 필수 메타(연결/별도, 추출 방법, 결측 사유, 정정 여부) | 공통 메타 7개 | 4개 부족 | 아래 공통 메타 v0.2 |
+| AUM 공식값 vs 자체 산출 | 없음 | 구분 없음 | `AUM_OBSERVATION(amc_id, kind=OFFICIAL/CALC, calc_id, period_start, period_end, included_count, excluded_count)` |
+| 원본 버전·추출 근거 | `SOURCE_DOCUMENT` | 정정본 버전, 페이지·좌표 근거 없음 | `DOCUMENT_VERSION`, `EXTRACTION_EVIDENCE` ([SOURCES-AND-SCHEMA](research/SOURCES-AND-SCHEMA.md) 임시안과 같음) |
+| M3 소스 이용조건 | `DATA_SOURCE.license` | 충분 | 수집 전 값 필수로 운영 |
+| M2 담당자·증빙 | `I_ASSIGNMENT`, `I_DEADLINE.status` | 담당자·증빙 링크 없음 | `I_DEADLINE.owner_id`, `I_EVIDENCE` |
+
+공통 메타 v0.2: `source_ref`, `source_kind`, `source_location`, `as_of_date`, `period_start`, `period_end`, `collected_at`, `unit`, `fs_scope`, `extraction_method`, `parser_version`, `verification_status`, `missing_reason`, `is_correction`, `created_by`, `updated_at`.
+
+현재 구현과의 관계: DB는 아직 없다. PoC는 JSON 파일(`research/evidence/`)과 Pydantic 모델(`research/reit_poc/schema.py`)을 쓰고, 웹앱은 브라우저 `localStorage`를 쓴다. 서버 DB 도입은 [로드맵](08_로드맵.md)의 별도 단계다.
