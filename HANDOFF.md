@@ -11,7 +11,7 @@
 
 | PR | 내용 | 다음 행동 |
 |---|---|---|
-| T1-12 초안 PR | 공시 안건 이벤트 구조화. 조사만 끝났고 코드 변경 없음 | Owner 결정 2개(아래 표) 후 Claude 진행 |
+| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | 공시 안건 이벤트 구조화. 조사만 끝났고 코드 변경 없음 | Owner 결정 2개(아래 표) 후 Claude 진행 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
