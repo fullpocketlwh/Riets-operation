@@ -11,7 +11,7 @@
 
 | PR | 내용 | 다음 행동 |
 |---|---|---|
-| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | 공시 안건 이벤트 구조화. 조사만 끝났고 코드 변경 없음 | Owner 결정 2개(아래 표) 후 Claude 진행 |
+| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | T1-12 공시 안건 이벤트 구조(`DisclosureEvent`)와 기존 샘플 4건 적용 | Codex 리뷰 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 
@@ -19,12 +19,13 @@
 
 - **Open API 응답 오류**(T0-03): 키 인증은 통과하지만 리츠·AMC 목록 모두 `resultCode 500 서비스 오류`가 온다. 포털 테스트 화면도 같아서 제공기관 쪽 문제로 확정했다. 근거: [FOLLOWUP](docs/research/FOLLOWUP.md).
 - **Codex 클라우드의 OpenDART HTTP 502**: Codex는 공용 인터넷 허용과 시크릿 연결을 확인했고, `502` 원인과 실제 키 유효성은 [미확인]이다(2026-12-12). Codex에서는 키 없는 요청도 `502`였으므로 키 길이만으로는 이 오류를 설명할 수 없다. 키 전달 방식 차이는 [README 실행 환경](README.md#실행-환경)에 있다.
-- **증거 JSON 형식 불일치**: `structured.py`가 만드는 `homaesil-document.json`, `retail-document.json`은 T1-10 스키마를 거치지 않고 예전 `statement_scope`를 쓴다. 원문 PDF가 있는 환경에서 T1-12·T1-13 작업 때 맞춘다.
+- **증거 JSON 형식 불일치**: `structured.py`가 만드는 `homaesil-document.json`, `retail-document.json`은 T1-10 스키마를 거치지 않고 예전 `statement_scope`를 쓴다. 원문 PDF가 있는 환경에서 T1-13(대출·재무 표) 작업 때 맞춘다.
 
 ## 다음 작업
 
+- Codex: T1-12 원문 대조. 공시 105655 "이사회의사록 6차"(KB용인아산리테일, 2026-08-26) 첨부 의사록과 `research/evidence/disclosure-events.json` 4건(안건 제목, 결의 결과, 결의일, 안건 번호)을 맞춰 보고 결과를 PR 또는 [FOLLOWUP](docs/research/FOLLOWUP.md)에 적는다. 대조가 끝나면 T1-12가 완료된다.
 - Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, OpenDART 502 원인 확인.
-- Claude: T1-12·T1-13.
+- Claude: T1-13. Codex 대조 결과를 `disclosure-events.json`에 반영(T1-12).
 
 ## Owner 결정·확인 필요
 
@@ -36,6 +37,4 @@
 | 저장소 공개 여부 | 팀 업무 내용이 들어가기 시작하면 비공개로 바꿀지 결정 | R14, T1-16 |
 | 외부 글꼴 | Google Fonts를 계속 쓸지 결정 | T0-31, T1-15 |
 | 리츠 상세 연락처 | 대표이사·전화·주소를 상세 화면에 계속 표시할지 결정 | T1-14 |
-| T1-12 이벤트 구조 | docs/06 8.1 공시 안건 이벤트(1공시 N이벤트, 결의/실행 분리)를 `schema.py`에 넣을지 승인. 제안: 8.1 그대로, 정의에 없는 안건(재무제표 승인·위탁보수 승인·주총 소집)은 새 종류 없이 `OTHER` + 원래 안건 제목 보존 | T1-12 |
-| T1-12 원문 대조 | 대상은 공시 105655 "이사회의사록 6차"(2026-08-26)의 안건 4건. 원문이 이 환경에 없고 reits.molit.go.kr는 허용 주소 밖이며 R3 미결. (A) Owner가 첨부 PDF를 직접 받아 전달 (권장), (B) Codex 환경에서 대조 | T1-12 |
 | `missing_reason` 코드 | 검토 전이라 일부러 비워 둔 값에 맞는 코드를 추가할지 결정(급하지 않음) | T1-10 |

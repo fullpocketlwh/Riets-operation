@@ -1,0 +1,104 @@
+{
+  "source": "research/evidence/public-snapshot.json",
+  "captured_at": "2026-12-09T14:49:49.135679+00:00",
+  "status": "UNVERIFIED",
+  "note": "Agenda titles from the official detail JSON only. Not yet compared with the attached minutes; a resolution is never treated as an executed transaction.",
+  "events": [
+    {
+      "event_id": "105655-0",
+      "disclosure_id": 105655,
+      "agenda_no": null,
+      "agenda_title": "제16기 재무제표 및 영업보고서 승인의 건",
+      "event_type": "OTHER",
+      "stage": "RESOLVED",
+      "published_on": "2026-08-26",
+      "resolved_on": null,
+      "executed_on": null,
+      "linked_event_id": null,
+      "missing": {
+        "resolved_on": "NOT_IN_SOURCE",
+        "executed_on": "NOT_DISCLOSED",
+        "agenda_no": "NOT_IN_SOURCE"
+      },
+      "source_kind": "WEB",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "source_location": "$.data[0].mtr",
+      "collected_at": "2026-12-09T14:49:49.135679+00:00",
+      "extraction_method": "JSON_FIELD",
+      "verification_status": "RAW",
+      "is_correction": null
+    },
+    {
+      "event_id": "105655-1",
+      "disclosure_id": 105655,
+      "agenda_no": null,
+      "agenda_title": "현금배당 결의의 건",
+      "event_type": "DIVIDEND",
+      "stage": "RESOLVED",
+      "published_on": "2026-08-26",
+      "resolved_on": null,
+      "executed_on": null,
+      "linked_event_id": null,
+      "missing": {
+        "resolved_on": "NOT_IN_SOURCE",
+        "executed_on": "NOT_DISCLOSED",
+        "agenda_no": "NOT_IN_SOURCE"
+      },
+      "source_kind": "WEB",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "source_location": "$.data[1].mtr",
+      "collected_at": "2026-12-09T14:49:49.135679+00:00",
+      "extraction_method": "JSON_FIELD",
+      "verification_status": "RAW",
+      "is_correction": null
+    },
+    {
+      "event_id": "105655-2",
+      "disclosure_id": 105655,
+      "agenda_no": null,
+      "agenda_title": "제17기 위탁보수 지급 승인의 건",
+      "event_type": "OTHER",
+      "stage": "RESOLVED",
+      "published_on": "2026-08-26",
+      "resolved_on": null,
+      "executed_on": null,
+      "linked_event_id": null,
+      "missing": {
+        "resolved_on": "NOT_IN_SOURCE",
+        "executed_on": "NOT_DISCLOSED",
+        "agenda_no": "NOT_IN_SOURCE"
+      },
+      "source_kind": "WEB",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "source_location": "$.data[2].mtr",
+      "collected_at": "2026-12-09T14:49:49.135679+00:00",
+      "extraction_method": "JSON_FIELD",
+      "verification_status": "RAW",
+      "is_correction": null
+    },
+    {
+      "event_id": "105655-3",
+      "disclosure_id": 105655,
+      "agenda_no": null,
+      "agenda_title": "정기주주총회 소집 및 부의안건 결정의 건",
+      "event_type": "OTHER",
+      "stage": "RESOLVED",
+      "published_on": "2026-08-26",
+      "resolved_on": null,
+      "executed_on": null,
+      "linked_event_id": null,
+      "missing": {
+        "resolved_on": "NOT_IN_SOURCE",
+        "executed_on": "NOT_DISCLOSED",
+        "agenda_no": "NOT_IN_SOURCE"
+      },
+      "source_kind": "WEB",
+      "source_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36",
+      "source_location": "$.data[3].mtr",
+      "collected_at": "2026-12-09T14:49:49.135679+00:00",
+      "extraction_method": "JSON_FIELD",
+      "verification_status": "RAW",
+      "is_correction": null
+    }
+  ]
+}
