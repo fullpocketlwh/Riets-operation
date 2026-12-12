@@ -4,7 +4,7 @@
 
 ## Claude Code와 Codex 공동 작업
 
-공통 규칙은 [AGENTS.md](AGENTS.md), Claude Code 연결 파일은 [CLAUDE.md](CLAUDE.md)입니다. [TASKS.md](TASKS.md)에서 담당 범위를 확인하고 [HANDOFF.md](HANDOFF.md)에서 최근 검증과 남은 결정을 확인할 수 있습니다. [착수 전 설계 패키지](docs/design-package.md)는 현재 앱의 PoC와 별도로 검토합니다.
+공통 규칙은 [AGENTS.md](AGENTS.md), Claude Code 연결 파일은 [CLAUDE.md](CLAUDE.md)입니다. [TASKS.md](TASKS.md)에서 담당 범위를 확인하고 [HANDOFF.md](HANDOFF.md)에서 열린 PR, 미해결 문제, 남은 결정을 확인할 수 있습니다. [착수 전 설계 패키지](docs/design-package.md)는 현재 앱의 PoC와 별도로 검토합니다.
 
 ## 실행
 
@@ -16,6 +16,34 @@ npm run dev -- --port 3000 --strictPort
 프로덕션 번들: `npm run build`, 번들 확인: `npm run preview -- --port 3000 --strictPort`.
 
 검증: `npm test`, `npx playwright test`. 브라우저 테스트는 Playwright 기본 Chromium을 사용합니다. 처음 한 번 `npx playwright install chromium`으로 설치하세요. 이미 설치된 다른 Chromium을 쓰려면 `CHROMIUM_PATH=/usr/bin/chromium npx playwright test`처럼 경로를 지정합니다.
+
+## 실행 환경
+
+Claude Code와 Codex는 서로 다른 클라우드 환경에서 실행된다. 이미 조사한 환경 문제를 다시 조사하지 않도록, 확인된 차이와 함정을 여기에 적는다. 버전이나 설정을 새로 확인하면 확인일과 함께 이 표를 고친다. 비밀키 값은 적지 않는다.
+
+| 항목 | 기준 | Claude Code 환경 (2026-12-12 확인) | Codex 환경 |
+|---|---|---|---|
+| Node.js | 24 (이 문서, PR #13 CI) | 22.23.5 | [미확인] |
+| Python | 3.12 (PR #13 CI) | 3.13.18 | [미확인] |
+| Chromium | Playwright 기본 또는 `CHROMIUM_PATH` | Chrome for Testing 158, `/opt/pw-browsers/chromium` | Chromium 156, Chrome for Testing 159 (T0-38) |
+| 문자 설정 | `LC_ALL=C.UTF-8` | 기본값 POSIX라 직접 지정 필요 | 기본값 [미확인]. `LC_ALL=C`에서 같은 문제 재현(T0-38) |
+| `.venv-poc` | 아래 "공시 데이터 웹 화면" 절 명령으로 만든다 | 새 세션마다 없음. 직접 만들어야 함 | [미확인] |
+| 허용 주소 | `apis.data.go.kr`, `opendart.fss.or.kr` | 둘 다 허용(개인 환경 `Riets-operation`) | [미확인]. OpenDART HTTP 502 기록 있음 |
+| 키 | `DATA_GO_KR_SERVICE_KEY`, `OPENDART_API_KEY` | 환경 변수로 설정 | [미확인] |
+
+알려진 함정:
+- **두 API 키는 요청 주소(URL)의 값으로 보낸다**(`official_api.py`의 `serviceKey`, `dart_assets.py`의 `crtfc_key`). 코드는 키를 환경 변수에서 읽는다. 그래서 요청 헤더에 값을 붙여 주는 방식(Claude의 Network secrets 등)으로는 동작하지 않고, 환경 변수로 넣어야 한다. 환경 변수는 새 세션부터 반영된다.
+- `DATA_GO_KR_SERVICE_KEY`에는 포털의 **Decoding 키**를 넣는다. `OPENDART_API_KEY`는 **40자**다. 49자 값이 들어가 OpenDART가 `status 100`으로 답한 적이 있다(2026-12-12). 길이만 확인하고 값은 출력하지 않는다.
+- 허용 주소에 없는 사이트는 클라우드 프록시가 막는다(Claude 환경에서는 HTTP 403, `connect_rejected`). 먼저 허용 주소를 확인한다.
+- `apis.data.go.kr`은 연결이 자주 끊긴다(시간 초과). 같은 명령을 다시 실행하면 응답이 온다(2026-12-12).
+- 브라우저 테스트는 `LC_ALL=C.UTF-8`로 실행한다. `LC_ALL=C`이면 엑셀 다운로드의 한글 파일명이 `download`로 바뀌어 테스트가 실패한다(T0-38).
+- `research/data/`(원문 PDF)는 Git에 없다. 새 환경에서는 이 폴더가 필요한 검사 3개가 건너뛰어진다. 정상이다.
+
+Claude Code 환경의 브라우저 테스트 예:
+
+```sh
+LC_ALL=C.UTF-8 CHROMIUM_PATH=/opt/pw-browsers/chromium npx playwright test
+```
 
 ## 현재 구현
 
@@ -62,7 +90,7 @@ PYTHONPATH=research .venv-poc/bin/python -m reit_poc.server --host 127.0.0.1 --p
 
 AMC 대시보드는 한국시간 기준 최근 종료 분기의 자산·부채·자본을 전체 리츠의 공식 재무 차트에서 조회합니다. AMC를 선택하기 전에 공통 집계에 반영합니다. **집계 기준 및 공식 출처**에서 전체 분기 재무를 갱신할 수 있습니다. 터미널에서는 `PYTHONPATH=research .venv-poc/bin/python -m reit_poc.quarterly_financials`로 미조회·실패 항목부터 이어서 확인하며, `--refresh`로 이미 확인한 항목도 다시 조회합니다.
 
-리츠 목록의 **OpenDART 보완 조회**를 사용하려면 서버 환경에 `OPENDART_API_KEY`를 설정합니다. Codex Cloud에서는 HTTP 시크릿에 같은 이름으로 등록하고 `opendart.fss.or.kr`에만 허용합니다. 조회 버튼은 현재 분기에 리츠정보시스템 자산총계가 미확인인 리츠를 대상으로 합니다. 두 공식 목록에서 법인명이 유일하게 일치하고, 같은 분기에 해당하는 원화 별도 재무상태표의 자산총계가 확인되면 출처와 함께 표시합니다.
+리츠 목록의 **OpenDART 보완 조회**를 사용하려면 서버 환경에 `OPENDART_API_KEY`를 설정합니다. Codex Cloud에서는 HTTP 시크릿에 같은 이름으로 등록하고 `opendart.fss.or.kr`에만 허용합니다. 키가 서버 환경 변수로 전달되는지는 [실행 환경](#실행-환경)의 함정을 확인하세요. 조회 버튼은 현재 분기에 리츠정보시스템 자산총계가 미확인인 리츠를 대상으로 합니다. 두 공식 목록에서 법인명이 유일하게 일치하고, 같은 분기에 해당하는 원화 별도 재무상태표의 자산총계가 확인되면 출처와 함께 표시합니다.
 
 기술검증 CLI:
 

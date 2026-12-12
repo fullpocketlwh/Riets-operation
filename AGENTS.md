@@ -4,29 +4,45 @@
 
 ## 1. 먼저 볼 파일
 
-| 파일 | 내용 |
+**항상 읽는다**: 이 파일, [HANDOFF.md](HANDOFF.md)(현재 상태판), [TASKS.md](TASKS.md)에서 맡은 태스크 줄.
+
+**작업 종류에 맞는 것만 읽는다**:
+
+| 작업 | 읽을 문서 |
 |---|---|
-| [PRODUCT_VISION.md](PRODUCT_VISION.md) | 제품 목적, 모듈(M1·M2·M3), 우선순위, 범위. **작업 시작 전에 읽고, 작업이 이 목적과 우선순위에 맞는지 확인한다** |
-| [README.md](README.md) | 설치·실행 방법 |
-| [TASKS.md](TASKS.md) | 할 일 목록, 담당, 상태 |
-| [HANDOFF.md](HANDOFF.md) | 최근 작업 결과, 남은 일, Owner가 결정할 일 |
-| [docs/09_역할분담.md](docs/09_역할분담.md) | 디렉터리별 담당 에이전트와 Owner 진행 순서 |
+| 새 기능, 우선순위·범위 판단 | [PRODUCT_VISION.md](PRODUCT_VISION.md) |
+| 실행·테스트, 환경 오류 | [README.md](README.md) (실행 환경 절) |
+| 수집·파싱 | [데이터 항목 정의서](docs/06_데이터항목정의서.md), [수집 원천 대응표](docs/research/SOURCE-MODULES.md), [후속 검증 기록](docs/research/FOLLOWUP.md) |
+| 산식·검증·AUM | [정합성 검증 기준](docs/07_정합성검증기준.md), [데이터 항목 정의서](docs/06_데이터항목정의서.md) |
+| 담당·리뷰어 확인 | [역할 분담](docs/09_역할분담.md) |
+| 지난 작업의 경위 | [HANDOFF 보관 파일](docs/archive/HANDOFF-2026-12.md), 해당 PR |
 
 코드 위치: 웹앱 `src/`, 웹 테스트 `tests/`, 공시·재무 수집 PoC `research/reit_poc/`, Python 테스트 `research/tests/`, 검증 기록 `docs/research/`. [설계 패키지](docs/design-package.md)의 모듈 구조·DB·기술 스택은 아직 확정되지 않은 제안이다.
 
 ## 2. 작업 흐름
 
-1. **시작**: `git status --short --branch`로 상태를 보고, `main`을 최신으로 받는다. PRODUCT_VISION.md와 HANDOFF.md 맨 위 항목을 읽는다.
+1. **시작**: `git status --short --branch`로 상태를 보고, `main`을 최신으로 받는다. 1절의 "항상 읽는다" 문서와 작업 종류에 맞는 문서를 읽는다.
 2. **브랜치**: `<agent>/<task-id>-<slug>` 형식으로 만든다. `agent`는 `claude` 또는 `codex`다. 예: `claude/T0-11-law-list`.
 3. **담당 표시**: TASKS.md의 상태를 `IN_PROGRESS(<agent>)`로 바꾼다. Owner가 이 태스크의 GitHub 공유를 허락했으면 첫 커밋을 푸시하고 **초안(Draft) PR**을 연다. 허락이 없으면 로컬 브랜치에서만 작업하고, 끝난 뒤 푸시해도 되는지 Owner에게 묻는다. 브랜치의 TASKS.md는 병합 전까지 상대 에이전트에게 보이지 않으므로, 초안 PR이 "작업 중"을 알리는 신호다. 작업 전에 열린 PR 목록을 보고, 상대가 같은 디렉터리를 작업 중이면 Owner에게 순서를 묻는다.
 4. **커밋**: 메시지는 `[T1-03] 변경 요약` 형식으로 쓴다.
-5. **완료**: 아래 6절 검증을 실행하고, HANDOFF.md 맨 위에 템플릿대로 기록한다. TASKS.md 상태를 `REVIEW`로 바꾸고, PR을 리뷰 요청 상태로 전환한다.
-6. **리뷰**: 상대 에이전트가 PR을 리뷰한다. 담당 분리와 교차 리뷰는 [역할 분담](docs/09_역할분담.md)을 따른다.
+5. **완료**: 아래 6절 검증을 실행한다. 기록은 한 곳에만 한다.
+   - PR 설명: 한 일, 바꾼 파일, 테스트 결과(실행하지 못한 검증과 이유 포함), 확인된 사실과 근거.
+   - TASKS.md: 상태를 `REVIEW`로, PR 번호를 함께 적는다.
+   - HANDOFF.md: PR이 끝난 뒤에도 남는 것(미해결 문제, 다음 작업, Owner 결정)만 상태판에 더하거나 고친다. 해결된 줄은 지운다.
+   - PR을 리뷰 요청 상태로 바꾼다.
+6. **리뷰**: 아래 표에 따라 교차 리뷰(상대 에이전트의 리뷰)를 받는다. 리뷰어는 [역할 분담](docs/09_역할분담.md)을 따른다.
+
+   | 교차 리뷰 필수 | 교차 리뷰 생략 가능 |
+   |---|---|
+   | 재무 산식·검증 규칙, 데이터 수집·파싱, DB·스키마·공용 데이터 모델, 보안·비밀키·공개 범위, 아키텍처·의존성·CI | 문구, 디자인(동작 변경 없음), 오탈자, TASKS·HANDOFF 상태 갱신 |
+
+   생략할 때는 PR 설명에 "교차 리뷰 생략: <이유>"를 적고, 작성자가 6절 검증을 마친 뒤 Owner가 병합한다. 하나라도 왼쪽에 걸리면 필수다.
 7. **병합**: `main` 병합은 Owner가 GitHub에서 직접 한다. 병합 충돌(conflict)이 나면 PR을 만든 에이전트가 `main` 최신 상태에 맞춰 해결한다.
+8. **DONE 처리**: PR 병합이 곧 완료다. TASKS.md를 `DONE`으로 바꾸는 일은 다음 작업 PR에서 함께 하고, 상태만 바꾸는 PR은 따로 열지 않는다.
 
 ## 3. 묻지 않고 해도 되는 일 / Owner 승인이 필요한 일
 
-Owner가 태스크를 맡기면 아래 왼쪽 항목은 따로 묻지 않고 진행한다. 태스크를 맡기는 것과 GitHub 공유를 허락하는 것은 별개다. Owner가 "GitHub에 올려줘"처럼 공유를 함께 말했을 때만 그 태스크를 푸시한다. 오른쪽 항목은 HANDOFF.md 또는 PR에 이유·영향·대안을 적고, Owner의 답을 받은 뒤 진행한다.
+Owner가 태스크를 맡기면 아래 왼쪽 항목은 따로 묻지 않고 진행한다. 태스크를 맡기는 것과 GitHub 공유를 허락하는 것은 별개다. Owner가 "GitHub에 올려줘"처럼 공유를 함께 말했을 때만 그 태스크를 푸시한다. 오른쪽 항목은 PR 또는 HANDOFF.md의 Owner 결정 표에 이유·영향·대안을 적고, Owner의 답을 받은 뒤 진행한다.
 
 | 묻지 않고 진행 | Owner 승인 필요 |
 |---|---|
@@ -67,4 +83,4 @@ Owner가 태스크를 맡기면 아래 왼쪽 항목은 따로 묻지 않고 진
 | Python (`research/`) | `PYTHONPATH=research .venv-poc/bin/python -m unittest discover -s research/tests` |
 | 문서 | 링크와 경로가 실제로 있는지 확인 |
 
-실행하지 못한 검증은 HANDOFF.md와 PR에 이유와 함께 적는다.
+실행하지 못한 검증은 PR에 이유와 함께 적는다. 환경 차이(Node·Python·Chromium 버전, 문자 설정, 허용 주소)는 [README 실행 환경](README.md#실행-환경)을 먼저 확인한다.
