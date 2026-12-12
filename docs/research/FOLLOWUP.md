@@ -9,7 +9,7 @@
 ## 실제 확인 결과
 
 - 네트워크 모드가 unrestricted로 변경된 후 실제 HTTPS GET을 재실행했다. 공공데이터포털/리츠정보시스템 7개 주소에서 HTTP 200. Open DART 홈페이지는 HTTP 503. 당시 runtime policy.state는 unknown이었으므로 전체 네트워크 정책 적용 완료를 상태값만으로 단정하지 않고 실제 접속 결과로 판단했다.
-- 새 실행 기록: `research/evidence/20261209T144246Z-62f417d0.json`. 초기 실패 기록은 별도로 보존.
+- 새 실행 기록: `research/evidence/latest.json` (원래 파일명 `20261209T144246Z-62f417d0.json`은 내용이 같아 T0-30에서 지웠고, Git 이력에 남아 있다). 초기 실패 기록은 `20261209T143244Z-6c9b913e.json`으로 보존.
 - 두 공식 API 페이지의 내장 Swagger를 읽어 각 4개, 총 8개 상세기능과 요청/응답 필드를 캡처했다. `reits_api_docs.swagger.json`, `amc_api_docs.swagger.json`, `*.operations.json` 참조.
 - API 실제 성공 응답은 아직 **UNVERIFIED**. 기존 환경·프로세스에 서비스키가 없었고 임의 키를 생성하거나 호출하지 않았다. API 명세 확인과 실제 API 응답 검증을 구분한다.
 - 문서에 표시된 개발계정 트래픽은 1,000, 개발/운영 자동승인, 무료, 업데이트 실시간. 실제 승인된 계정의 호출량·기간 기준·페이지 최대 크기·과거 범위·결측 표현은 인증키 연결 후 확인해야 한다.

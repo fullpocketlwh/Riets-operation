@@ -1,45 +1,74 @@
 # TASKS.md
 
-상태: TODO / IN_PROGRESS(agent) / REVIEW / DONE / BLOCKED(사유)
+상태: TODO / IN_PROGRESS(agent) / REVIEW / DONE / BLOCKED(사유) / HOLD(보류 사유)
 담당 제안은 docs/09 기준. Owner는 저장소 주인(사용자)이며, Owner 태스크는 에이전트가 수행할 수 없음.
+목적과 우선순위는 [PRODUCT_VISION.md](PRODUCT_VISION.md)를 따른다. 상태는 근거가 있는 것만 DONE으로 표시한다(2026-12-11 T0-33 재점검).
 
-아래 일정은 설계 패키지의 제안입니다. 현재 PoC 실측과 완료 범위는 [HANDOFF.md](HANDOFF.md)를 확인하세요.
+## 구현 현황 (2026-12-11 확인)
 
-## 저장소 초기화
+"main"은 `main`에 있는 것, "병합 전"은 Codex 브랜치 `codex/T0-29-market-dashboard-report-search`(T0-14~T0-29, PR 없음)에만 있는 것이다.
+
+| 기능 | 위치 | 상태 | 근거 |
+|---|---|---|---|
+| Open API Swagger 8개 오퍼레이션 명세 | `docs/research/*swagger.json` | 확인 | 공식 문서 캡처 2026-12-09 |
+| Open API 실제 호출 | `research/reit_poc/official_api.py`, `api_sample.py` | **막힘** (HTTP 400, 코드 10) | `research/evidence/official-api-sample.json` |
+| 공개 웹 JSON 조회 (5개 엔드포인트) | `research/reit_poc/public_web.py` | main, 검증 | FOLLOWUP, `latest.json` |
+| 리츠 494개·AMC 91개 전체 목록 | `public_catalog.py`, `src/PublicCatalog.jsx` | main, 검증 | `public-catalog.json` (`complete: true`) |
+| 2026년 3분기 리츠 자산총계 | `quarterly_financials.py`, `src/AmcDashboard.jsx` | main, 494개 중 417개 응답 | `quarterly-financials.json` |
+| AMC 91개 분기 합계 재합산 대사 | Codex 브랜치 `AMC-2026-Q3-VALIDATION.md` | 병합 전 | 내부 검산, 공식값 대조 아님 |
+| 투자보고서·AMC 영업보고서·의사록 다운로드 | `research/browser/download-*.mjs`(Playwright), `documents.py`, `pdf.py` | 샘플 3건, 다운로드 검증·추출 부분 | FOLLOWUP 49~54행 |
+| 재무상태표·손익계산서·대출 파싱 | `structured.py`, `validation.py` | 샘플 1건 (BS 40행, IS 25행, 대출 7행, A-01 통과) | FOLLOWUP 63~67행 |
+| 이사회 안건 구조화 (결의/지급 분리) | `public-snapshot.json` `events` | 샘플 4건 | `status: PARTIAL` |
+| 비교·재무 이력·시장 대시보드·엑셀 내보내기 화면 | Codex 브랜치 `src/` | 병합 전 | Codex HANDOFF (JS 12, Python 29, Playwright 15) |
+| 담당 리츠 일정표 | `src/ReitSchedule.jsx`, `schedule.js` | main, 브라우저 저장만 | `tests/schedule.test.js` |
+| OpenDART 실응답 | Codex 브랜치 `dart_assets.py` | **막힘** (503, T0-28 BLOCKED) | Codex HANDOFF |
+| 서버 DB, 인증·권한, 일배치, 알림, M2 내부 데이터, M3 | - | 미착수 | - |
+
+## 저장소 초기화·지침
 
 | ID | 태스크 | 담당 | 상태 |
 |---|---|---|---|
 | T0-00 | 현재 PoC와 협업 지침을 GitHub에 공유할 기준 커밋으로 정리 | codex | DONE |
-| T0-30 | Codex 초기 작업 리뷰, 실행 환경 의존 수정, 공동 작업 지침 정리 | claude | REVIEW |
+| T0-30 | Codex 초기 작업 리뷰, 실행 환경 의존 수정, 공동 작업 지침 정리 | claude | REVIEW (PR #2) |
+| T0-31 | 웹앱 디자인 재구성 (Hallmark) | claude | REVIEW (PR #3, Codex 브랜치 기반) |
+| T0-32 | PRD 사용 범위·우선순위를 Owner 결정에 맞게 수정 | claude | REVIEW (PR #4) |
+| T0-33 | 개발 목적 재정립(PRODUCT_VISION), 지침·설계 문서·태스크 정비 | claude | REVIEW |
 
 ## Phase 0 — 검증 (게이트: P0 미확인 해소)
-| ID | 태스크 | 담당 | 상태 | 의존 |
+| ID | 태스크 | 담당 | 상태 | 의존 / 근거 |
 |---|---|---|---|---|
-| T0-01 | 공공데이터포털 API-A(15139797), API-B(15139942) 활용신청 및 키 발급 | Owner | TODO | |
-| T0-02 | Swagger 명세(오퍼레이션·요청변수·응답필드) 캡처 → docs/api_spec/ | Owner+claude | TODO | T0-01 |
-| T0-03 | 전 오퍼레이션 전수 호출 스크립트, raw JSON 저장 | claude | TODO | T0-01 |
-| T0-04 | 응답 프로파일링 리포트(NULL률, 코드값, 단위, 날짜형식) | claude | TODO | T0-03 |
-| T0-05 | API-A↔B 리츠코드 조인율 측정 | claude | TODO | T0-03 |
-| T0-06 | reits.molit.go.kr 이용약관·robots·자동수집 허용 확인 (필요 시 리츠심사부 문의) | Owner | TODO | |
-| T0-07 | 투자보고서 확보 경로(A/B/C) 확인, 샘플 60건 수동 다운로드 | Owner+claude | TODO | T0-06 |
-| T0-08 | 투자보고서 파싱 실험 및 정확도 측정 리포트 | claude | TODO | T0-07 |
-| T0-09 | 트래픽 산정(일 호출 필요량) → 운영계정 증설 필요 여부 | codex | TODO | T0-04 |
-| T0-10 | 내부데이터 보관·AI 도구 사용 보안정책 확인 | Owner | TODO | |
-| T0-11 | 공시·보고기한 법령 조문 목록화 (부동산투자회사법·시행령·관련 고시) | claude + 컴플라이언스 검토 | TODO | |
-| T0-12 | 기술 스택 확정 (docs/04 제안 승인) | Owner | TODO | |
-| T0-13 | docs/01·02·06 [미확인] 항목 갱신 | claude | TODO | T0-04,T0-08 |
+| T0-01 | 공공데이터포털 API-A(15139797), API-B(15139942) 활용신청 및 키 발급 | Owner | DONE | 키 환경 설정·변수 존재 확인 (FOLLOWUP 84·90행) |
+| T0-02 | Swagger 명세(오퍼레이션·요청변수·응답필드) 캡처 | Owner+claude | DONE | `docs/research/`에 저장 (`docs/api_spec/` 아님) |
+| T0-03 | 전 오퍼레이션 호출 스크립트, raw JSON 저장 | claude | BLOCKED(HTTP 400·코드 10, 원인 미확인) | 스크립트는 2개 목록 오퍼레이션만 구현 |
+| T0-04 | 응답 프로파일링 리포트(NULL률, 코드값, 단위, 날짜형식) | claude | BLOCKED(T0-03) | |
+| T0-05 | API-A↔B 리츠코드 조인율 측정 | claude | BLOCKED(T0-03) | |
+| T0-06 | reits.molit.go.kr 이용약관·robots·자동수집 허용 확인 | Owner | TODO | Owner가 직접 확인 (2026-12-11) |
+| T0-07 | 투자보고서 확보 경로 확인, 샘플 수동 다운로드 | Owner+claude | BLOCKED(T0-06) | 3건 확보(부분). 목표 60건은 R3 확인 후 |
+| T0-08 | 투자보고서 파싱 실험 및 정확도 측정 리포트 | claude | BLOCKED(T0-07) | 1건 부분 추출 |
+| T0-09 | 트래픽 산정 → 운영계정 증설 필요 여부 | codex | BLOCKED(T0-04) | |
+| T0-10 | 내부데이터 보관·AI 도구 사용 보안정책 확인 | Owner | TODO | M2 실데이터 전 필수 |
+| T0-11 | 공시·보고기한 법령 조문 목록화 | claude + 컴플라이언스 검토 | TODO | |
+| T0-12 | 기술 스택 확정 | Owner | TODO | 부분 결정: 현재 스택 유지(Owner 지시 2026-12-11). 서버 DB·인증은 미정 |
+| T0-13 | docs/01·02·06 [미확인] 항목 갱신 | claude | BLOCKED(T0-04, T0-08) | T0-33에서 확인된 부분만 갱신 |
+| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | TODO | 구현 현황 "병합 전" 항목 |
 
-## Phase 1 — 기반
-| ID | 태스크 | 담당 | 상태 | 의존 |
-|---|---|---|---|---|
-| T1-01 | 저장소 골격, pre-commit(ruff/mypy), CI | codex | TODO | T0-12 |
-| T1-02 | Docker Compose (postgres, api, worker) | codex | TODO | T1-01 |
-| T1-03 | 메타 테이블(data_source, api_snapshot, source_document) 마이그레이션 | codex | TODO | T1-01 |
-| T1-04 | API-A 수집기 (페이징·재시도·속도제한) | claude | TODO | T0-02,T1-03 |
-| T1-05 | API-B 수집기 | claude | TODO | T0-02,T1-03 |
-| T1-06 | 수집·형식·참조 검증기 (C-*, F-*, R-*) | codex | TODO | T1-03 |
-| T1-07 | 마스터 로더 + SCD2 이력 | codex | TODO | T1-06 |
-| T1-08 | 일배치 스케줄 + 실패 알림 | codex | TODO | T1-07 |
+## Phase 1 — M1 수집·검증 기반 (v0.2, 독립 구현·검증 단위)
+| ID | 태스크 | 담당 | 상태 | 의존 | 완료 확인 방법 |
+|---|---|---|---|---|---|
+| T1-01 | CI (기존 `npm test`, `npm run build`, Python 테스트 자동 실행) | codex | TODO | | PR에서 CI 통과 |
+| T1-04 | API-A 수집기 (페이징·재시도·속도제한) | claude | BLOCKED(T0-03) | T0-03 | 실응답 raw 저장, C-01·C-02 |
+| T1-05 | API-B 수집기 | claude | BLOCKED(T0-03) | T0-03 | 같음 |
+| T1-06 | 수집·형식·참조 검증기 (C-*, F-*, R-*) | codex | TODO | | 규칙별 단위 테스트 |
+| T1-08 | 일배치 스케줄 + 실패 알림 | codex | HOLD(저장소 단계 결정 후) | T1-04 | |
+| T1-09 | 수집 원천 모듈 경계 정리: Open API / 웹 JSON / PDF / 공시 첨부 / OpenDART를 기존 `research/reit_poc` 모듈에 매핑, 공통 인터페이스 문서화 | claude | TODO | | 모듈별 테스트 통과, 재개발 없음 |
+| T1-10 | 필수 메타 v0.2 (`fs_scope`, `extraction_method`, `missing_reason`, `is_correction`)를 `schema.py`에 추가 | claude | TODO (Owner 승인 필요: 공용 데이터 모델) | T1-09 | 기존 증거 JSON 재생성 테스트 |
+| T1-11 | AUM 검증 AUM-01~07 구현, 공식값·자체 산출 구분 표시 | codex | TODO | T0-35 | 규칙별 테스트 + 3분기 결과 보고 |
+| T1-12 | 공시 이벤트 구조화 (1공시 N이벤트, 결의/실행) - 기존 샘플에 적용 | claude | TODO | T1-10 | 의사록 4건 원문 대조 |
+| T1-13 | 대출 시설·이력 구조 - 기존 샘플에 적용 | claude | TODO | T1-10 | 대출 7행 원문 대조 |
+| T1-14 | `public-catalog.json`에서 기능에 쓰지 않는 연락처 필드 제거 | claude | TODO | | 화면·테스트 영향 없음 확인 |
+| T1-15 | 외부 폰트 자체 호스팅 검토 (PR #3) | codex | TODO | T0-31 병합 | 네트워크 요청에 외부 폰트 없음 |
+
+보류 (v0.1 원안, 저장소 단계 결정 전까지): T1-02 Docker Compose(postgres), T1-03 메타 테이블 마이그레이션, T1-07 마스터 로더 + SCD2 이력. 서버 DB 도입은 [로드맵 v0.2](docs/08_로드맵.md) 순서 5에서 Owner가 결정한다.
 
 ## Phase 2 이후
-docs/08_로드맵.md 참조. Phase 1 완료 시 세부 태스크로 분해한다.
+[로드맵 v0.2](docs/08_로드맵.md) 참조. M2(운용)는 T0-10 확인 뒤, M3(시장정보)는 소스별 이용조건 확인 뒤 세부 태스크로 나눈다.
