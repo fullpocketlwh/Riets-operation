@@ -13,6 +13,23 @@ const balanceLabels = ['유동자산', '비유동자산', '현금및현금성자
   '단기차입금', '유동성장기차입금', '자본금', '자본잉여금', '이익잉여금(결손금)'];
 const incomeLabels = ['영업수익', '영업이익', '이자비용', '당기순이익(손실)'];
 
+export function reportQuarterIncome(sample, reitNumber) {
+  const doc = sample?.document;
+  if (!doc || String(doc.source_listing_company_number) !== String(reitNumber)) return null;
+  const statement = sample.structured?.financial_statements?.find(item => item.type === 'income_statement' && item.unit === 'KRW' &&
+    item.date_context?.[0]?.replaceAll('.', '-') === doc.period_start &&
+    item.date_context?.[1]?.replaceAll('.', '-') === doc.period_end &&
+    item.raw_headers?.[2]?.[1] === '최근3개월');
+  if (!statement) return null;
+  const income = incomeLabels.flatMap(name => {
+    const account = statement.accounts.find(item => cleanAccount(item.original_account) === name);
+    const value = account?.cells.find(cell => cell.column_index === 1)?.value;
+    return value === undefined ? [] : [{name, value, page: statement.page}];
+  });
+  return {income, start: statement.recent_three_month_starts?.[0] ?? doc.period_start, end: doc.period_end,
+    publishedAt: doc.disclosure_date, url: doc.disclosure_url || doc.source_page};
+}
+
 function AccountTable({label, accounts, source}) {
   if (!accounts.length) return null;
   return <div className="table-wrap"><table aria-label={label}>
@@ -40,23 +57,14 @@ export default function ReportFinancialStructure({record, sample, documents}) {
   const pdf = `/api/research/documents/${doc.sha256}.pdf`;
   const pdfAvailable = documents?.some(document => document.sha256 === doc.sha256);
   const source = page => pdfAvailable ? `${pdf}#page=${page}` : reportLink;
-  const {financial_facts, financial_statements, loans} = sample.structured;
+  const {financial_facts, loans} = sample.structured;
   const currentFacts = financial_facts.filter(fact => fact.asof === doc.period_end && fact.unit === 'KRW');
   const balance = balanceLabels.flatMap(name => {
     const fact = currentFacts.find(item => cleanAccount(item.original_account) === name);
     return fact ? [{name, value: fact.value, page: fact.page}] : [];
   });
-  const statement = financial_statements.find(item => item.type === 'income_statement' && item.unit === 'KRW' &&
-    item.date_context?.[0]?.replaceAll('.', '-') === doc.period_start &&
-    item.date_context?.[1]?.replaceAll('.', '-') === doc.period_end &&
-    item.raw_headers?.[2]?.[1] === '최근3개월');
-  const incomeStart = statement?.recent_three_month_starts?.[0] ?? doc.period_start;
+  const {income, start: incomeStart} = reportQuarterIncome(sample, record.reitsNo) ?? {income: []};
   const hasLoanTerms = loans.some(loan => loan.term_years);
-  const income = incomeLabels.flatMap(name => {
-    const account = statement?.accounts.find(item => cleanAccount(item.original_account) === name);
-    const value = account?.cells.find(cell => cell.column_index === 1)?.value;
-    return value === undefined ? [] : [{name, value, page: statement.page}];
-  });
 
   function exportReport() {
     return [

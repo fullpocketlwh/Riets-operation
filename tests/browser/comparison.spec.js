@@ -25,7 +25,6 @@ test('공식 목록으로 리츠와 섹터를 고르고 비교 목적을 바꿀 
   });
 
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   await page.getByRole('tab', {name: '비교', exact: true}).click();
   const tab = page.getByRole('tabpanel', {name: '비교'});
   await expect(tab.getByText('참고용 정보입니다. 최종 확인은 공시 원문에서 하세요.')).toBeVisible();

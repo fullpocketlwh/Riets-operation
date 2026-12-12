@@ -18,6 +18,47 @@
     "disclosure_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=106343",
     "parsing_status": "PARTIAL"
   },
+  "shareholders_and_dividends": {
+    "extraction_method": "MANUAL",
+    "verification_status": "RAW",
+    "note": "투자보고서 원문에서 손으로 옮긴 값. 쪽 번호는 각 항목에 있고, 기준일·공시일은 document의 period_end·disclosure_date를 따른다. 원문 재대조 전.",
+    "shareholders": [
+      {
+        "name": "주식회사 국민은행 (이화전문투자형사모부동산투자신탁22호의 신탁업자 지위)",
+        "role": "최대주주",
+        "shares": "350000",
+        "stake": "32.56",
+        "page": 17
+      },
+      {
+        "name": "유안타증권㈜ (특정금전신탁)",
+        "role": "주요주주",
+        "shares": "246250",
+        "stake": "22.93",
+        "page": 18
+      },
+      {
+        "name": "SK증권㈜ (특정금전신탁)",
+        "role": "주요주주",
+        "shares": "212500",
+        "stake": "19.77",
+        "page": 18
+      },
+      {
+        "name": "농협은행 주식회사 (옵티멈리테일전문투자형사모부동산투자신탁6호의 신탁업자 지위)",
+        "role": "주요주주",
+        "shares": "122500",
+        "stake": "11.40",
+        "page": 18
+      }
+    ],
+    "dividend": {
+      "term": "제16기",
+      "yield": "0.91",
+      "annualized": "1.84",
+      "page": 20
+    }
+  },
   "structured": {
     "document_sha256": "45db713065c264e41a4af3d5c0e0e0f92a7bb97c1a952d6ccebed7824b027c80",
     "status": "PARTIAL",

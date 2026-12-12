@@ -12,7 +12,6 @@ test('AMC 비교에서 세 곳을 선택하고 중복 없이 월말 공시 자�
   }}));
 
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   const overview = page.getByRole('region', {name: '전체 리츠 시장 대시보드'});
   const market = page.getByRole('region', {name: '리츠 시장 조회'});
   await expect(overview).toContainText('1 / 494');
@@ -78,7 +77,6 @@ test('시장과 AMC가 전월을 기본으로 같은 공시 마감일에 맞춰 
   }}));
 
   await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', {name: '공시 데이터'}).click();
   const market = page.getByRole('region', {name: '전체 리츠 시장 대시보드'});
   const month = market.getByRole('combobox', {name: '조회 기준월'});
   await expect(month).toHaveValue('2026-11');

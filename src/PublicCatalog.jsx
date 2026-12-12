@@ -3,7 +3,9 @@ import {ExternalLink} from 'lucide-react';
 import ExcelDownload, {excelNumber} from './ExcelDownload.jsx';
 import {balanceAmount, catalogAssetType, companySearchKey} from './amcPortfolio.js';
 import {quarterBalance} from './OfficialReitFinancials.jsx';
+import {reportQuarterIncome} from './ReportFinancialStructure.jsx';
 import {officialReitUrl} from './domain.js';
+import publicOperatingIncome from '../research/evidence/public-operating-income.json';
 
 const columns = {
   reits: [['reitsNo', '번호', 'num'], ['reitsNm', '리츠명'], ['mberNm', '운용사'],
@@ -14,6 +16,8 @@ const columns = {
 };
 
 const PAGE_SIZE = 20;
+const marketColumns = [['reitsNm', '리츠명'], ['mberNm', '자산관리회사'], ['invtTrgetNm', '자산유형'],
+  ['assets', '자산총계 (억 원)', 'num'], ['profit', '영업이익 (억 원)', 'num']];
 const WON_PER_EOK = 100_000_000n;
 const wonFormat = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2});
 const emptyFilters = {query: '', invtTrgetNm: '', approval: '', mberNm: '', assets: '', sort: ''};
@@ -30,7 +34,21 @@ function assetRange(amount) {
   return assetRanges.find(([, upper]) => upper === null || amount < upper * WON_PER_EOK)[0];
 }
 
-function catalogReit(record, financials, dartRecord) {
+function catalogIncome(record, financials, report) {
+  if (!financials) return null;
+  const income = reportQuarterIncome(report, record.reitsNo);
+  if (income && financials.start <= income.end && income.end <= financials.end) {
+    const profit = balanceAmount(income.income.find(item => item.name === '영업이익')?.value);
+    if (profit !== null) return {...income, profit, source: '투자보고서'};
+  }
+  const chart = publicOperatingIncome.records[record.reitsNo];
+  if (!chart || chart.asof < financials.start || chart.asof > financials.end) return null;
+  const profit = balanceAmount(chart.profitSum);
+  return profit === null ? null : {profit, start: chart.periodStart, end: chart.asof,
+    publishedAt: chart.publishedAt, url: chart.sourceUrl, checkedAt: chart.checkedAt, source: '공개 재무 차트'};
+}
+
+function catalogReit(record, financials, dartRecord, report) {
   const balance = quarterBalance(record, financials);
   const amount = balanceAmount(balance?.assetsSum);
   const hasOfficialAssets = amount !== null && amount >= 0n;
@@ -41,9 +59,10 @@ function catalogReit(record, financials, dartRecord) {
   const assetsSourceUrl = hasOfficialAssets ? officialReitUrl({reitsNo: record.reitsNo, businessReport: record.bsnsReprtAt === 'Y'})
     : useDart ? dartRecord.sourceUrl : null;
   const year = /^\d{4}(?=-\d{2}-\d{2}$)/.exec(record.confmDe ?? '')?.[0];
+  const income = catalogIncome(record, financials, report);
   return {...record, invtTrgetNm: catalogAssetType(record), mberNm: record.mberNm?.trim() || '미확인',
     approval: record.cnfmAtNm === '인가' ? year || '인가연도 미확인' : record.cnfmAtNm || '인가 구분 미확인',
-    assets, assetsAsOf, assetsSource, assetsSourceUrl, assetRange: assetRange(assets)};
+    assets, assetsAsOf, assetsSource, assetsSourceUrl, assetRange: assetRange(assets), profit: income?.profit ?? null, income};
 }
 
 function compareAssets(left, right, direction) {
@@ -81,14 +100,14 @@ function DartAssetStatus({data, count, onSync}) {
   </div>;
 }
 
-export function CatalogListing({listing, financials, dartAssets, onDartSync, onSelect, assetFilter, onAssetFilter}) {
+export function CatalogListing({listing, financials, dartAssets, onDartSync, onSelect, assetFilter, onAssetFilter, market, reports}) {
   const [localFilters, setFilters] = useState(emptyFilters);
   const filters = {...localFilters, invtTrgetNm: assetFilter ?? localFilters.invtTrgetNm};
   const [page, setPage] = useState(1);
   const isReit = listing.kind === 'reits';
-  const fields = columns[listing.kind];
+  const fields = market ? marketColumns : columns[listing.kind];
   const dartRecords = dartAssets?.start === financials?.start && dartAssets?.end === financials?.end ? dartAssets?.records : undefined;
-  const reits = isReit ? listing.records.map(record => catalogReit(record, financials, dartRecords?.[record.reitsNo])) : [];
+  const reits = isReit ? listing.records.map(record => catalogReit(record, financials, dartRecords?.[record.reitsNo], reports?.[record.reitsNo])) : [];
   useEffect(() => setPage(1), [assetFilter]);
   const assetTypes = [...new Set(reits.map(row => row.invtTrgetNm))].sort((a, b) => a.localeCompare(b, 'ko'));
   const years = [...new Set(reits.map(row => row.approval))].sort((a, b) =>
@@ -114,7 +133,7 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
 
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages);
-  const displayed = rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const displayed = market ? rows : rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
     <article aria-label={listing.title}>
@@ -152,6 +171,7 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
             {financials ? <>분기 기준 · {financials.start} ~ {financials.end} 재무상태표의 자산총계입니다.{' '}
               {assetCoverage.toLocaleString('ko-KR')}개 리츠의 자산이 확인됐습니다.</>
               : '운용자산 규모는 최근 종료 분기의 자산총계 기준입니다. 분기 재무 자료가 아직 없습니다.'}
+            {market && ' 영업이익은 해당 분기의 투자보고서 최근 3개월 자료 또는 리츠정보시스템 공개 재무 차트를 출처와 함께 표시합니다.'}
           </p>
           {dartAssets && <DartAssetStatus data={dartAssets} count={dartCoverage} onSync={onDartSync}/>}
         </div>
@@ -165,9 +185,11 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
         <ExcelDownload name={isReit ? '리츠-목록' : 'AMC-목록'} disabled={!rows.length}
           label={isReit ? '검색 결과 엑셀 다운로드' : '엑셀 다운로드'} sheets={() => [{
             title: isReit ? '리츠 목록' : 'AMC 목록',
-            headers: [...fields.map(([key, label]) => key === 'assets' ? '자산총계 (원)' : label), ...(isReit ? ['자산 원문'] : [])],
-            rows: rows.map(row => [...fields.map(([key]) => key === 'assets' ? excelNumber(row.assets) : row[key]),
-              ...(isReit ? [row.assetsSourceUrl] : [])]),
+            headers: [...fields.map(([key, label]) => ['assets', 'profit'].includes(key) ? label.replace('억 원', '원') : label),
+              ...(isReit ? ['자산 원문'] : []), ...(market ? ['자산 기준일', '손익 출처', '손익 시작일', '손익 기준일', '손익 공시일', '손익 확인 시각', '손익 원문'] : [])],
+            rows: rows.map(row => [...fields.map(([key]) => ['assets', 'profit'].includes(key) ? excelNumber(row[key]) : row[key]),
+              ...(isReit ? [row.assetsSourceUrl] : []), ...(market ? [row.assetsAsOf, row.income?.source, row.income?.start,
+                row.income?.end, row.income?.publishedAt, row.income?.checkedAt, row.income?.url] : [])]),
           }, {
             title: '조회 정보', headers: ['항목', '값'],
             rows: [['목록 범위', listing.complete ? '공식 전체 목록' : '공식 첫 페이지'],
@@ -181,16 +203,27 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
               ] : []), ['엑셀 행 수', rows.length], ['공식 출처', listing.source_url]],
           }]}/>
       </div>
-      <div className="table-wrap">
+      <div className={market ? 'table-wrap market-list-scroll' : 'table-wrap'}
+        role={market ? 'region' : undefined} aria-label={market ? '전체 리츠 목록 스크롤' : undefined} tabIndex={market ? 0 : undefined}>
         <table>
           <thead><tr>{fields.map(([key, label, className]) => <th key={key} className={className}>{label}</th>)}</tr></thead>
           <tbody>
             {displayed.map(record => (
-              <tr key={record[fields[0][0]]}>
+              <tr key={isReit ? record.reitsNo : record.mberNo}>
                 {fields.map(([key, , className]) => (
                   <td key={key} className={className}>{key === 'reitsNm' && onSelect
                     ? <button className="text-button market-reit-name" onClick={() => onSelect(record)}>{record[key]}</button>
-                    : key === 'assets' && record.assets !== null ? wonFormat.format(Number(record.assets) / Number(WON_PER_EOK))
+                    : key === 'assets' && record.assets !== null ? <>
+                      {wonFormat.format(Number(record.assets) / Number(WON_PER_EOK))}
+                      {market && <small>{record.assetsAsOf}{' · '}<a href={record.assetsSourceUrl} target="_blank" rel="noreferrer">{record.assetsSource}</a></small>}
+                    </>
+                    : key === 'profit' && record.profit !== null ? <>
+                      {wonFormat.format(Number(record.profit) / Number(WON_PER_EOK))}
+                      <small><a href={record.income.url} target="_blank" rel="noreferrer">
+                        {record.income.source === '투자보고서' ? `보고기간 ${record.income.start}~${record.income.end}`
+                          : `공개 차트 · ${record.income.end}`}
+                      </a>{record.income.source !== '투자보고서' && !record.income.publishedAt && ' · 공시일 미확인'}</small>
+                    </>
                     : key === 'assetsSource' && record.assetsSourceUrl ? <a className="text-button"
                       href={record.assetsSourceUrl} target="_blank" rel="noreferrer">{record.assetsSource} <ExternalLink size={12}/></a>
                     : record[key] ?? '미확인'}</td>
@@ -201,7 +234,7 @@ export function CatalogListing({listing, financials, dartAssets, onDartSync, onS
           </tbody>
         </table>
       </div>
-      {pages > 1 && <nav className="catalog-pagination" aria-label="리츠 목록 페이지">
+      {!market && pages > 1 && <nav className="catalog-pagination" aria-label="리츠 목록 페이지">
         <button type="button" className="secondary" disabled={currentPage === 1}
           onClick={() => setPage(currentPage - 1)}>이전</button>
         <label>페이지
