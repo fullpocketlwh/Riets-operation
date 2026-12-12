@@ -14,6 +14,8 @@
     "official_api_reits_number": null,
     "period_start": "2026-07-01",
     "period_end": "2026-09-30",
+    "disclosure_date": "2026-10-29",
+    "disclosure_url": "https://reits.molit.go.kr/pub/reits/pblntf/cmpny/pblntfCmpnySearch?pmn=36&no=106343",
     "parsing_status": "PARTIAL"
   },
   "structured": {
