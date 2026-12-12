@@ -5,8 +5,16 @@ import requests
 from reit_poc.public_web import PublicWeb
 from reit_poc.official_api import APIError, OfficialAPI
 from reit_poc.api_sample import sample_records
+from reit_poc.market_detail import _fetch_detail
 from reit_poc.transport import FetchError,Client
 class ClientTests(unittest.TestCase):
+ def test_empty_investment_report_response_with_zero_page_metadata(self):
+  with patch('reit_poc.market_detail._client') as client:
+   client.query.return_value={'data':{'total':0.0,'list':None,'pageNum':0.0,'pageSize':0.0}}
+   result=_fetch_detail(1193,'reports',False,-1,1)
+  self.assertEqual(result['records'],[])
+  self.assertEqual(result['total'],0)
+  self.assertTrue(result['source_url'].endswith('no=1193'))
  def test_observed_public_envelope_and_bounded_page(self):
   c=Mock();c.post_json.return_value={'body':b'{"code":"SCC","data":{"list":[]}}'}
   web=PublicWeb(c);web.list_page('investment_reports',{'pageNum':1,'pageSize':10})

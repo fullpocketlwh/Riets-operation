@@ -1,25 +1,41 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {CatalogListing} from './PublicCatalog.jsx';
+import MarketDashboard from './MarketDashboard.jsx';
 import AmcDashboard from './AmcDashboard.jsx';
-import {balanceAmount} from './amcPortfolio.js';
+import ReitComparison from './ReitComparison.jsx';
+import ReportFinancialStructure from './ReportFinancialStructure.jsx';
+import ReitFinancialHistory from './ReitFinancialHistory.jsx';
+import {companySearchKey} from './amcPortfolio.js';
+import OfficialReitFinancials, {quarterBalance} from './OfficialReitFinancials.jsx';
+import {officialReitUrl} from './domain.js';
+import ExcelDownload from './ExcelDownload.jsx';
 
-const apiDoc = 'https://www.data.go.kr/data/15139797/openapi.do';
 const tabs = [
-  {id: 'companies', label: '리츠 목록', operation: 'getReitsCmpnyList'},
-  {id: 'assets', label: '투자대상', operation: 'getReitsInvtTrgtList'},
-  {id: 'disclosures', label: '공시사항', operation: 'getReitsPblntfList'},
-  {id: 'offerings', label: '공모현황', operation: 'getReitsPssrpList'},
+  {id: 'companies', label: '리츠 목록'},
+  {id: 'financials', label: '재무'},
+  {id: 'reports', label: '투자보고서'},
+  {id: 'assets', label: '투자대상'},
+  {id: 'disclosures', label: '공시사항'},
+  {id: 'offerings', label: '공모현황'},
+  {id: 'comparison', label: '비교'},
   {id: 'amc', label: 'AMC 대시보드'},
 ];
 
+const disclosureViews = [
+  ['all', '전체 수시공시'], ['board', '이사회'], ['shareholders', '주주총회'], ['reports', '투자보고서'],
+];
+const disclosureCategories = {RT02100010: '이사회', RT02100017: '주주총회', RT02100025: '투자보고서 공시'};
+
 const columns = {
+  reports: [['listYear', '보고 연도'], ['endMt', '결산월'], ['psacntNo', '회기'], ['quNo', '분기'],
+    ['updtSttusNm', '정정 상태']],
   assets: [['nm', '부동산·사업명'], ['invtTrget', '자산유형'], ['typeNm', '투자유형'],
     ['adres', '주소'], ['estatePlotAr', '대지면적 (㎡)'], ['estateGfa', '연면적 (㎡)'],
     ['estateCompetDe', '완공일'], ['ratio', '연환산배당률 (%)'], ['lstAtNm', '상장여부'],
     ['lstDe', '상장일'], ['cnfmAtDe', '인가일']],
-  disclosures: [['pblntfDe', '공시일'], ['matterNm', '공시사항'], ['progrsSttusNm', '진행상태'],
-    ['pmUpdtAt', '기재정정'], ['changeCn', '내용 및 사유']],
+  disclosures: [['pblntfDe', '공시일'], ['matterCode', '구분'], ['matterNm', '공시 제목'], ['progrsSttusNm', '진행상태'],
+    ['pmUpdtAt', '기재정정'], ['changeCn', '공시 내용 및 사유'], ['notice_url', '원문']],
   offerings: [['pssrpSeNm', '공모구분'], ['subscrptDe', '청약일정'], ['stockRcritAmount', '주당 모집가액'],
     ['stockCo', '주식수'], ['rcritAmount', '모집가액'], ['rcritMth', '모집방법'], ['payDe', '납입일'],
     ['mngtCmpnyNm', '대표주관회사'], ['subscrptPlace', '청약장소'], ['hdofcLocplc', '본점소재지'],
@@ -30,6 +46,9 @@ const companyFields = [['mberNm', '운용사'], ['reitsTyNm', '리츠 유형'], 
   ['cnfmAtNm', '인가 구분'], ['confmDe', '인가일'], ['fondDe', '설립일'],
   ['lstDe', '상장일'], ['pssrpNm', '공모여부'], ['cxfc', '대표이사'],
   ['telno', '회사 전화번호'], ['addr', '회사 주소'], ['ratio', '연환산배당률 (%)']];
+
+const detailTitles = {reports: '투자보고서', assets: '투자대상', disclosures: '수시공시', offerings: '공모현황'};
+const disclosureCategory = code => disclosureCategories[code] ?? '기타 수시공시';
 
 const format = value => {
   if (value == null || String(value).trim() === '') return '—';
@@ -61,19 +80,15 @@ function CompanyDetails({record, financials}) {
 
   const projectReport = (detail?.prjctReitsAt ?? record.prjctReitsAt) === 'Y'
     && (detail?.bsnsReprtAt ?? record.bsnsReprtAt) === 'Y';
-  const reportType = (detail?.bsnsReprtAt ?? record.bsnsReprtAt) === 'Y' ? 'Y' : 'N';
-  const source = `https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearchTab?pmn=31&no=${record.reitsNo}&type=${reportType}`;
+  const source = officialReitUrl({reitsNo: record.reitsNo, businessReport: (detail?.bsnsReprtAt ?? record.bsnsReprtAt) === 'Y'});
   function companyValue(key) {
     if (key === 'ratio' && projectReport) return null;
     if (!detail) return record[key];
     if (hasValue(detail[key])) return detail[key];
     return companyFallbackFields.has(key) ? record[key] : null;
   }
-  const quarterRecord = financials?.records[record.reitsNo];
-  const quarterBalance = quarterRecord?.asof && financials.start <= quarterRecord.asof && quarterRecord.asof <= financials.end
-    ? [quarterRecord.assetsSum, quarterRecord.debtSum, quarterRecord.caplSum] : null;
-  const hasQuarterBalance = quarterBalance?.some(value => balanceAmount(value) !== null);
-  const hasFinancial = detail && financialFields.some(([key]) => hasValue(detail[key]));
+  const hasSupplement = !quarterBalance(record, financials)
+    && detail && financialFields.some(([key]) => hasValue(detail[key]));
 
   return (
     <section className="market-company" aria-label="선택한 리츠 기본정보">
@@ -95,30 +110,35 @@ function CompanyDetails({record, financials}) {
         {companyFields.map(([key, label]) => (
           <div key={key}><dt>{label}</dt><dd>{format(companyValue(key))}</dd></div>
         ))}
-        {hasQuarterBalance && financialFields.slice(0, 3).map(([key, label], index) => (
-          <div key={key}><dt>{label}</dt><dd>{balanceAmount(quarterBalance[index])?.toLocaleString('ko-KR') ?? '—'}</dd></div>
-        ))}
-        {!hasQuarterBalance && hasFinancial && financialFields.map(([key, label]) => (
+      </dl>
+      {hasSupplement && <details className="market-financial-reference">
+        <summary>리츠 기본정보의 참고 재무</summary>
+        <p className="market-detail-note">이 수치의 정확한 재무 기준일은 확인되지 않았습니다.{detail.baseYear && ` 공시 조회 기준 연도 ${detail.baseYear}년.`}</p>
+        <dl>{financialFields.map(([key, label]) => (
           <div key={key}><dt>{label}</dt><dd>{format(detail[key]).replace(/^-?\d+$/, digits =>
             digits.replace(/\B(?=(\d{3})+(?!\d))/g, ','))}</dd></div>
-        ))}
-      </dl>
-      {hasQuarterBalance && <small>재무 기준일 {quarterRecord.asof} · 최근 종료 분기</small>}
-      {financials && !hasQuarterBalance && <p className="market-detail-note">{financials.end}에 끝난 분기의 재무 수치는 확인되지 않았습니다.{hasFinancial && ' 상세정보에 공개된 최근 수치를 표시합니다.'}</p>}
-      {detail && !hasQuarterBalance && !hasFinancial && <p className="market-detail-note">공식 상세정보에서 재무 수치를 제공하지 않았습니다.</p>}
-      {!hasQuarterBalance && hasFinancial && detail.baseYear && <small>재무 기준 {[detail.baseYear + '년',
-        detail.psacntNo && `${detail.psacntNo}기`, detail.quNo && `${detail.quNo}분기`].filter(Boolean).join(' · ')}</small>}
+        ))}</dl>
+      </details>}
     </section>
   );
 }
 
-function DetailResults({reitNumber, kind}) {
+function DetailResults({record, kind, noticeType, investmentReport, documents}) {
+  const {reitsNo: reitNumber, reitsNm} = record;
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(false);
+  const [page, setPage] = useState(1);
+  const [showReport, setShowReport] = useState(false);
+  const reports = kind === 'reports';
+  const paginate = reports || kind === 'disclosures';
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/research/reits/${reitNumber}/${kind}`, {signal: controller.signal})
+    const params = new URLSearchParams();
+    if (paginate) params.set('page', String(page));
+    if (noticeType) params.set('type', noticeType);
+    const queryString = params.size ? `?${params}` : '';
+    fetch(`/api/research/reits/${reitNumber}/${kind}${queryString}`, {signal: controller.signal})
       .then(response => {
         if (!response.ok) throw new Error('Detail request failed');
         return response.json();
@@ -126,7 +146,7 @@ function DetailResults({reitNumber, kind}) {
       .then(data => { if (!controller.signal.aborted) setResult(data); })
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
-  }, [reitNumber, kind, attempt]);
+  }, [reitNumber, kind, attempt, paginate, page, noticeType]);
 
   if (error) return (
     <div className="market-message" role="alert">
@@ -139,40 +159,108 @@ function DetailResults({reitNumber, kind}) {
   if (!result) return <p className="market-message" role="status">공식 자료를 조회하는 중입니다.</p>;
 
   const fields = columns[kind];
+  const detailTitle = noticeType ? disclosureViews.find(([key]) => key === noticeType)[1] : detailTitles[kind];
+  const archived = investmentReport?.document;
+  const archivedOnPage = reports && archived?.report_number && result.records.some(row => String(row.reprtNo) === archived.report_number);
+  const pdfAvailable = archivedOnPage && documents?.some(document => document.sha256 === archived.sha256);
+  const totalPages = paginate ? Math.max(1, Math.ceil(result.total / 10)) : 1;
+  function changePage(value) {
+    setResult(null);
+    setShowReport(false);
+    setPage(value);
+  }
   return (
     <>
       <div className="market-result-info">
-        <span role="status">첫 페이지 {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
+        <span role="status">{reports ? '공식 투자보고서 ' : ''}{paginate ? `${page}페이지` : '첫 페이지'} {result.records.length}건{result.total != null && ` / 원천 목록 ${result.total}건`}</span>
+        <ExcelDownload name={detailTitle + '-' + reitNumber + '-' + page + '페이지'} disabled={!result.records.length}
+          label={paginate ? '이 페이지 엑셀 다운로드' : '엑셀 다운로드'} sheets={() => [{
+            title: detailTitle, headers: fields.map(([, label]) => label),
+            rows: result.records.map(row => fields.map(([key]) => key === 'matterCode' ? disclosureCategory(row[key]) : row[key])),
+          }, {
+            title: '조회 정보', headers: ['항목', '값'],
+            rows: [['리츠명', reitsNm], ['리츠 번호', reitNumber], ['공시 유형', detailTitle],
+              ['페이지', page], ['원천 목록 건수', result.total], ['조회 시각', result.checked_at], ['공식 출처', result.source_url]],
+          }]}/>
         <a className="text-button" href={result.source_url} target="_blank" rel="noreferrer">
           리츠정보시스템 원문 <ExternalLink size={13}/>
         </a>
       </div>
       {result.records.length === 0
-        ? <p className="market-message">선택한 리츠의 공식 조회 결과가 0건입니다.</p>
-        : <div className="table-wrap"><table>
-          <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}</tr></thead>
+        ? <p className="market-message">{reports ? '리츠정보시스템에서 이 리츠의 투자보고서가 조회되지 않았습니다. (0건)'
+          : '선택한 리츠의 공식 조회 결과가 0건입니다.'}</p>
+        : <div className="table-wrap"><table aria-label={kind === 'disclosures' ? '리츠 수시공시 목록' : reports ? '리츠 투자보고서 목록' : undefined}>
+          <thead><tr>{fields.map(([key, label]) => <th key={key}>{label}</th>)}
+            {reports && <th scope="col">보고서 보기</th>}</tr></thead>
           <tbody>{result.records.map((row, index) => (
             <tr key={index}>{fields.map(([key]) => (
               <td key={key} className={['changeCn', 'bsnsPlan', 'adres'].includes(key) ? 'public-content' : undefined}>
-                {format(row[key])}
+                {key === 'notice_url' && row[key] ? <a className="text-button" href={row[key]} target="_blank" rel="noreferrer"
+                  aria-label={`${row.pblntfDe || ''} ${row.matterNm || '공시'} 원문`}>공시 원문 <ExternalLink size={12}/></a>
+                  : key === 'matterCode' ? disclosureCategory(row[key]) : format(row[key])}
               </td>
-            ))}</tr>
+            ))}
+              {reports && <td>{archivedOnPage && String(row.reprtNo) === archived.report_number ? <div className="table-export">
+                <button type="button" className="secondary small-button" aria-expanded={showReport}
+                  onClick={() => setShowReport(value => !value)}>{showReport ? '요약 닫기' : '보고서 요약 보기'}</button>
+                {pdfAvailable && <a className="text-button" href={'/api/research/documents/' + archived.sha256 + '.pdf'}
+                  target="_blank" rel="noreferrer">PDF 원문 <ExternalLink size={12}/></a>}
+              </div> : <a className="text-button" href={result.source_url} target="_blank" rel="noreferrer">
+                공식 목록에서 원문 찾기 <ExternalLink size={12}/>
+              </a>}</td>}
+            </tr>
           ))}</tbody>
         </table></div>}
+      {reports && result.records.length > 0 && <p className="market-message">
+        확보한 PDF는 요약과 원문을 열 수 있습니다. 다른 보고서는 공식 목록에서 연도와 회기로 찾을 수 있습니다.
+      </p>}
+      {showReport && archivedOnPage && <ReportFinancialStructure record={record} sample={investmentReport} documents={documents}/>}
+      {paginate && totalPages > 1 && <nav className="catalog-pagination" aria-label={reports ? '투자보고서 목록 페이지' : '수시공시 목록 페이지'}>
+        <button type="button" className="secondary" disabled={page === 1} onClick={() => changePage(page - 1)}>이전</button>
+        <span>{page} / {totalPages}</span>
+        <button type="button" className="secondary" disabled={page >= totalPages} onClick={() => changePage(page + 1)}>다음</button>
+      </nav>}
     </>
   );
 }
 
-export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync}) {
+function ReitDisclosures({record, investmentReport, documents}) {
+  const [view, setView] = useState('all');
+  return <>
+    <div className="market-financial-quick" role="group" aria-label="공시 유형">
+      {disclosureViews.map(([key, label]) => <button key={key} type="button" aria-pressed={view === key}
+        onClick={() => setView(key)}>{label}</button>)}
+    </div>
+    {view === 'reports' && <p className="market-message">투자보고서는 공시일 대신 공식 목록의 회기·분기를 표시합니다.</p>}
+    <DetailResults key={view} record={record} kind={view === 'reports' ? 'reports' : 'disclosures'}
+      investmentReport={investmentReport} documents={documents}
+      noticeType={view === 'board' || view === 'shareholders' ? view : undefined}/>
+  </>;
+}
+
+export default function MarketReits({catalog, financials, quarterlySync, onQuarterlySync, dartAssets, onDartSync, investmentReports, documents, managed = []}) {
   const [active, setActive] = useState(0);
+  const [assetFilter, setAssetFilter] = useState('');
   const [selected, setSelected] = useState('');
+  const [financialSearch, setFinancialSearch] = useState('');
   const companyTab = useRef(null);
+  const basicHeading = useRef(null);
   const listing = catalog?.lists.find(item => item.kind === 'reits');
+  const amcs = catalog?.lists.find(item => item.kind === 'amc');
   const records = listing?.records || [];
   const choices = [...new Map([...records, ...(catalog?.examples || [])]
     .map(row => [String(row.reitsNo), row])).values()];
-  const record = choices.find(row => String(row.reitsNo) === selected);
-  const {id, operation} = tabs[active];
+  const {id} = tabs[active];
+  const searchable = ['financials', 'reports', 'disclosures'].includes(id);
+  const search = companySearchKey(financialSearch);
+  const filtered = searchable && search
+    ? choices.filter(row => companySearchKey(row.reitsNm).includes(search) || String(row.reitsNo) === search)
+    : choices;
+  const selectFrom = id === 'reports' && search ? filtered : choices;
+  const automaticReport = id === 'reports' && search && filtered.length === 1 ? filtered[0] : undefined;
+  const record = selectFrom.find(row => String(row.reitsNo) === selected) ?? automaticReport;
+  const options = record && !filtered.includes(record) ? [record, ...filtered] : filtered;
+  const quickReits = managed.filter(reit => choices.some(choice => choice.reitsNo === reit.reitsNo));
 
   function openAmcReit(row) {
     setSelected(String(row.reitsNo));
@@ -192,6 +280,9 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
   }
 
   return (
+    <>
+    <MarketDashboard listing={listing} amcs={amcs} financials={financials} assetFilter={assetFilter}
+      onAssetFilter={value => {setAssetFilter(value); setActive(0); companyTab.current?.focus();}}/>
     <section className="panel actual-data-panel market-reits" aria-labelledby="market-reits-title">
       <div className="section-heading">
         <div><h2 id="market-reits-title">리츠 시장 조회</h2>
@@ -208,29 +299,63 @@ export default function MarketReits({catalog, financials, quarterlySync, onQuart
       </div>
       <div id="market-tab-panel" role="tabpanel" aria-labelledby={`market-tab-${id}`}>
         {id === 'amc' ? <AmcDashboard catalog={catalog} financials={financials} onSelectReit={openAmcReit}
-          sync={quarterlySync} onSync={onQuarterlySync}/> : <>
+          sync={quarterlySync} onSync={onQuarterlySync}/> : id === 'comparison'
+          ? <ReitComparison records={records} financials={financials} reports={investmentReports}
+            onDetails={(reit, target) => {
+              setSelected(String(reit.reitsNo));
+              const index = tabs.findIndex(tab => tab.id === target);
+              setActive(index);
+              document.getElementById(`market-tab-${target}`)?.focus();
+            }}/> : <>
+        {id === 'companies' && listing &&
+          <CatalogListing listing={listing} financials={financials} dartAssets={dartAssets} onDartSync={onDartSync}
+          assetFilter={assetFilter} onAssetFilter={setAssetFilter} onSelect={row => {
+            setSelected(String(row.reitsNo));
+            basicHeading.current?.focus();
+          }}/>}
+        {id === 'companies' && <h3 ref={basicHeading} tabIndex={-1} className="market-basic-heading">리츠 기본정보</h3>}
         <div className="market-controls">
+          {searchable && <label>리츠명 검색
+            <input type="search" value={financialSearch} placeholder="이름 일부 또는 공식 번호"
+              onChange={event => {
+                setFinancialSearch(event.target.value);
+                if (id === 'reports') setSelected('');
+              }}/>
+          </label>}
           <label>조회할 리츠
-            <select value={selected} onChange={event => setSelected(event.target.value)}>
+            <select value={record?.reitsNo ?? ''} onChange={event => setSelected(event.target.value)}>
               <option value="">리츠 선택</option>
-              {choices.map(row => (
+              {options.map(row => (
                 <option key={row.reitsNo} value={row.reitsNo}>{row.reitsNm}</option>
               ))}
             </select>
           </label>
-          <a className="text-button" href={apiDoc} target="_blank" rel="noreferrer">
-            공식 Open API 명세 <ExternalLink size={13}/>
-          </a>
-          <span className="market-endpoint">/{operation} · 명세상 일일 트래픽 1,000건</span>
+
         </div>
-        {id === 'companies'
-          ? <>{record && <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>}
-            {listing && <CatalogListing listing={listing} onSelect={row => setSelected(String(row.reitsNo))}/>}</>
-          : record
-            ? <DetailResults key={`${selected}:${id}`} reitNumber={selected} kind={id}/>
-            : <p className="market-message">위에서 리츠를 선택하세요.</p>}
+        {searchable && search && <p className="market-message" role="status">리츠 검색 결과 {filtered.length}개</p>}
+        {searchable && quickReits.length > 0 && <div className="market-financial-quick">
+          <span>MY REITs</span>
+          {quickReits.map(reit => <button type="button" key={reit.id} aria-pressed={reit.reitsNo === record?.reitsNo}
+            onClick={() => {setFinancialSearch(''); setSelected(String(reit.reitsNo));}}>{reit.short}</button>)}
+        </div>}
+        {id === 'companies' && (record ? <>
+          <CompanyDetails key={record.reitsNo} record={record} financials={financials}/>
+          <OfficialReitFinancials record={record} financials={financials}/>
+        </> : <p className="market-basic-hint">리츠를 선택하면 운용사, 인가 현황, 회사 정보를 볼 수 있습니다.</p>)}
+        {id === 'financials' && record && <>
+          <ReitFinancialHistory key={record.reitsNo} record={record}/>
+          <ReportFinancialStructure key={record.reitsNo + '-report'} record={record} sample={investmentReports?.[record.reitsNo]} documents={documents}/>
+        </>}
+        {columns[id] && (record
+          ? id === 'disclosures'
+            ? <ReitDisclosures key={record.reitsNo} record={record} investmentReport={investmentReports?.[record.reitsNo]} documents={documents}/>
+            : <DetailResults key={record.reitsNo + ':' + id} record={record} kind={id}
+              investmentReport={investmentReports?.[record.reitsNo]} documents={documents}/>
+          : <p className="market-message">{id === 'reports' && search && !filtered.length
+            ? '검색어와 일치하는 리츠가 없습니다.' : '위에서 리츠를 선택하세요.'}</p>)}
         </>}
       </div>
     </section>
+    </>
   );
 }

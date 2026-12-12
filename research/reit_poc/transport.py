@@ -39,6 +39,7 @@ class Client:
             '/pub/reits/prmpc/searchPrmpcOper',
             '/pub/reits/prmpc/searchPrmpcOperTab01_01',
             '/pub/reits/prmpc/searchPrmpcOperTab01_02',
+            '/pub/reits/prmpc/searchPrmpcOperTab01_03',
             '/pub/reits/pblntf/invtTrgt/searchInvtTrgtPage01',
             '/pub/invt/pssrp/searchPssrpPage01',
             '/pub/reits/cmpny/searchCmpnyAncpr',

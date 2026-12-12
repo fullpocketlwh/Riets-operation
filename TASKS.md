@@ -4,9 +4,9 @@
 담당 제안은 docs/09 기준. Owner는 저장소 주인(사용자)이며, Owner 태스크는 에이전트가 수행할 수 없음.
 목적과 우선순위는 [PRODUCT_VISION.md](PRODUCT_VISION.md)를 따른다. 상태는 근거가 있는 것만 DONE으로 표시한다(2026-12-11 T0-33 재점검).
 
-## 구현 현황 (2026-12-11 확인)
+## 구현 현황 (2026-12-12 확인)
 
-"main"은 `main`에 있는 것, "병합 전"은 Codex 브랜치 `codex/T0-29-market-dashboard-report-search`(T0-14~T0-29, PR 없음)에만 있는 것이다.
+"main"은 `main`에 있는 기능이다. "PR #6 리뷰 대상"은 T0-14~T0-29 작업 중 PR #6에 포함된 기능이다.
 
 | 기능 | 위치 | 상태 | 근거 |
 |---|---|---|---|
@@ -15,13 +15,13 @@
 | 공개 웹 JSON 조회 (5개 엔드포인트) | `research/reit_poc/public_web.py` | main, 검증 | FOLLOWUP, `latest.json` |
 | 리츠 494개·AMC 91개 전체 목록 | `public_catalog.py`, `src/PublicCatalog.jsx` | main, 검증 | `public-catalog.json` (`complete: true`) |
 | 2026년 3분기 리츠 자산총계 | `quarterly_financials.py`, `src/AmcDashboard.jsx` | main, 494개 중 417개 응답 | `quarterly-financials.json` |
-| AMC 91개 분기 합계 재합산 대사 | Codex 브랜치 `AMC-2026-Q3-VALIDATION.md` | 병합 전 | 내부 검산, 공식값 대조 아님 |
+| AMC 91개 분기 합계 재합산 대사 | `docs/research/AMC-2026-Q3-VALIDATION.md` | PR #6 리뷰 대상 | 내부 검산, 공식값 대조 아님 |
 | 투자보고서·AMC 영업보고서·의사록 다운로드 | `research/browser/download-*.mjs`(Playwright), `documents.py`, `pdf.py` | 샘플 3건, 다운로드 검증·추출 부분 | FOLLOWUP 49~54행 |
 | 재무상태표·손익계산서·대출 파싱 | `structured.py`, `validation.py` | 샘플 1건 (BS 40행, IS 25행, 대출 7행, A-01 통과) | FOLLOWUP 63~67행 |
 | 이사회 안건 구조화 (결의/지급 분리) | `public-snapshot.json` `events` | 샘플 4건 | `status: PARTIAL` |
-| 비교·재무 이력·시장 대시보드·엑셀 내보내기 화면 | Codex 브랜치 `src/` | 병합 전 | Codex HANDOFF (JS 12, Python 29, Playwright 15) |
+| 비교·재무 이력·시장 대시보드·엑셀 내보내기 화면 | `src/` | PR #6 리뷰 대상 | [HANDOFF.md](HANDOFF.md) T0-35 |
 | 담당 리츠 일정표 | `src/ReitSchedule.jsx`, `schedule.js` | main, 브라우저 저장만 | `tests/schedule.test.js` |
-| OpenDART 실응답 | Codex 브랜치 `dart_assets.py` | **막힘** (503, T0-28 BLOCKED) | Codex HANDOFF |
+| OpenDART 실응답 | `research/reit_poc/dart_assets.py` | **막힘** (OpenDART 실응답 미확인, T0-28) | Codex HANDOFF |
 | 서버 DB, 인증·권한, 일배치, 알림, M2 내부 데이터, M3 | - | 미착수 | - |
 
 ## 저장소 초기화·지침
@@ -50,7 +50,23 @@
 | T0-11 | 공시·보고기한 법령 조문 목록화 | claude + 컴플라이언스 검토 | TODO | |
 | T0-12 | 기술 스택 확정 | Owner | TODO | 부분 결정: 현재 스택 유지(Owner 지시 2026-12-11). 서버 DB·인증은 미정 |
 | T0-13 | docs/01·02·06 [미확인] 항목 갱신 | claude | BLOCKED(T0-04, T0-08) | T0-33에서 확인된 부분만 갱신 |
-| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | TODO | 구현 현황 "병합 전" 항목 |
+| T0-14 | AMC 대시보드 분기 합계 전수 대조와 조회 상태 회귀 검증 | codex | DONE | |
+| T0-15 | AMC 2~3곳 분기 운용 규모 비교 화면 | codex | DONE | T0-14 |
+| T0-16 | 공식 목록에서 개인 MY REITs 선택 및 추가 | codex | DONE | |
+| T0-17 | 공시 데이터에 리츠별 공식 분기 재무와 기준일·출처 표시 | codex | DONE | T0-14 |
+| T0-18 | 투자보고서 표본의 재무구조·손익·차입 조건 연결 | codex | DONE | T0-17 |
+| T0-19 | 전체 리츠 검색과 기준일별 재무 흐름 조회 | codex | DONE | T0-17 |
+| T0-20 | 투자보고서 차입 조건 상세 표시 | codex | DONE | T0-18 |
+| T0-21 | 개인용 리츠별 투자보고서 목록 조회와 수집 점검 화면 정리 | codex | DONE | |
+| T0-22 | 리츠별 이사회·주주총회·투자보고서 공시 표와 유형 필터 | codex | DONE | T0-21 |
+| T0-23 | 목적별 리츠 비교와 대표 자산 섹터의 재무 비교 | codex | DONE | T0-22 |
+| T0-24 | 리츠별 월말 공시 기준 재무·손익 시계열 | codex | DONE | T0-23 |
+| T0-25 | 힐스테이트호매실 투자보고서 1건 재무·차입 연결 | codex | DONE | T0-24 |
+| T0-26 | 공시 데이터 엑셀 내보내기와 메뉴 정리 | codex | DONE | T0-25 |
+| T0-27 | 리츠 기본정보 우선 배치와 인가연도·AMC·자산 규모 조회 | codex | DONE | T0-26 |
+| T0-28 | 리츠 목록 우선 배치와 OpenDART 자산총계 보완 | codex | BLOCKED(OpenDART 실응답 검증) | T0-27 |
+| T0-29 | 전체 시장 대시보드·투자보고서 검색·AMC 목록 스크롤 | codex | DONE | T0-28 |
+| T0-35 | Codex 브랜치 T0-14~T0-29 PR 생성·리뷰·병합 결정 | codex → claude 리뷰 → Owner | REVIEW | [PR #6](https://github.com/fullpocketlwh/Riets-operation/pull/6) |
 
 ## Phase 1 — M1 수집·검증 기반 (v0.2, 독립 구현·검증 단위)
 | ID | 태스크 | 담당 | 상태 | 의존 | 완료 확인 방법 |

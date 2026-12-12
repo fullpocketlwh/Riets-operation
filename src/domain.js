@@ -1,8 +1,30 @@
 export const reits = [
-  {id:'goyang', short:'계룡케이비고양제7호', name:'주식회사 계룡케이비고양제7호위탁관리부동산투자회사', code:'GY', color:'green'},
-  {id:'homaesil', short:'힐스테이트호매실뉴스테이', name:'주식회사 힐스테이트호매실뉴스테이위탁관리부동산투자회사', code:'HM', color:'blue'},
-  {id:'retail', short:'케이비용인아산리테일', name:'주식회사 케이비용인아산리테일위탁관리부동산투자회사', code:'YA', color:'orange'},
+  {id:'goyang', reitsNo:1193, short:'계룡케이비고양제7호', name:'주식회사 계룡케이비고양제7호위탁관리부동산투자회사', color:'green', type:'위탁관리리츠'},
+  {id:'homaesil', reitsNo:141, short:'힐스테이트호매실뉴스테이', name:'주식회사 힐스테이트호매실뉴스테이위탁관리부동산투자회사', color:'blue', type:'위탁관리리츠'},
+  {id:'retail', reitsNo:697, short:'케이비용인아산리테일', name:'주식회사 케이비용인아산리테일위탁관리부동산투자회사', color:'orange', type:'위탁관리리츠'},
 ];
+
+export function managedReits(state) {
+  return [...reits, ...(state.addedReits ?? [])];
+}
+
+export function addManagedReit(state, record) {
+  const {reitsNo, reitsNm, reitsTyNm, bsnsReprtAt} = record;
+  if (!Number.isSafeInteger(reitsNo) || reitsNo < 1 || typeof reitsNm !== 'string' || !reitsNm.trim()) {
+    throw new Error('공식 리츠 번호와 회사명을 확인할 수 없습니다.');
+  }
+  if (managedReits(state).some(reit => reit.reitsNo === reitsNo)) return state;
+  const short = reitsNm.trim().replace(/^(?:주식회사|\(주\)|㈜)\s*/, '')
+    .replace(/(?:위탁관리|기업구조조정|자기관리)?부동산투자회사\s*$/, '').trim() || reitsNm;
+  return {...state, addedReits: [...(state.addedReits ?? []), {
+    id:`official-${reitsNo}`, reitsNo, name:reitsNm, short, color:'green',
+    type:reitsTyNm, businessReport:bsnsReprtAt === 'Y',
+  }]};
+}
+
+export function officialReitUrl(reit) {
+  return `https://reits.molit.go.kr/pub/reits/prmpc/prmpcOperSearchTab?pmn=31&no=${reit.reitsNo}&type=${reit.businessReport ? 'Y' : 'N'}`;
+}
 export const categories = ['투자보고서','자금집행','부가세','재산세','교통유발부담금','기타'];
 export const cycles = {'once':'반복 없음','monthly':'매월','quarterly':'3개월마다','semiannual':'6개월마다','yearly':'매년'};
 export const defaultSettings = {email:'', weekly:true, weekday:'1', hour:'09:00', offsets:[7,3,1,0], events:true};
