@@ -73,7 +73,7 @@
 ## Phase 1 — M1 수집·검증 기반 (v0.2, 독립 구현·검증 단위)
 | ID | 태스크 | 담당 | 상태 | 의존 | 완료 확인 방법 |
 |---|---|---|---|---|---|
-| T1-01 | CI (기존 `npm test`, `npm run build`, Python 테스트 자동 실행) | codex | TODO | | PR에서 CI 통과 |
+| T1-01 | CI (기존 `npm test`, `npm run build`, Python 테스트 자동 실행) | codex | REVIEW (로컬 검증, GitHub 실행 대기) | | PR에서 CI 통과 |
 | T1-04 | API-A 수집기 (페이징·재시도·속도제한) | claude | BLOCKED(T0-03) | T0-03 | 실응답 raw 저장, C-01·C-02 |
 | T1-05 | API-B 수집기 | claude | BLOCKED(T0-03) | T0-03 | 같음 |
 | T1-06 | 수집·형식·참조 검증기 (C-*, F-*, R-*) | codex | TODO | | 규칙별 단위 테스트 |
