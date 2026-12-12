@@ -30,9 +30,9 @@
 |---|---|---|---|
 | T0-00 | 현재 PoC와 협업 지침을 GitHub에 공유할 기준 커밋으로 정리 | codex | DONE |
 | T0-30 | Codex 초기 작업 리뷰, 실행 환경 의존 수정, 공동 작업 지침 정리 | claude | DONE (PR #2 병합 2026-12-12) |
-| T0-31 | 웹앱 디자인 재구성 (Hallmark) | claude | REVIEW (PR #3, Codex 브랜치 기반) |
+| T0-31 | 웹앱 디자인 재구성 (Hallmark) | claude | DONE (PR #3 병합 2026-12-12, Codex 리뷰 없음) |
 | T0-32 | PRD 사용 범위·우선순위를 Owner 결정에 맞게 수정 | claude | DONE (PR #4 내용은 PR #5로 병합 2026-12-12) |
-| T0-36 | 병합 후 문서 동기화("병합 전" 표기 정리) | claude | REVIEW |
+| T0-36 | 병합 후 문서 동기화("병합 전" 표기 정리) | claude | DONE (PR #7 병합 2026-12-12) |
 | T0-33 | 개발 목적 재정립(PRODUCT_VISION), 지침·설계 문서·태스크 정비 | claude | DONE (PR #5 병합 2026-12-12) |
 
 ## Phase 0 — 검증 (게이트: P0 미확인 해소)
