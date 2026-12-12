@@ -33,12 +33,12 @@ Claude Code와 Codex는 서로 다른 클라우드 환경에서 실행된다. �
 | Chromium | Playwright 기본 또는 `CHROMIUM_PATH` | Chrome for Testing 158, `/opt/pw-browsers/chromium` | 시스템 Chromium 156.0.8078.79, `/usr/bin/chromium`. Chrome for Testing 159는 T0-38에서 별도 사용 |
 | 문자 설정 | `LC_ALL=C.UTF-8` | 기본값 POSIX라 직접 지정 필요 | `LANG=C.UTF-8`, `LC_ALL=C.UTF-8` (2026-12-12). `LC_ALL=C`로 바꾸면 같은 문제 재현(T0-38) |
 | `.venv-poc` | 아래 "공시 데이터 웹 화면" 절 명령으로 만든다 | 새 세션마다 없음. 직접 만들어야 함 | 기존 체크아웃에는 있음. 새 체크아웃에는 만들어야 함 |
-| 허용 주소 | `apis.data.go.kr`, `opendart.fss.or.kr` | 둘 다 허용(개인 환경 `Riets-operation`) | 공용 인터넷 전체 허용. 시크릿별 대상 도메인은 `apis.data.go.kr`, `opendart.fss.or.kr`. OpenDART 실호출은 HTTP 502(2026-12-12) |
-| 키 | `DATA_GO_KR_SERVICE_KEY`, `OPENDART_API_KEY` | 환경 변수에 실제 키를 넣음 | HTTP 시크릿을 같은 이름의 서버 환경 변수에 연결. 앱에는 대신 쓰는 값이 들어가고, 허용된 도메인으로 가는 요청에서 프록시가 실제 키로 바꿈 |
+| 허용 주소 | `apis.data.go.kr`, `opendart.fss.or.kr`, `ecos.bok.or.kr` | 셋 다 허용(개인 환경 `Riets-operation`, ECOS는 2026-12-12 추가) | 공용 인터넷 전체 허용. 시크릿별 대상 도메인은 `apis.data.go.kr`, `opendart.fss.or.kr`. OpenDART 실호출은 HTTP 502(2026-12-12) |
+| 키 | `DATA_GO_KR_SERVICE_KEY`, `OPENDART_API_KEY`, `ECOS_API_KEY` | 환경 변수에 실제 키를 넣음 | HTTP 시크릿을 같은 이름의 서버 환경 변수에 연결. 앱에는 대신 쓰는 값이 들어가고, 허용된 도메인으로 가는 요청에서 프록시가 실제 키로 바꿈 |
 
 알려진 함정:
-- **두 API 키는 요청 주소(URL)의 값으로 보낸다**(`official_api.py`의 `serviceKey`, `dart_assets.py`의 `crtfc_key`). 코드는 키를 환경 변수에서 읽는다. 키 전달 방식은 환경마다 다르다.
-  - **Claude Code**: Network secrets는 요청 헤더에만 값을 붙이므로 이 두 API에는 쓸 수 없다. 환경 변수에 실제 키를 넣는다. 환경 변수는 새 세션부터 반영된다.
+- **API 키는 요청 주소(URL)에 넣어 보낸다**(`official_api.py`의 `serviceKey`, `dart_assets.py`의 `crtfc_key`, `market_rates.py`는 주소 경로). 코드는 키를 환경 변수에서 읽는다. 키 전달 방식은 환경마다 다르다.
+  - **Claude Code**: Network secrets는 요청 헤더에만 값을 붙이므로 이 API들에는 쓸 수 없다. 환경 변수에 실제 키를 넣는다. 환경 변수는 새 세션부터 반영된다.
   - **Codex Cloud**: HTTP 시크릿을 대상 도메인에 묶어 서버 환경 변수로 연결한다. 앱이 받는 값은 실제 키가 아니므로, 값이 있다(`dart_assets.configured=true`)는 사실이나 값의 길이로 키가 맞는지 판단할 수 없다. 실제 호출 결과로 확인한다(Codex 확인 2026-12-12).
 - `DATA_GO_KR_SERVICE_KEY`에는 포털의 **Decoding 키**를 넣는다. `OPENDART_API_KEY`는 **40자**다. Claude 환경에서 49자 값이 들어가 OpenDART가 `status 100`으로 답한 적이 있다(2026-12-12). Claude 환경에서는 길이만 확인하고 값은 출력하지 않는다.
 - 허용 주소에 없는 사이트는 클라우드 프록시가 막는다(Claude 환경에서는 HTTP 403, `connect_rejected`). 먼저 허용 주소를 확인한다.
