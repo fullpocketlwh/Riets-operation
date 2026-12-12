@@ -27,7 +27,7 @@
 
 - Codex: T1-12 원문 대조. 공시 105655 "이사회의사록 6차"(KB용인아산리테일, 2026-08-26) 첨부 의사록과 `research/evidence/disclosure-events.json` 4건(안건 제목, 결의 결과, 결의일, 안건 번호)을 맞춰 보고 결과를 PR 또는 [FOLLOWUP](docs/research/FOLLOWUP.md)에 적는다. 대조가 끝나면 T1-12가 완료된다.
 - Codex: T0-28(OpenDART 보완 흐름 실행), T1-11, OpenDART 502 원인 확인.
-- Claude: T1-13 로컬 구현 완료(브랜치 `claude/T1-13-loan-facilities`, #21 위에 쌓음, 푸시 전). 리테일 대출 7행 PDF 원문 대조는 원문 있는 환경에서 남음. Codex 대조 결과를 `disclosure-events.json`에 반영(T1-12).
+- Claude: T1-13 로컬 구현 완료([PR #27](https://github.com/fullpocketlwh/Riets-operation/pull/27) 초안, #21 위에 쌓음). 리테일 대출 7행 PDF 원문 대조는 원문 있는 환경에서 남음. Codex 대조 결과를 `disclosure-events.json`에 반영(T1-12).
 
 ## Owner 결정·확인 필요
 
