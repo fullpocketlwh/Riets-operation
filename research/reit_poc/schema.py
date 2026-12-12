@@ -6,6 +6,11 @@ class Evidence(BaseModel):
     page:int=Field(ge=1)
     quote:str
     validation_status:Literal['REVIEW_REQUIRED']
+    # Required meta v0.2, docs/06_데이터항목정의서.md section 1.
+    extraction_method:Literal['API_FIELD','JSON_FIELD','PDF_TEXT','PDF_TABLE','OCR','MANUAL']
+    fs_scope:Literal['CONSOLIDATED','SEPARATE','UNKNOWN']|None=None
+    missing_reason:Literal['NOT_DISCLOSED','NOT_IN_SOURCE','PARSE_FAILED','SOURCE_BLOCKED','OUT_OF_SCOPE']|None=None
+    is_correction:bool|None=None  # None = not confirmed yet; fact records must set it from e.g. updtAt
 
 class FinancialCandidate(Evidence):
     original_account:str
@@ -13,7 +18,7 @@ class FinancialCandidate(Evidence):
     value:None=None
     period:None=None
     unit:None=None
-    statement_scope:None=None
+    fs_scope:Literal['UNKNOWN']='UNKNOWN'  # scope is not read from the page yet
     method:Literal['rule_candidate']
 
 class Page(BaseModel):
