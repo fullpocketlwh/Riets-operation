@@ -36,5 +36,4 @@
 | 외부 글꼴 | Google Fonts를 계속 쓸지 결정 | T0-31, T1-15 |
 | 리츠 상세 연락처 | 대표이사·전화·주소를 상세 화면에 계속 표시할지 결정 | T1-14 |
 | `missing_reason` 코드 | 검토 전이라 일부러 비워 둔 값에 맞는 코드를 추가할지 결정(급하지 않음) | T1-10 |
-| 병합된 브랜치 삭제 | 에이전트 환경에서는 GitHub가 브랜치 삭제를 막는다(HTTP 403, 2026-12-12). [브랜치 화면](https://github.com/fullpocketlwh/Riets-operation/branches)에서 휴지통 아이콘으로 지운다. 대상 17개: `codex/T1-01-ci`, `claude/sleepy-archimedes-pwmo01`, `claude/T1-18-ops-streamline`과 `main`을 뺀 나머지 전부(내용이 모두 `main`에 들어 있음) | T1-18 |
-| GitHub 설정 | Settings → General에서 "Automatically delete head branches" 켜기. PR #13 병합 후 Settings → Branches에서 `main`에 "Require status checks to pass" 켜고 `Web tests and build`, `Python tests` 지정 | T1-18 |
+| GitHub 설정 | PR #13 병합 후 Settings → Branches에서 `main`에 "Require status checks to pass"를 켜고 `Web tests and build`, `Python tests` 지정. (병합된 브랜치 17개 삭제와 브랜치 자동 삭제 설정은 2026-12-12 완료) | T1-18 |
