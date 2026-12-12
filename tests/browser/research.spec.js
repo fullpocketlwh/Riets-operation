@@ -323,6 +323,24 @@ test('OpenDART의 보완 자산은 출처를 표시하며 리츠정보시스템 
   await expect(official.getByRole('link', {name: '리츠정보시스템'})).toBeVisible();
 });
 
+test('한국은행 시장금리를 기준일·변화폭·출처와 함께 보여 준다', async ({page}) => {
+ const rates = JSON.parse(readFileSync(new URL('../../research/evidence/market-rates.json', import.meta.url)));
+ await page.route('**/api/research/status', route => route.fulfill({json: {market_rates: rates}}));
+ await page.goto('/');
+ const panel = page.getByRole('region', {name: '시장금리 (일별)'});
+ for (const series of rates.series) {
+  const latest = series.observations.at(-1);
+  await expect(panel.getByRole('row', {name: new RegExp(series.name.replace(/[()]/g, '\\$&'))})).toContainText(latest.value);
+ }
+ await expect(panel.getByRole('link', {name: /한국은행 ECOS/})).toHaveAttribute('href', 'https://ecos.bok.or.kr/');
+ if (rates.key_type === 'sample') {
+  await expect(panel).toContainText('시험용 인증키');
+  await expect(panel.getByRole('row', {name: /CD\(91일\)/})).toContainText('미확인');
+ }
+ await page.setViewportSize({width: 390, height: 844});
+ expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('안건별 기록에 이벤트 유형과 결의 단계를 표시하고 실행으로 처리하지 않는다', async ({page}) => {
  const evidence = name => JSON.parse(readFileSync(new URL(`../../research/evidence/${name}.json`, import.meta.url)));
  const snapshot = evidence('public-snapshot');

@@ -22,6 +22,7 @@
 | | `ocr.py` | 이미지 페이지 로컬 OCR (외부 API 없음) | | 없음 |
 | | `report_samples.py` | 사람이 원문과 대조한 보고서 2건의 결과 파일 읽기 | | 간접(`test_quarterly_financials`) |
 | **OpenDART** (보조) | `dart_assets.py` | 리츠 자산총계가 빠진 경우 OpenDART 재무제표로 보완 | `OPENDART_API_KEY` | `test_dart_assets` |
+| **한국은행 ECOS** (보조, 리츠 자료와 별개) | `market_rates.py` | 시장금리(일별, 통계 817Y002) CD·CP 91일, 국고채·회사채 3년 → `market-rates.json`. 키가 없으면 한국은행 시험용 키로 최근 10영업일만 | `ECOS_API_KEY` (주소 경로에 들어감) | `test_market_rates` |
 | **공통 기반** | `transport.py` | 허용 주소만 HTTPS GET/POST, 재시도 1회, 호출 간격, 응답 크기 제한, 주소의 비밀값 가림 | | `test_poc`, `test_live_clients` |
 | | `sources.py` | 원천 목록과 허용 주소(`ALLOWED_HOSTS`) | | 간접 |
 | | `probe.py` | 원천 접근 점검, 공용 함수 `ROOT`·`EVIDENCE`·`timestamp`·`write_json` | | `test_actual_sample` |

@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import OfficialApiSample from './OfficialApiSample.jsx';
+import MarketRates from './MarketRates.jsx';
 import MarketReits from './MarketReits.jsx';
 import {Database,ExternalLink,RefreshCw,FileText,ShieldCheck,AlertCircle,CheckCircle2,ArrowDownToLine} from 'lucide-react';
 const labels={VERIFIED:'확인 완료',PARTIAL:'일부 확인',UNVERIFIED:'미검증',FAILED:'요청 실패'};
@@ -52,6 +53,7 @@ export default function Research({managed}){
  <MarketReits managed={managed} investmentReports={data?.investment_reports ?? {697: data?.retail_sample}} documents={data?.documents} catalog={data?.public_catalog} financials={data?.quarterly_financials} publishedBalances={data?.published_balances}
   dartAssets={data?.dart_assets && {...data.dart_assets,running:startingDart||data.dart_assets.running,requestError:dartError}}
   onDartSync={syncDartAssets}/>
+ <MarketRates rates={data?.market_rates}/>
  <details className="panel research-diagnostics">
  <summary>데이터 출처와 수집 점검</summary>
  <div className="research-diagnostics-body"><div className="summary-grid"><div className="summary-card"><div>공식 자료 확인<FileText size={18}/></div><strong>{verified}<em>/ {sources.length||'—'}</em></strong><small>웹페이지 접속 성공 · 데이터 수집 성공과 구분</small></div><div className="summary-card"><div>확보한 원본 보고서<ArrowDownToLine size={18}/></div><strong>{data?.real_documents_downloaded??'—'}<em>개</em></strong><small>실제 다운로드 결과</small></div><div className="summary-card"><div>분석한 실제 문서<CheckCircle2 size={18}/></div><strong>{data?.real_documents_parsed??'—'}<em>개</em></strong><small>테스트용 문서는 집계하지 않습니다</small></div><div className="summary-card"><div>확인이 필요한 출처<AlertCircle size={18}/></div><strong>{data?failed:'—'}<em>곳</em></strong><small>{failed?'접속 실패 사유를 아래에서 확인하세요':'출처별 수집 상태'}</small></div></div>
