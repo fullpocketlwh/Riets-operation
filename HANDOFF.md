@@ -5,11 +5,15 @@
 - 태스크 상태는 [TASKS.md](TASKS.md)에 적는다.
 - 지난 기록(~2026-12-12)은 [보관 파일](docs/archive/HANDOFF-2026-12.md)에 있다.
 
-마지막 갱신: 2026-12-12, Claude (T1-18)
+마지막 갱신 2026-12-12 · Codex (T1-20)
 
 ## 열린 PR
 
-없음(PR #20 병합 기준). 새 PR이 생기면 `| PR | 내용 | 다음 행동 |` 표로 적는다.
+| PR | 내용 | 다음 행동 |
+|---|---|---|
+| [#21](https://github.com/fullpocketlwh/Riets-operation/pull/21) | 공시 안건 이벤트 구조와 기존 표본 적용 | 교차 리뷰 확인 |
+| [#22](https://github.com/fullpocketlwh/Riets-operation/pull/22) | 시장·AMC 월별 재무 조회와 자산 소계 표시 | 교차 리뷰 확인 |
+| [#23](https://github.com/fullpocketlwh/Riets-operation/pull/23) | 프로젝트 지침 구조 정리 | Claude 재검토 |
 
 `main`은 보호 규칙이 켜져 있다(2026-12-12): `Web tests and build`, `Python tests`가 통과해야 병합할 수 있고, `main` 삭제·강제 푸시는 막힌다.
 

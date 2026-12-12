@@ -2,27 +2,9 @@
 
 상태: TODO / IN_PROGRESS(agent) / REVIEW / DONE / BLOCKED(사유) / HOLD(보류 사유)
 담당 제안은 docs/09 기준. Owner는 저장소 주인(사용자)이며, Owner 태스크는 에이전트가 수행할 수 없음.
-목적과 우선순위는 [PRODUCT_VISION.md](PRODUCT_VISION.md)를 따른다. 상태는 근거가 있는 것만 DONE으로 표시한다(2026-12-11 T0-33 재점검).
+목적과 우선순위는 [프로젝트 목표](docs/PROJECT_GOALS.md)를 따른다. 상태는 근거가 있는 것만 DONE으로 표시한다(2026-12-11 T0-33 재점검).
 
-## 구현 현황 (2026-12-12 확인, T1-18에서 Open API 행 갱신)
-
-"main"은 `main`에 있는 기능이다. T0-14~T0-29 작업은 PR #6으로 2026-12-12에 병합됐다(브라우저 테스트 14/15는 Claude 환경, 15/15는 Codex 환경 결과).
-
-| 기능 | 위치 | 상태 | 근거 |
-|---|---|---|---|
-| Open API Swagger 8개 오퍼레이션 명세 | `docs/research/*swagger.json` | 확인 | 공식 문서 캡처 2026-12-09 |
-| Open API 실제 호출 | `research/reit_poc/official_api.py`, `api_sample.py` | **막힘** (키 인증 통과, 제공기관 `resultCode 500`. 2026-12-12 확정) | `research/evidence/official-api-sample.json`, [FOLLOWUP](docs/research/FOLLOWUP.md) |
-| 공개 웹 JSON 조회 (5개 엔드포인트) | `research/reit_poc/public_web.py` | main, 검증 | FOLLOWUP, `latest.json` |
-| 리츠 494개·AMC 91개 전체 목록 | `public_catalog.py`, `src/PublicCatalog.jsx` | main, 검증 | `public-catalog.json` (`complete: true`) |
-| 2026년 3분기 리츠 자산총계 | `quarterly_financials.py`, `src/AmcDashboard.jsx` | main, 494개 중 417개 응답 | `quarterly-financials.json` |
-| AMC 91개 분기 합계 재합산 대사 | `docs/research/AMC-2026-Q3-VALIDATION.md` | main, 내부 검산(공식값 대조 아님) | 내부 검산, 공식값 대조 아님 |
-| 투자보고서·AMC 영업보고서·의사록 다운로드 | `research/browser/download-*.mjs`(Playwright), `documents.py`, `pdf.py` | 샘플 3건, 다운로드 검증·추출 부분 | FOLLOWUP 49~54행 |
-| 재무상태표·손익계산서·대출 파싱 | `structured.py`, `validation.py` | 샘플 1건 (BS 40행, IS 25행, 대출 7행, A-01 통과) | FOLLOWUP 63~67행 |
-| 이사회 안건 구조화 (결의/지급 분리) | `public-snapshot.json` `events` | 샘플 4건 | `status: PARTIAL` |
-| 비교·재무 이력·시장 대시보드·엑셀 내보내기 화면 | `src/` | main (PR #6) | [PR #6](https://github.com/fullpocketlwh/Riets-operation/pull/6) |
-| 담당 리츠 일정표 | `src/ReitSchedule.jsx`, `schedule.js` | main, 브라우저 저장만 | `tests/schedule.test.js` |
-| OpenDART 실응답 | `research/reit_poc/dart_assets.py` | 1건 확인 (Claude 환경, 2026-12-12, 롯데리츠 별도 자산총계). 전체 보완 흐름은 미실행(T0-28) | [FOLLOWUP](docs/research/FOLLOWUP.md) |
-| 서버 DB, 인증·권한, 일배치, 알림, M2 내부 데이터, M3 | - | 미착수 | - |
+병합된 기능과 실제 자료 확보 범위는 [구현 현황](docs/IMPLEMENTATION_STATUS.md)에서 확인한다.
 
 ## 저장소 초기화·지침
 
@@ -86,7 +68,8 @@
 | T1-14 | `public-catalog.json`에서 기능에 쓰지 않는 연락처 필드 제거 | claude | DONE | | 화면·테스트 영향 없음 확인 |
 | T1-16 | PRODUCT_VISION에 "팀이 쓰는 비공식 업무 도구" 성격 기록 (Owner 결정 2026-12-12) | claude | DONE | | Owner 확인 |
 | T1-17 | OpenDART 클라우드 실패 원인 확인과 실응답 1건 기록 | claude | DONE (PR #18) | | FOLLOWUP 기록 |
-| T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | REVIEW | | 문서 링크 확인, 브랜치 목록 |
+| T1-18 | 운영체계 효율화: HANDOFF 상태판·보관, 리뷰 등급, DONE 처리 규칙, README 실행 환경, 병합된 브랜치 정리 (Owner 승인 2026-12-12) | claude | DONE ([PR #20](https://github.com/fullpocketlwh/Riets-operation/pull/20)) | | 문서 링크 확인, 브랜치 목록 |
+| T1-20 | 프로젝트 목표·기능·데이터 지침을 목적별 문서로 정비 | codex | REVIEW ([PR #23](https://github.com/fullpocketlwh/Riets-operation/pull/23)) | T1-18 | 문서 구조·링크, 현재 구현과 목표 구분 |
 | T1-15 | 외부 폰트 자체 호스팅 검토 (PR #3) | codex | TODO | T0-31 병합 | 네트워크 요청에 외부 폰트 없음 |
 
 보류 (v0.1 원안, 저장소 단계 결정 전까지): T1-02 Docker Compose(postgres), T1-03 메타 테이블 마이그레이션, T1-07 마스터 로더 + SCD2 이력. 서버 DB 도입은 [로드맵 v0.2](docs/08_로드맵.md) 순서 5에서 Owner가 결정한다.
